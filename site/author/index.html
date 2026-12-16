@@ -26,39 +26,77 @@ Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.o
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>樂咖與呆灣有影</title>
-  <meta name="description" content="我是樂咖，熱愛台灣也熱愛 AI。想把我那小小的島，做成小小的模型。">
+  <title>關於樂咖與呆灣有影・台灣 3D 計畫</title>
+  <meta name="description" content="我是樂咖，熱愛台灣也熱愛 AI，想把我那小小的島，做成小小的模型，留給想念這座島的人，也分享給還沒來過的人">
   <link rel="canonical" href="https://daiwan.lekawu.com/author/">
+  <meta property="og:title" content="呆灣有影・台灣 3D 計畫">
+  <meta property="og:image" content="https://daiwan.lekawu.com/poster.jpg">
   <link rel="icon" href="/icon.svg">
-  <link rel="stylesheet" href="/author/author.css">
+  <link rel="stylesheet" href="/author/author.css?v=2">
 </head>
 <body>
-  <header>
-    <a href="/"><img src="/logo.png" width="544" height="108" alt="呆灣有影"></a>
-    <a class="back" href="/">← 回圖鑑</a>
+  <header class="wrap">
+    <a href="/" class="brand"><img src="/logo.png" width="544" height="108" alt="呆灣有影"></a>
+    <a class="back" href="/"><span aria-hidden="true">←</span> 回圖鑑</a>
   </header>
   <main>
-    <section class="intro">
-      <div>
-        <h1>我是樂咖，熱愛台灣也熱愛 AI</h1>
-        <p>想把我那小小的島，做成小小的模型<br>記錄那些天天路過、偶爾才發現很美的日常<br>留給想念這座島的人，也分享給還沒來過的人</p>
-        <p>歡迎把這些小小的台灣，放進你的簡報、遊戲，或任何想讓這座島出現的故事裡。</p>
+    <section class="intro wrap" aria-labelledby="me">
+      <div class="hello">
+        <h1 id="me"><img src="/author/leka.svg" alt="我是樂咖" width="400" height="94"></h1>
+        <p class="love">熱愛台灣也熱愛 AI</p>
+        <p class="poem">想把我那小小的島，做成小小的模型<br>記錄那些天天路過、偶爾才發現很美的日常<br>留給想念這座島的人，也分享給還沒來過的人</p>
       </div>
-      <a class="photo" href="/town/"><img src="/poster.jpg" alt="走進海線小鎮，看看早市、港邊和火車站"></a>
+      <a class="town" href="/town/" aria-label="走進海線小鎮">
+        <svg class="sky" aria-hidden="true" viewBox="0 0 600 390">
+          <circle cx="468" cy="99" r="75" fill="#ffbd55"/>
+          <path d="M50 235 Q99 80 184 117 T336 96 Q435 -4 518 192 L563 276 Q356 384 127 314Z" fill="#dbede1"/>
+          <g fill="none" stroke="#206959" stroke-width="4" stroke-linecap="round">
+            <path d="M311 51q12-3 19 6 4-12 17-14M363 77q8-2 14 4 3-8 12-9"/>
+          </g>
+        </svg>
+        <img src="/author/coast.webp" width="1520" height="988" fetchpriority="high" alt="海線小鎮的早市、街屋、火車站和小漁船">
+        <span>逛逛海線小鎮 <b aria-hidden="true">↗</b></span>
+      </a>
     </section>
-    <section class="story">
-      <div class="stamps">
-        <a href="/#14"><img src="/thumb/14_Slippers.jpg" alt="藍白拖"></a>
-        <a href="/#101"><img src="/thumb/101_WhiteChampaca.jpg" alt="路口玉蘭花"></a>
-        <a href="/#57"><img src="/thumb/57_CandiedTomatoes.jpg" alt="番茄糖葫蘆"></a>
-      </div>
-      <div>
+    <section class="invitation wrap" aria-label="給創作者的邀請">
+      <p><span>歡迎把這些<em>小小的台灣</em>，</span><span>放進你的簡報、遊戲，</span><span>或任何想讓這座島出現的故事裡</span></p>
+      <svg viewBox="0 0 180 115" class="postmark" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round">
+          <circle cx="105" cy="56" r="51"/><circle cx="105" cy="56" r="43"/>
+          <path d="M69 65l23-26 16 18 11-12 18 20M74 72q7-4 16 0t16 0 16 0 14 0M85 81q6-3 13 0t13 0 12 0"/>
+          <circle cx="117" cy="32" r="7"/>
+          <path d="M0 36q16-9 32 0t32 0M0 46q16-9 32 0t32 0M0 56q16-9 32 0t32 0M0 66q16-9 32 0t32 0"/>
+        </g>
+      </svg>
+    </section>
+    <div class="notes wrap">
+      <section>
         <h2>為什麼叫「呆灣有影」？</h2>
-        <p>「呆灣」借了台語「台灣」（Tâi-uân）的音。<br>「<a href="https://sutian.moe.edu.tw/zh-hant/su/2555/">有影</a>」（ū-iánn）是台語的「真的」。</p>
-        <p>光一照，每個 3D 模型也都有了影子。<br>小小一雙藍白拖，連影子都像極了家門口那雙。<br>那些我們一起過的日子，有影。</p>
-      </div>
-    </section>
+        <p>「呆灣」借了台語「台灣」的音 Tâi-uân<br>「<a href="https://sutian.moe.edu.tw/zh-hant/su/2555/">有影</a>」讀作 ū-iánn，意思是「真的」</p>
+        <p>光一照，每個 3D 模型也都有了影子<br>小小一雙藍白拖，連影子都像極了家門口那雙<br>那些我們一起過的日子，有影</p>
+        <div class="stamps">
+          <a href="/#14"><img width="360" height="360" src="/thumb/14_Slippers.jpg" alt="藍白拖"></a>
+          <a href="/#101"><img width="360" height="360" src="/thumb/101_WhiteChampaca.jpg" alt="路口玉蘭花"></a>
+          <a href="/#57"><img width="360" height="360" src="/thumb/57_CandiedTomatoes.jpg" alt="番茄糖葫蘆"></a>
+        </div>
+      </section>
+      <section id="making">
+        <h2>我和 AI 怎麼做這些模型？</h2>
+        <p>我和 AI 一起挑出 150 件台灣日常<br>我決定風格，看著每一版，挑出還不夠像的地方</p>
+        <p>有一版的芒果雪花冰，芒果看起來像豆腐<br>那一碗，我請 AI 重做了！</p>
+        <p>AI 參考實物照片，寫程式在 Blender 裡用幾何形狀搭出模型<br>製作時沒有匯入別人的 3D 模型，也沒有把參考照片當成貼圖</p>
+        <div class="sources">
+          <a href="https://github.com/leka-wu/taithree/blob/main/實物參考與造型筆記.md">照片出處與造型筆記 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/leka-wu/taithree/tree/main/Sources">建模程式 <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
   </main>
-  <footer><strong>樂咖 Leka Wu</strong><a href="mailto:leka@lekawu.com">leka@lekawu.com</a><a href="https://lekawu.com/">個人網站 ↗</a><a href="https://github.com/leka-wu/taithree">GitHub ↗</a></footer>
+  <footer class="wrap">
+    <strong>樂咖 Leka Wu</strong>
+    <a href="mailto:leka@lekawu.com">寫信給我</a>
+    <a href="https://lekawu.com/">個人網站 ↗</a>
+    <a href="https://github.com/leka-wu/taithree">GitHub ↗</a>
+  </footer>
 </body>
 </html>
