@@ -4,17 +4,17 @@
 
 ## 使用原始模型
 
-> 3D 模型〈雙卡收錄音機〉出自[《島嶼有影 • 台灣生活百景》](https://taithree.lekawu.com/)，© 2026 樂咖 / Leka Wu，採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權，未修改。原素材按現狀提供，不提供保證。
+> 3D 模型〈雙卡收錄音機〉出自[《呆灣有影》](https://daiwan.lekawu.com/)，© 2026 樂咖 / Leka Wu，採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權，未修改。原素材按現狀提供，不提供保證。
 
 ## 使用修改後的模型
 
-> 3D 模型〈巷口早餐店〉出自[《島嶼有影 • 台灣生活百景》](https://taithree.lekawu.com/)，© 2026 樂咖 / Leka Wu，採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權。本作品已調整招牌文字及外牆配色。原素材按現狀提供，不提供保證。
+> 3D 模型〈巷口早餐店〉出自[《呆灣有影》](https://daiwan.lekawu.com/)，© 2026 樂咖 / Leka Wu，採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權。本作品已調整招牌文字及外牆配色。原素材按現狀提供，不提供保證。
 
 ## 純文字版
 
 ```text
-3D 素材《島嶼有影 • 台灣生活百景》© 2026 樂咖 / Leka Wu
-https://taithree.lekawu.com/
+3D 素材《呆灣有影》© 2026 樂咖 / Leka Wu
+https://daiwan.lekawu.com/
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 素材按現狀提供，不提供保證。
 本作品使用原始版本，未修改。

@@ -249,11 +249,11 @@ def m46():
     # A band of two small rolling waves and air bubbles.
     for j in range(2):
         tube([(.428*sin(tau*k/96),-.428*cos(tau*k/96),.421+.079*j+.036*sin(6*tau*k/96+.74*j)) for k in range(96)],.012 if j==0 else .014,foam,False,True)
-    for i in range(7):
-        a=i*tau/7+.16
-        ring((.421*sin(a),-.421*cos(a),.702),.083,.019,foam,(pi/2,0,a))
-        for da,z,r in [(-.253,.596,.027),(.286,.792,.043),(.317,.64,.013)]:
-            ball((.423*sin(a+da),-.423*cos(a+da),z),(r*2,)*3,'FFD260' if z==.596 else foam)
+    for j in range(4):
+        a=j*tau/4+.18
+        cyl((.417*sin(a),-.417*cos(a),.737),.123,.036,'FFBC40',.013,(pi/2,0,a))
+        ring((.431*sin(a),-.431*cos(a),.737),.125,.017,foam,(pi/2,0,a))
+        tube([(.44*sin(a+d),-.44*cos(a+d),.739+.043*sin(d*12)) for d in [-.201,-.101,0,.101,.201]],.013,foam)
     # Shoulders of the marble cage, deep pinches in the front and back.
     for s in [-1,1]:
         tube([(s*.091,0,1.18),(s*.172,0,1.252),(s*.258,0,1.321),(s*.293,0,1.436),(s*.252,0,1.617),(s*.194,0,1.786)],.071,cel)

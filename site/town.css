@@ -71,3 +71,9 @@ a{color:var(--ink);text-decoration:none}
 @media(max-width:620px) and (min-height:680px) and (max-aspect-ratio:2/3){
   canvas,#fallback{height:calc(100% - 96px)}
 }
+
+header .brand{pointer-events:auto}
+.brand img{width:clamp(190px,19vw,294px);height:auto;display:block}
+.near .brand img{width:177px}
+@media(max-width:720px){.brand img{width:151px}.near .brand img{width:124px}}
+@media(max-width:365px){.brand img{width:125px}.near .brand img{width:108px}}

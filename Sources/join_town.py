@@ -49,6 +49,7 @@ def add(f,i,t=None):
 add(D/'Terrain.glb',0)
 for i in sorted(layout):add(P/'GLB'/(f'{i:02d}_'+names[i-1][1]+'.glb'),i,layout[i])
 g['buffers']=[dict(byteLength=len(blob))]
+g['asset']['copyright']='© 2026 樂咖 / Leka Wu · 呆灣有影 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://daiwan.lekawu.com/'
 js=json.dumps(g,separators=(',',':'),ensure_ascii=False).encode()
 js+=b' '*((-len(js))%4)
 (P/'Coast.glb').write_bytes(struct.pack('<4s4I',b'glTF',2,len(blob)+len(js)+28,len(js),0x4e4f534a)+js+struct.pack('<I4s',len(blob),b'BIN\0')+blob)

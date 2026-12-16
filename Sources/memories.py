@@ -308,21 +308,22 @@ def m82():
         ring((x,y,h+.044),.428,.022,'EFFBE7')
         cyl((x,y,h+.101),.068,.079,c,.015,n=24)
         ball((x,y,h+.159),(.222,.221,.134),'E5FAF0')
-        for i in range(4):
-            for a in [-pi/2+k*.65+.065*(i%2) for k in range(-2,3)]:
-                p=(x+.303*cos(a),y+.303*sin(a),.181+.167*i+rnd.uniform(-.014,.014))
-                ball(p,(.201,.193,.149),rnd.choice(sweet),(.15,rnd.uniform(-.38,.38),a))
-        for i in range(5):
-            a=i*tau/5
-            ball((x+.171*cos(a),y+.171*sin(a),.781-.041*j),(.235,.212,.169),rnd.choice(sweet),(.17,.1,a))
-        for i in range(4):
-            ball((x+.016,y-.025,.19+.171*i),(.408,.36,.183),rnd.choice(sweet))
+        for i in range(3):
+            z=.22+.293*i
+            for k in [-1,1]:
+                col=sweet[(i+k+1)%3]
+                xx=x+.179*k
+                box((xx,y-.041,z),(.332,.597,.252),col,.105,(0,.081*k,.063*i))
+                tube([(xx-.083,y-.337,z-.071),(xx,y-.353,z),(xx+.083,y-.337,z+.071)],.029,'FFFAE1')
         for off in [-1.03,.975]:
             a=-pi/2+off
             tube([(x+.435*cos(a),y+.435*sin(a),z) for z in [.073,h-.016]],.014,'ECFFFA',False)
         tube([(x+.426*cos(pi*j/48),y+.426*sin(pi*j/48),.11) for j in range(48,97)],.011,'DAFAF7',False)
-    for i in range(3):
-        ball((-.827+.261*i,-.524-.044*i,.086),(.214,.193,.162),['FFBA4C','F76277','7AD5BA'][i])
+    for i in [-1,1]:
+        x=-.342+i*.296
+        ball((x,-.584,.12),(.325,.228,.231),['F5924E','F76277'][int(i>0)])
+        for a in [-1,1]:
+            cone((x+.197*a,-.584,.123),.113,.038,.142,'FFEA9A',.022,(0,-a*pi/2,0),n=8)
 def m83():
     # Slightly sloped hand-washing board
     a=.318

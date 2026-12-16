@@ -7,11 +7,11 @@ sys.path.insert(0,str(Path(__file__).absolute().parent))
 from make import *
 scene=clear()
 bpy.context.preferences.filepaths.save_version=0
-scene.name='島嶼有影 • Taiwan Everyday 100'
+scene.name='呆灣有影 • Taiwan Everyday 150'
 for c in list(scene.collection.children):bpy.data.collections.remove(c)
 bpy.context.view_layer.update()
 groups=[]
-for name in ['01  灶腳時光','02  巷口散步','03  點心時間','04  街頭巷尾','05  家裡的寶','06  來呷好料','07  街坊鄰居','08  放學以後','09  果香食光']:
+for name in ['01  灶腳時光','02  巷口散步','03  點心時間','04  街頭巷尾','05  家裡的寶','06  來呷好料','07  街坊鄰居','08  放學以後','09  果香食光','10  街景與山林','11  文具與校園','12  街頭日常','13  新聞現場']:
     group=bpy.data.collections.new(name)
     scene.collection.children.link(group)
     groups.append(group)
@@ -20,7 +20,7 @@ for i,(title,en,meters) in enumerate(names,1):
     arrs,center,dims,allv=geom(obs)
     label=f'{i:02d}_{en}'
     sub=bpy.data.collections.new(f'{i:02d}  {title}  {en}')
-    groups[(i-1)//10 if i<=60 else 6 if i<=73 else 7 if i<=86 else 8].children.link(sub)
+    groups[(i-1)//10 if i<=60 else 6 if i<=73 else 7 if i<=86 else 8 if i<=100 else 12 if i==121 else 10 if i==146 else 9 if i<=110 else 10 if i<=130 else 11 if i<=142 else 12].children.link(sub)
     root=bpy.data.objects.new(f'{i:02d}  {title}',None)
     root.empty_display_type='CIRCLE';root.empty_display_size=.045
     sub.objects.link(root)
@@ -38,7 +38,7 @@ for i,(title,en,meters) in enumerate(names,1):
             sub.children.link(subsets[part])
         subsets.get(part,sub).objects.link(ob)
         ob.name=f'{i:02d}.'+ob.name
-    root.location=(((i-1)%10-4.5)*2.65,(4.5-(i-1)//10)*4.94,0)
+    root.location=(((i-1)%10-4.5)*2.65,(7-(i-1)//10)*4.94,0)
     root.rotation_euler[2]=.25
     root['GLB_scale']=meters/2.1
     root['item']=label
@@ -60,8 +60,8 @@ cam=bpy.data.objects.new('Overview',bpy.data.cameras.new('Overview'))
 light_col.objects.link(cam)
 scene.camera=cam
 cam.data.type='ORTHO'
-cam.data.ortho_scale=30.6
-scene.render.resolution_x=1700;scene.render.resolution_y=1900;scene.render.resolution_percentage=100
+cam.data.ortho_scale=46.5
+scene.render.resolution_x=1700;scene.render.resolution_y=2750;scene.render.resolution_percentage=100
 cam.rotation_euler=(pi/2-.642,0,0)
 rot=cam.rotation_euler.to_quaternion()
 cam.location=Vector((0,0,.83))+rot@Vector((0,0,48))
@@ -71,7 +71,7 @@ for screen in bpy.data.screens:
             s=area.spaces.active
             s.region_3d.view_perspective='ORTHO'
             s.region_3d.view_rotation=rot
-            s.region_3d.view_distance=31.2
+            s.region_3d.view_distance=43.2
             s.region_3d.view_location=Vector((0,0,.8))
             s.shading.type='SOLID';s.shading.color_type='MATERIAL'
             s.shading.light='STUDIO';s.shading.studio_light='paint.sl'
@@ -81,5 +81,8 @@ for screen in bpy.data.screens:
 bpy.context.view_layer.update()
 for o in bpy.context.selected_objects:o.select_set(False)
 txt=bpy.data.texts.new('開始使用 • README')
-txt.write('島嶼有影 / Taiwan Everyday 100\n每個編號有一個父物件，移動它即可移動整組。在大綱視圖展開各件集合，可單獨編輯小零件。\n這是等大展示場景。需要接近實物的建議尺寸時，請匯入 GLB 或把父物件的 XYZ 縮放一起設為自訂屬性 GLB_scale 的值，並清除父物件的旋轉。\nAll geometry is editable. Each parent is turned slightly for display. Use GLB files to place individual items at their approximate metre scales.')
-bpy.ops.wm.save_as_mainfile(filepath=str(dest/'Taiwan_Everyday_100.blend'),compress=True)
+txt.write('呆灣有影 / Taiwan Everyday 150\n每個編號有一個父物件，移動它即可移動整組。在大綱視圖展開各件集合，可單獨編輯小零件。\n這是等大展示場景。需要接近實物的建議尺寸時，請匯入 GLB 或把父物件的 XYZ 縮放一起設為自訂屬性 GLB_scale 的值，並清除父物件的旋轉。\nAll geometry is editable. Each parent is turned slightly for display. Use GLB files to place individual items at their approximate metre scales.')
+scene['Copyright']='© 2026 樂咖 / Leka Wu · 呆灣有影 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://daiwan.lekawu.com/'
+scene['License']='https://creativecommons.org/licenses/by/4.0/'
+scene['Source']='https://daiwan.lekawu.com/'
+bpy.ops.wm.save_as_mainfile(filepath=str(dest/'Taiwan_Everyday_150.blend'),compress=True)

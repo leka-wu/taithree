@@ -73,25 +73,51 @@ def m51():
     ring((0,0,.631),1.087,.046,'FFF5DF')
     ring((0,0,.54),1.073,.013,'FFF5DF')
     ring((0,0,.087),.49,.023,'308F8E')
-    for i in range(22):
-        a=tau*i/22
-        _spec((.988*cos(a),.988*sin(a),.402),(.07,.075,.065),'FFF5DF')
-    ball((0,0,.67),(1.95,1.95,.58),'F8A82C')
-    # Folded ribbons of ice wrap around a mound.
+    # Seven broad arcs on the bowl are painted into the glaze.
+    for i in range(7):
+        a=tau*i/7
+        tube([(r*cos(t),r*sin(t),z) for t,r,z in [(a-.299,1.009,.435),(a-.207,.934,.345),(a,.897,.313),(a+.207,.934,.345),(a+.299,1.009,.435)]],.013,'FFFEEC')
+    ball((0,0,.658),(1.987,1.987,.532),'F49D19')
+    for k in range(10):
+        z=.616+.089*k
+        r=.939-.044*k-.0003*k*k*k
+        _fluted(r,z,.173,.056,['FFF5CC','FFF9E2','FFE39B','FFF9DE'][k%4],7,k*.482)
+
+    # Taper both ends of each mango cheek; the convex outside is bright gold
+    # and the slightly flatter cut is deep orange. Nest them like fan blades.
+    def cheek(pos,rot,size,c):
+        with _pose(pos,rot,size):
+            rows=[]
+            for k in range(23):
+                a=pi*(k+.11)/22.22
+                x=-.436*cos(a)
+                w=sin(a)**.759*(1-.18*cos(a))
+                rows.append([(x,.172*w*_round(cos(t),.741)+.181*(1-(x/.436)**2),
+                              .145*w*(sin(t) if sin(t)>0 else sin(t)*.696)+.156*(1-(x/.436)**2)) for t in _ang(28)])
+            o=_loft(rows,c)
+            o.data.materials.append(mat('FF8611'))
+            for f in o.data.polygons:
+                if f.center.z<.015:f.material_index=1
+            _stroke([(-.19,.105,.224),(-.069,.116,.271),(.044,.128,.284)],.011,'FFDF74')
     for k in range(9):
-        z=.67+.092*k;r=.883-.051*k
-        _fluted(r,z,.168,.088,['FFF9E2','FFE69C','FFF1BD'][k%3],12,k*.58)
-    for k in range(14):
-        a=tau*k/14
-        box((.922*cos(a),.922*sin(a),.775+rng.uniform(-.035,.025)),(.362,.359,.342),['FFAE1F','FF8F13','FFC12C'][k%3],.068,(rng.uniform(-.25,.16),.12,a+.1*rng.random()))
-    for k in range(8):
-        a=tau*k/8+.11
-        box((.728*cos(a),.728*sin(a),1.036+rng.uniform(-.024,.059)),(.326,.346,.315),['FFAA12','FFC534'][k%2],.067,(.125,.46,a))
-    ball((-.025,.012,1.571),(.824,.838,.658),'FFAF16')
-    for a in _ang(16):
-        _spec((.352*cos(a),.352*sin(a),1.487),(.157,.16,.118),'FFA522')
-    for a in (-.52,.78):
-        _leaf((-.07,-.029,1.827),(.57,.24,a),.435,.233,'58B660','C5EA80')
+        a=tau*k/9+.046
+        cheek((.809*cos(a),.809*sin(a),.747+rng.uniform(-.019,.02)),(-.583,.283,a-pi*.643),1.003,['FFAE00','FFC408','FF9510'][k%3])
+    for k in range(5):
+        a=tau*k/5-.21
+        cheek((.581*cos(a),.581*sin(a),.975+rng.uniform(-.029,.028)),(-.24,-.36,a-pi*.338),.89,['FFA008','FFC317'][k%2])
+    # Golden purée trickles over the white flakes in irregular ribbons.
+    for a,l in [(-1.554,.427),(-.628,.301),(-2.615,.382),(.351,.27),(1.941,.32)]:
+        path=[]
+        for k in range(9):
+            m=k/8;r=.295+m*l;t=a+.135*sin(6.21*m)
+            path.append((r*cos(t),r*sin(t),1.58-.628*m*l/.544-.087*m*m))
+        _stroke(path,.038,'FFB40A')
+    # A fan of ripe slices crowns the mound. Each cut has a distinct
+    # tapered end and a sliver of gold catches light on the upper edge.
+    for i,(x,y,z,a) in enumerate([(-.211,.227,1.572,.389),(-.118,.078,1.54,.55),(-.038,-.055,1.478,.79),(.077,-.145,1.426,1.034)]):
+        cheek((x,y,z),(-.725,.315,a),1.079,['FFA110','FFC512','FFAC08','FFB604'][i])
+    for a in (.13,1.69):
+        _leaf((-.335,.056,1.677),(.572,.201,a),.412,.21,'4CA640','BFE072')
     with _pose((.569,.378,1.18),(-.25,.407,.31)):
         box((0,0,.288),(.126,.067,1.035),'F15D5D',.03)
         ball((0,0,.795),(.128,.071,.112),'F15D5D')
@@ -107,22 +133,23 @@ def m52():
             _spec((.285,-.082,.021),(.081,.053,.051),'F6BE4D')
     _fluted(.964,.226,.162,.055,'D67A2B',10)
     _fluted(.935,.287,.162,.079,'FFC142',10,1.48)
-    for i in range(14):
-        a=tau*i/14
-        ball((.784*cos(a),.784*sin(a),.369+.022*sin(4*a)),(.281,.365,.133),['FFF1B9','FFDA6A','FFB52C'][i%3],(.0,.09,a+.2))
-    for i in range(12):
-        a=tau*i/12-.18
-        _leaf((.604*cos(a),.604*sin(a),.409),(.01,.21,a-pi/2),.315+.08*sin(3*a),.153,['377E41','71B044'][i%2],'B4CC5D',.08)
-    _fluted(.743,.404,.108,.168,'DA4B2E',6,.83)
-    _fluted(.661,.427,.088,.163,'F66A3D',6,.83)
+    for i in range(10):
+        a=tau*i/10
+        ball((.784*cos(a),.784*sin(a),.369+.022*sin(4*a)),(.304,.412,.133),['FFF1B9','FFDA6A','FFB52C'][i%3],(.0,.09,a+.2))
+    for i in range(7):
+        a=tau*i/7-.18
+        _leaf((.604*cos(a),.604*sin(a),.409),(.01,.21,a-pi/2),.328+.08*sin(3*a),.212,['377E41','71B044'][i%2],'B4CC5D',.08)
+    with _pose((.016,-.047,0),(0,0,-.22)):
+        _fluted(.766,.393,.108,.132,'CB532D',5,.21)
+        _fluted(.672,.417,.088,.153,'E77848',5,.43)
     # Plump, irregular oyster mantles with a contrasting curled edge.
-    for k,(x,y,a) in enumerate([(-.596,-.277,1.21),(-.21,-.487,-.84),(.314,-.457,.69),(.583,-.012,1.9),(.18,.36,-.29),(-.412,.289,2.61),(-.08,-.017,.56)]):
-        with _pose((x,y,.497-.026*(k==0)),(.03,-.14,a),rng.uniform(.88,1.12)):
+    for k,(x,y,a) in enumerate([(-.596,-.277,1.21),(-.21,-.487,-.84),(.314,-.457,.69),(.583,-.012,1.9),(.18,.36,-.29),(-.412,.289,2.61)]):
+        with _pose((x,y,.497-.026*(k==0)),(.03,-.14,a),rng.uniform(1.,1.27)):
             ball(Z,(.35,.211,.111),'674B44')
             ball((-.04,-.013,.041),(.285,.188,.143),'F1D7AE')
             ball((.096,.00,.024),(.152,.144,.092),'AE896A')
             _stroke([(-.095,-.068,.071),(.017,-.081,.081),(.087,-.065,.065),(.129,-.02,.054),(.109,.019,.066)],.021,'785C54')
-    for j,(x,y) in enumerate([(-.31,-.20),(.064,-.29),(.394,-.165),(-.46,.045),(.233,.184),(-.171,.212),(.369,.452),(-.62,.465)]):
+    for j,(x,y) in enumerate([(-.31,-.20),(.064,-.29),(.394,-.165),(-.46,.045),(.233,.115),(-.139,.203)]):
         ring((x,y,.531),.05,.016,['429B4D','9FCE48'][j%2],(.14,.092,0))
         _spec((x+.061,y+.042,.519),(.068,.066,.041),'FBDC6B')
 
@@ -147,7 +174,7 @@ def m53():
     rng=Random(53)
     for i in range(2):
         for k in range(3):
-            with _pose(((k-1)*.755+.039*i,(i-.5)*.656,.408+.066*i),(-.14+.019*k,.031*(k-1),(.10,-.074,.10,-.08,.0,.136)[i*3+k])):
+            with _pose(((k-1)*.755+.039*i,(i-.5)*.656,.408+.066*i),(-.14+.019*k,.031*(k-1),(.131,-.202,.148,-.19,.127,.167)[i*3+k])):
                 # flattened pastry cylinders, with a visible curl of dough
                 rows=[]
                 for y,r in [(-.27,.15),(-.28,.90),(-.27,.973),(-.225,1),(.235,1),(.27,.965),(.28,.89),(.28,.2)]:
@@ -161,11 +188,13 @@ def m53():
                     _stroke([curl(j/39) for j in range(40)],.032,'FFF0BC')
                     _spec((-.151,s*.303,-.029),(.061,.026,.084),'64AA46',(0,.27,0))
                     _spec((.085,s*.302,.119),(.083,.025,.055),'70AC50')
-                for j in range(8):
-                    x=rng.uniform(-.255,.255);y=rng.uniform(-.185,.197)
-                    _spec((x,y,.219*(1-(abs(x)/.355)**2.61)**.415),(.072+rng.random()*.082,.086,.028),('D98D3F','ECAA58','D98D3F','83B54C')[j%4],(.0,x*1.3,j*.7))
+                for j in range(3):
+                    x=rng.uniform(-.225,.217);y=rng.uniform(-.185,.197)
+                    _spec((x,y,.219*(1-(abs(x)/.355)**2.61)**.415),(.101+rng.random()*.097,.096,.015),('D98D3F','ECAA58','D98D3F','83B54C')[j%4],(.0,x*1.3,j*.7))
                 _stroke([(-.269,.061,.167),(-.17,.088,.209),(.0,.062,.232),(.184,-.034,.211),(.281,-.091,.158),(.311,-.093,.129)],.038,'8B4330')
                 ball((.326,-.091,.117),(.082,.099,.124),'8B4330')
+                if i==0 and k!=0:
+                    _stroke([(-.223,-.021,.192),(-.096,-.059,.223),(.018,-.124,.238),(.191,-.202,.206),(.22,-.242,.156)],.026,'CB652A')
     _toothpick((.669,.358,.572),(-.13,.282,.095))
     _toothpick((.671,.401,.586),(-.185,-.038,.095))
 
@@ -173,7 +202,7 @@ def m54():
     rng=Random(54)
     def shape(a):
         u=.756*cos(a);w=sin(a)
-        x=u*(1+.19*w);z=1.29+.958*w-.11*cos(a)+.067*sin(3*a)+.041*cos(5*a)+.026*cos(12*a)
+        x=u*(1+.19*w);z=1.29+.958*w-.11*cos(a)+.067*sin(3*a)+.054*cos(5*a)+.031*cos(12*a)+.017*sin(17*a)
         return x,z
     rows=[]
     for i in range(25):
@@ -183,34 +212,18 @@ def m54():
         for j in range(78):
             a=tau*j/78
             x,z=shape(a)
-            y=.207*_round(sin(b),.77)+r*r*(.008*sin(17*a+1.04*i)+.006*cos(9*a+1.32*i))
+            y=.207*_round(sin(b),.77)+r*r*(.019*sin(10*a+.447*i)+.014*cos(7*a+.782*i))
             row.append((r*x,y,1.29+r*(z-1.29)))
         rows.append(row)
-    _loft(rows,'E89438')
-    # A field of two-tone sweet potato starch crumbs follows the cutlet surface.
-    for side in (-1,1):
-        for k,n in enumerate([7,11,15,18,21,27,32,35,36]):
-            b=(k+.5)/9*pi/2; r=sin(b)**.69
-            for j in range(n):
-                a=-.344+(pi+.688)*(j+rng.random()*.73)/n
-                x,z=shape(a)
-                x*=r;z=1.29+r*(z-1.29)
-                if z<1.111:continue
-                d=rng.uniform(.058,.136)
-                c=rng.choice(['F7BA4C','F3A53C','FFCB62','D98030','EDA038'])
-                _spec((x,side*.208*cos(b)**.77,z),(d,.87*d,1.02*d),c,(k,.06*j,a))
-        for j in range(15):
-            x=(j%5-2)*.093+rng.uniform(-.024,.023)
-            z=1.195+(j//5)*.077+rng.uniform(-.019,.018)
-            d=rng.uniform(.069,.119)
-            _spec((x,side*.21,z),(d,.91*d,d),rng.choice(['F6B34A','E38831','FFC155']))
-    for i in range(26):
-        a=pi*(i+.17)/26
-        x,z=shape(a)
-        if z>1.15:_spec((x,0,z),(.126,.132,.115),'F7B34A')
-    for j in range(19):
-        x=rng.uniform(-.46,.46);z=rng.uniform(1.305,1.923)
-        _spec((x,-.224+.052*abs(x),z),(.038,.054,.051),'925331',(j,.13,j*.9))
+    cutlet=_loft(rows,'E99A41')
+    cutlet.data.materials.append(mat('D98028'))
+    cutlet.data.materials.append(mat('EFA344'))
+    for f in cutlet.data.polygons:
+        x,y,z=f.center
+        shade=sin(13*x+z*7)+.61*sin(11*z-7*x)
+        if abs(y)<.074:f.material_index=1
+        elif shade>.91:f.material_index=2
+
     # Folded takeaway bag with a matching zig-zag edge on both faces.
     def bag(t,x,side):
         return (x*(.665+.175*t),side*(.124+t*.183+.045*(1-x*x)),.027+1.112*t)
@@ -255,16 +268,14 @@ def m55():
             rows=[]
             for r,z in [(.73,0),(.91,.016),(.994,.093),(1,.322),(.961,.415),(.871,.458),(.685,.472),(.49,.448),(.35,.381),(.144,.34)]:
                 rows.append([(.286*r*_round(cos(t),.32),.274*r*_round(sin(t),.32),z+.009*sin(5*t)) for t in _ang(32)])
-            _loft(rows,'ED983E')
-            ball((0,0,.417),(.274,.259,.071),'A04426')
-            for j in range(7):
-                b=tau*j/7
-                _spec((.104*cos(b),.083*sin(b),.449),(.057,.066,.054),['7E3523','BA502E','F5C47A'][j%3])
-            _onion(-.02,.014,.479,a+.139)
-            for k in range(11):
-                u=rng.uniform(-.193,.195);z=rng.uniform(.082,.392)
-                _spec((u,-.265,z),(.063,.024,.037),'CC7429',(.0,u*6,0))
-                _spec((.28,u,.468-z),(.018,.047,.043),'FFD465')
+            tofu=_loft(rows,'DC853A')
+            tofu.data.materials.append(mat('F5AC4C'))
+            for f in tofu.data.polygons:
+                if f.center.z>.389:f.material_index=1
+            ball((0,0,.413),(.339,.311,.109),'8F3925')
+            _stroke([(.036,-.101,.448),(.055,-.182,.476),(.023,-.226,.472),(-.012,-.263,.443),(-.019,-.264,.344)],.024,'A04426')
+            _onion(-.032,.017,.475,a+.139)
+            _stroke([(.037,.12,.46),(.059,.014,.476),(.108,-.042,.462)],.021,'E9B763')
     # Ruffled pickled cabbage on one side of the plate.
     for j in range(8):
         x,y,z=[(.601,-.429,.251),(.762,-.207,.272),(.695,.16,.279),(.469,.482,.241),(.477,-.231,.385),(.536,.067,.46),(.447,.323,.416),(.745,-.044,.546)][j]
@@ -307,25 +318,31 @@ def m56():
             tube(path,.016,indigo,False)
         _spec(wall(a,.613),(.066,.05,.065),indigo,(0,.09,a))
     cyl((0,0,.885),1.076,.154,'9A3B20',.063)
-    for k in range(19):
+    for k in range(5):
         a=rng.random()*tau;r=rng.uniform(.68,.99)
         s=rng.uniform(.035,.109)
         _spec((r*cos(a),r*sin(a),.965),(s,s,.017),'E27329')
     # Long noodles in staggered waves at the front of the bowl.
-    for i in range(7):
-        y=-.866+.092*i;w=.96*sqrt(1-y*y)
+    for i in range(6):
+        y=-.836+.093*i;w=.96*sqrt(1-y*y)
         pts=[]
         for j in range(29):
             t=j/28;x=w*(2*t-1)
             pts.append((x,y+.074*sin(10*t+.22*i)+.045*cos(i*.44+5*t),.948+.036*sin(11*t+i*.238)+.081*sin(pi*t)+.006*i-.128*(2*t-1)**10))
-        tube(pts,.047,['FFDD83','FFF0B1'][i%2],False)
+        tube(pts,.055,['FFDD83','FFF0B1'][i%2],False)
     for i in range(4):
         r=.625+.092*i
         pts=[(r*cos(a),r*sin(a),.963+.05*sin(5*a)+.01*i-.133*((a-.293)/1.053)**12) for a in [-.76+.078*j for j in range(28)]]
         tube(pts,.044,['FFF2BF','FFDD83'][i%2],False)
     for i,(x,y,a,w,h) in enumerate([(-.475,-.236,-.42,.496,.281),(.056,-.17,.138,.559,.32),(.501,.03,-.31,.43,.354),(-.118,.279,.441,.445,.243),(.311,.472,-.13,.416,.31)]):
         with _pose((x,y,1.013),(.13,-.117,a)):
-            box((0,0,.016),(w,.425,h),['923C23','AD5027','90391F'][i%3],.102)
+            beef=box((0,0,.016),(w,.425,h),['853B22','A1512C','823824'][i%3],.115)
+            for v in beef.data.vertices:
+                x,y,z=v.co
+                v.co.x+=.033*sin(13*y+6*z)
+                v.co.y+=.025*cos(12*x+3*z)
+                v.co.z+=.019*cos(12*y+5*x)
+            beef.data.update()
             for s in (-1,1):
                 u=w*s*.16
                 _stroke([(u,-.204,.012),(u-.017,-.189,h*.33),(u+.044,-.111,h*.53),(u+.022,-.017,h*.56),(u-.032,.062,h*.534),(u+.017,.164,h*.429)],.018,['EDAB63','CC6C38'][i%2])
@@ -339,41 +356,40 @@ def m56():
         _onion(x,y,z,.16)
 
 def m57():
-    rng=Random(57)
-    for j in range(2):
-        with _pose(((j-.5)*.724,(j-.5)*.258,.301),(.0,.0,.067-.196*j)):
-            cyl((0,-.063,0),.039,3.187,'D5A24E',.016,(pi/2,0,0),20)
-            cone((0,1.58,0),.038,.005,.142,'F1C477',.005,(-pi/2,0,0),16)
-            for k in range(4):
-                y=-.605+k*.579
-                c=['EA301F','F6481D','ED3620'][(j+k)%3]
-                with _pose((0,y,.0),(.0,.22*k-.072,.185*sin(k*4+j)),1+.026*cos(7*k+j)):
-                    # A deep plum tucked between the two halves of a cherry tomato.
-                    if j==0:
-                        for s in (-1,1):
-                            with _pose((0,.046*s,0),(-pi/2*s,.0,0)):
-                                lathe(Z,[(0,-.026),(.207,-.026),(.269,-.009),(.286,.029),(.268,.121),(.212,.18),(.126,.227),(.072,.232),(0,.217)],c,n=32)
-                        ball((0,-.002,.041),(.517,.125,.523),'642237')
-                        _spec((-.103,-.029,.267),(.132,.069,.053),'933642')
-                    else:
-                        ball(Z,(.565,.547,.584),c)
-                    # Edible sugar drips and gleams.
-                    _spec((-.117,.096,.244),(.054,.131,.033),'FFE7B0',(-.36,-.392,-.23))
-                    _spec((-.096,.003,.271),(.039,.039,.028),'FFF8CE')
-                    for l in range(6):
-                        a=tau*l/6+.213
-                        r=.256
-                        _spec((r*cos(a),r*sin(a),.095),(.067,.077,.059),'F88517')
-                    if j==1:
-                        for l in range(7):
-                            a=rng.random()*tau
-                            r=rng.uniform(.073,.225)
-                            x=r*cos(a);v=r*sin(a)
-                            _spec((x,v,.294*sqrt(1-(x/.282)**2-(v/.274)**2)),(.036,.076,.028),['FFD488','FFF6D1'][l%2],(-v*3.6,x*3.6,a+.826))
-            for k in range(3):
-                y=-.317+.579*k
-                ball((0,y,.005),(.19,.123,.179),'F9971B')
-                _spec((.077,y,.067),(.095,.077,.071),'FFBA3A')
+    # One diagonal bamboo skewer, four lacquered tomatoes. The plum is inserted
+    # in a shallow opening on one side, never a belt across the entire fruit.
+    with _pose(Z,(0,0,.826),ground=True):
+        cyl((-.085,0,.367),.028,3.864,'E6B665',.017,(0,pi/2,0),n=24)
+        for j,(x,r,c) in enumerate([(-.651,.357,'D81F1D'),(.056,.363,'EE301C'),(.776,.369,'D91214'),(1.479,.342,'F32D17')]):
+            with _pose((x,.006*sin(j),.356),(0,(j-1)*.028,0)):
+                syrup=mat(c)
+                syrup.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.125
+                globe=ball(Z,(2*r,2.055*r,2.05*r),syrup)
+                for v in globe.data.vertices:
+                    z=v.co.z
+                    v.co.x*=1.0-.041*z
+                    if j in (1,3) and z>0:
+                        # A wedge following the fruit's curve.
+                        v.co.z-=.172*exp(-((v.co.x+.14*v.co.y)/.21)**2)*max(0,z)
+                if j in (1,3):
+                    ball((.001,-.046,r*.818),(.127,.505,.154),'5C2223',(.159,-.047,.192))
+                    ball((.01,-.173,r*.766),(.112,.212,.161),'672429',(.409,.038,.172))
+                for step,width,col in [(.05,.025,'FFC04A'),(.21,.012,'FF9B2B')]:
+                    pts=[]
+                    for k in range(10):
+                        t=-1.07+.132*k
+                        pts.append((r*.815*cos(t),r*.84*sin(t),r*(.579+step*.2)))
+                    tube(pts,width,col)
+                for a,b,h in [(-.514,-.295,.24),(-.343,-.567,.075)]:
+                    u=Vector((a,b,sqrt(1-a*a-b*b))).normalized()
+                    o=ball(tuple(u*(r*1.023)),(r*.185,r*h*2.09,r*.064),'FFF6CD')
+                    o.rotation_euler=u.to_track_quat('Z','Y').to_euler()
+                if j<3:
+                    ball((r,.012,.005),(.194,.295,.237),'EE7621')
+                    tube([(r-.04,-.084,.107),(r,-.061,.123),(r+.056,-.087,.122)],.011,'FFC974')
+                if j in (0,2):
+                    ball((-.049,-.327,-.073),(.129,.113,.166),'FF932A',(-.37,0,.139))
+        ball((1.809,.008,.362),(.105,.159,.171),'E8781D')
 
 def m58():
     # Four scalloped lobes create the bell end and curl in to form the calyx.
@@ -383,7 +399,19 @@ def m58():
         k=1+.068*b*(1-z*.71)+.012*cos(8*a+z*3)
         return (r*k*cos(a),r*k*sin(a),z-.046*b*exp(-((i-4)/1.95)**2))
     with _pose((-.274,.128,.021),(.105,-.094,.143),1.16,ground=True):
-        _loft([[pear(a,i,r,z) for a in _ang(48)] for i,(r,z) in enumerate(prof)],'B01439')
+        rows=[]
+        for i,((r,z),(r1,z1)) in enumerate(zip(prof,prof[1:])):
+            for k in range(3):
+                t=k/3
+                rows.append([pear(a,i+t,r+(r1-r)*t,z+(z1-z)*t) for a in _ang(48)])
+        outer=_loft(rows,'9B1332')
+        for j in range(1,17):
+            t=j/16
+            c=''.join(f'{round(x+(y-x)*t):02X}' for x,y in [(155,222),(19,47),(50,66)])
+            outer.data.materials.append(mat(c))
+        for f in outer.data.polygons:
+            f.material_index=min(16,int(16*max(0,f.center.z-.2)/.95))
+        _stroke([(-.209,-.478,.422),(-.168,-.436,.607),(-.132,-.357,.798)],.015,'F7686B')
         cone((0,0,1.165),.051,.037,.174,'735635',.014,(-.173,.136,0),16)
         _leaf((0,0,1.218),(.158,-.068,1.506),.66,.299,'2F9658','95CD54',.21)
         _leaf((-.018,.005,1.209),(.139,.233,-1.142),.792,.366,'3F9948','B5D861',.24)
@@ -401,6 +429,7 @@ def m58():
                 _loft([path,[(x,y-.009,z)for x,y,z in path]],c)
             ball((0,-.027,.521),(.214,.027,.331),'F2CF9A')
             ball((0,-.043,.534),(.156,.028,.248),'FFE7BA')
+            ball((.021,-.052,.557),(.085,.031,.142),'E1A855',(0,.164,0))
             _stroke([(0,-.038,.204),(.018,-.037,.357),(0,-.039,.465)],.023,'FADEAB')
             for s in (-1,1):
                 _stroke([(s*.149,-.036,.308),(s*.224,-.034,.494),(s*.151,-.034,.728)],.013,'FFE2B7')
@@ -424,18 +453,23 @@ def m59():
             o=box((0,y,z),(w,d,h),c,min(.103,.49*h))
             for v in o.data.vertices:
                 x0,y0,z0=v.co
-                v.co.y+=.233*x0*x0+.033*sin(4*x0)
-                v.co.z+=.032*cos(4*x0-.22)+.016*sin(9*x0)
+                v.co.y+=.206*x0*x0+.039*sin(4*x0)+.089*abs(x0)**8
+                v.co.z+=.043*cos(4*x0-.22)+.019*sin(9*x0)
+            o.data.update()
         for i in range(5):
             x=-.574+i*.251
             _stroke([(x+.048,-.541+.233*x*x+.033*sin(4*x),.264+.03*cos(4*x)),(x,-.472+.233*x*x,.324+.015*cos(4*x)),(x-.052,-.349+.233*x*x,.334+.021*cos(4*x))],.012,'D57834')
-    for i in range(25):
-        x=rng.uniform(-.725,.743);y=-.438+.42*x*x+rng.uniform(-.074,.096)
-        _spec((x,y,.861+.033*sin(i)),(.182,.188,.162),['687127','778634','959436','9E9D36'][i%4],(.048*i,.063,.741*i))
-    for k in range(65):
-        x=rng.uniform(-.518,.558);y=-.547+.262*x*x+rng.uniform(-.038,.166)
-        d=rng.uniform(.028,.077)
-        _spec((x,y,.884+.037*cos(k)),(d,.93*d,.92*d),rng.choice(['FFD47F','EBA852','FFDE96']),(.06*k,.28,.43*k))
+    # Soft pleated pickles and a ribbon of finely milled peanut powder.
+    for i in range(5):
+        x=-.633+.316*i
+        with _pose((x,-.413+.381*x*x,.851),(.373,.022,.225*sin(3*i))):
+            rows=[]
+            for j in range(12):
+                u=j/11
+                rows.append([(.449*(u-.5),.168*sin(a),.052*sin(9.8*u+i)+.041*cos(a)+.049*sin(a)) for a in _ang(16)])
+            _loft(rows,'899932' if i%2 else '7C8A2F')
+    _stroke([(-.694,-.308,.849),(-.455,-.493,.879),(-.109,-.563,.901),(.317,-.517,.88),(.586,-.429,.854)],.041,'F1BE72')
+    before=set(bpy.data.objects)
     for i,(x,y,z,t) in enumerate([(-.507,-.556,.878,-.52),(.16,-.593,.929,.22),(.621,-.386,.882,.746)]):
         with _pose((x,y,z),(.31,.042,t)):
             _stroke([(-.008,.146,.029),(.005,.022,.017),(.019,-.118,.017)],.019,'58A33A')
@@ -445,6 +479,10 @@ def m59():
                 for k in (-1,1):
                     ball((.121*sin(a)+k*.046*cos(a),-.131*cos(a)+k*.046*sin(a),.021),(.101,.154,.057),'50AE4A',(.03,.014,a+k*.46))
                 tube([(0,0,.045),(.074*sin(a),-.073*cos(a),.051),(.148*sin(a),-.146*cos(a),.047)],.009,'B3D75B')
+
+    for ob in set(bpy.data.objects)-before:
+        ob.name='Cilantro'
+        ob['part']='Cilantro'
 
 def m60():
     # A sculpted seam with a gentle two-sided indentation and a bent point.
@@ -477,10 +515,14 @@ def m60():
                 val=min(len(shades)-1,j)
                 f.material_index=slots[shades[val]]
             for side in (-1,1):
-                with _pose((.057*side,-.665,.087),(.245,side*.56,side*1.506)):
-                    _leaf(Z,Z,.768,.298,'66AE44','C0DA58',.15)
+                with _pose((.057*side,-.665,.087),(.317,side*.621,side*1.506)):
+                    _leaf(Z,Z,.804,.367,'529C41','C0DA58',.15)
                     for v in (.23,.378,.507):
                         for sg in (-1,1):
                             tube([(0,v,.119*sin(pi*v/.768)+.015),(.092*sg,v+.071,.123*sin(pi*(v+.071)/.768)+.033)],.008,'B0D55B')
-    peach(1.12,(-.448,.196,0),.077)
-    peach(.746,(.599,-.381,.0),.397)
+    # Place the buns on individual parchment rounds.
+    for x,y,r in [(-.448,.196,.671),(.599,-.381,.448)]:
+        cyl((x,y,.026),r,.052,'FFF7D8',.021)
+        ring((x,y,.049),r*.934,.009,'F79F8D')
+    peach(1.12,(-.448,.196,.032),.077)
+    peach(.746,(.599,-.381,.034),.397)

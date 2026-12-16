@@ -12,7 +12,7 @@ worker.mkdir(parents=True,exist_ok=True)
 out.joinpath('config.json').write_text(json.dumps({'buildContext':{'isPreview':False}}))
 config={
     'name':'taithree', 'compatibilityDate':'2026-10-26',
-    'domains':['taithree.lekawu.com'], 'workersDev':False, 'previewUrls':False,
+    'domains':['daiwan.lekawu.com','taithree.lekawu.com'], 'workersDev':False, 'previewUrls':False,
     'assets':{'htmlHandling':'auto-trailing-slash','notFoundHandling':'404-page'}
 }
 worker.joinpath('worker.config.json').write_text(json.dumps(config,indent=2))
@@ -24,8 +24,8 @@ with TemporaryDirectory(dir=worker) as tmp:
     shutil.copytree(root/'Sources'/'thumb', staging/'thumb', ignore=ignore)
     shutil.copy2(root/'catalog.json', staging)
     items=json.loads((staging/'catalog.json').read_text())
-    if len(items)!=100 or len(list((staging/'GLB').glob('*.glb')))!=100:
-        raise ValueError('Expected 100 models')
+    if len(items)!=150 or len(list((staging/'GLB').glob('*.glb')))!=150:
+        raise ValueError('Expected 150 models')
     for num, item in enumerate(items,1):
         p=staging/'GLB'/item['file']
         if int(p.name.split('_')[0])!=num or hashlib.sha256(p.read_bytes()).hexdigest()!=item['sha256']:
@@ -39,4 +39,4 @@ with TemporaryDirectory(dir=worker) as tmp:
     if target.exists():
         target.rename(Path(tmp)/'previous')
     staging.rename(target)
-print('Validated 100 GLBs and thumbnails. Static site:',target)
+print('Validated 150 GLBs and thumbnails. Static site:',target)

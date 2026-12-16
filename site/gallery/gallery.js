@@ -19,7 +19,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTI
 USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 // SPDX-License-Identifier: MIT
-// 島嶼有影 · 模型與預覽圖採 CC BY 4.0，樂咖。
+// 呆灣有影 · 模型與預覽圖採 CC BY 4.0，樂咖。
 'use strict';
 (() => {
 const $ = id => document.getElementById(id);
@@ -32,13 +32,66 @@ let entries = [], current = -1, ids = [], filter = 0, pointerMap = new Map();
 let activeLoad, ready = false, spinning = false, frame = 0, previousFrame = 0;
 let gl, program, all = [], unit, yaw = .322, tilt = .425, zoom = 1;
 const number = i => String(i+1).padStart(2,'0');
-const cats = ['灶腳時光','巷口散步','點心時間','街頭巷尾','家裡的寶','來呷好料','街坊鄰居','放學以後','果香食光'];
-const category = i => i<60 ? Math.floor(i/10) : i<73 ? 6 : i<86 ? 7 : 8;
+const cats = ["小吃","甜點飲料","水果","居家","街景","交通","童玩","文具校園","山景","新聞現場"];
+const category=i=>cats.indexOf(entries[i].category);
 const fileURL = item => '/GLB/' + encodeURIComponent(item.file);
 const thumbnail = item => '/thumb/' + encodeURIComponent(item.file.replace(/\.glb$/i,'.jpg'));
-const address = i => 'https://taithree.lekawu.com/gallery/#' + number(i);
+const address = i => 'https://daiwan.lekawu.com/#' + number(i) + (noHerbs?'-plain':'');
 
 // The packaged GLBs use one or more meshes with indexed, non-interleaved triangle primitives.
+// The source GLB has a single optional, independent cilantro mesh. For a
+// herb-free download rebuild the accessor table and binary chunk, so that
+// importing the result into another editor also removes the leaves and stems.
+let noHerbs=false, herbURL='';
+function disposeHerbs(){
+  if(herbURL) URL.revokeObjectURL(herbURL);
+  herbURL='';
+}
+function withoutHerbs(bytes){
+  const n=new DataView(bytes.buffer).getUint32(12,true);
+  const g=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+n)));
+  const body=g.meshes.find(x=>x.name.endsWith('.body'));
+  if(!body || !g.meshes.some(x=>x.name.endsWith('.Cilantro')))throw Error('Missing garnish');
+  const materials=[],accessors=[],views=[],chunks=[];
+  let offset=0;
+  const move=id=>{
+    const a=g.accessors[id],v=g.bufferViews[a.bufferView];
+    const src=28+n+(v.byteOffset||0),pad=(-offset)&3;
+    if(pad){chunks.push(new Uint8Array(pad));offset+=pad}
+    chunks.push(bytes.subarray(src,src+v.byteLength));
+    views.push({...v,byteOffset:offset});offset+=v.byteLength;
+    return accessors.push({...a,bufferView:views.length-1})-1;
+  };
+  for(const part of body.primitives){
+    part.material=materials.push(g.materials[part.material])-1;
+    for(const key of Object.keys(part.attributes))part.attributes[key]=move(part.attributes[key]);
+    part.indices=move(part.indices);
+  }
+  const doc={asset:g.asset,scene:0,scenes:[{nodes:[0]}],nodes:[{name:body.name,mesh:0}],meshes:[body],materials,accessors,bufferViews:views,buffers:[{byteLength:offset}]};
+  doc.asset.extras={...doc.asset.extras,variant:'不加香菜',changes:'Cilantro removed by request'};
+  const encoded=new TextEncoder().encode(JSON.stringify(doc));
+  const extra=new Uint8Array((-encoded.length)&3).fill(32);
+  const jsonLength=encoded.length+extra.length,binPad=new Uint8Array((-offset)&3);
+  const bufSize=offset+binPad.length;
+  const head=new Uint32Array([0x46546c67,2,28+jsonLength+bufSize,jsonLength,0x4e4f534a]);
+  return new Blob([head,encoded,extra,new Uint32Array([bufSize,0x004e4942]),...chunks,binPad],{type:'model/gltf-binary'});
+}
+function setHerbs(omit,updateURL=true){
+  const item=entries[current];
+  if (!item?.cilantro)return;
+  noHerbs=omit;
+  if (omit&&!herbURL){$('dl').removeAttribute('href');return;}
+  $('withHerbs').setAttribute('aria-pressed',String(!omit));
+  $('noHerbs').setAttribute('aria-pressed',String(omit));
+  $('dl').href=omit?herbURL:fileURL(item);
+  $('dl').download=omit?item.file.replace('.glb','_NoCilantro.glb'):item.file;
+  if(updateURL)history.replaceState(history.state,'','#'+number(current)+(omit?'-plain':''));
+  $('feedback').hidden=$('manualCopy').hidden=true;
+  draw();
+}
+$('withHerbs').onclick=()=>setHerbs(false);
+$('noHerbs').onclick=()=>setHerbs(true);
+
 function shader(type,src){
  const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;
@@ -101,7 +154,7 @@ function loadModel(bytes){
  const a=buf(p.attributes.POSITION,0);buf(p.attributes.NORMAL,1)
  for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],a.min[k]);hi[k]=Math.max(hi[k],a.max[k])}
  const ind=buf(p.indices,-1),m=g.materials[p.material].pbrMetallicRoughness
- all.push({vao,buffers,n:ind.count,type:ind.componentType,rgb:m.baseColorFactor.slice(0,3),metal:m.metallicFactor})
+ all.push({garnish:mesh.name.endsWith('.Cilantro'),vao,buffers,n:ind.count,type:ind.componentType,rgb:m.baseColorFactor.slice(0,3),metal:m.metallicFactor})
  }
  gl.uniform3fv(uniforms.center,lo.map((v,i)=>(v+hi[i])/2))
  unit=1.38/Math.max(...lo.map((v,i)=>hi[i]-v))
@@ -115,10 +168,10 @@ function draw(){
  gl.uniform1f(uniforms.scale,unit)
  gl.uniform2f(uniforms.xy,zoom*Math.min(1,h/w),zoom*Math.min(1,w/h))
  gl.uniform2f(uniforms.angles,yaw,tilt)
- for(const o of all){gl.bindVertexArray(o.vao);gl.uniform3fv(uniforms.color,o.rgb);gl.uniform1f(uniforms.metal,o.metal);gl.drawElements(gl.TRIANGLES,o.n,o.type,0)}
+ for(const o of all){if(o.garnish&&noHerbs)continue;gl.bindVertexArray(o.vao);gl.uniform3fv(uniforms.color,o.rgb);gl.uniform1f(uniforms.metal,o.metal);gl.drawElements(gl.TRIANGLES,o.n,o.type,0)}
 }
 function reset(){
- const poses={"14": [0.6747, 0.9066], "15": [0.3097, 0.3473], "16": [0.0222, 0.3852], "11": [0.4089, 0.5264], "7": [0.3218, 0.5639], "19": [0.3218, 0.5935], "22": [0.3218, 0.6149], "25": [0.3218, 0.6007], "31": [0.4182, 0.4031], "32": [0.4182, 0.3415], "33": [0.2915, 0.5429], "34": [0.4182, 0.3858], "35": [0.4182, 0.4031], "36": [0.4636, 0.3903], "37": [0.9098, 0.4059], "38": [0.9736, 0.3562], "39": [0.3514, 0.3638], "40": [0.9098, 0.4775], "41": [0.4636, 0.6211], "42": [0.6273, 0.4104], "43": [0.4182, 0.4117], "44": [0.3218, 0.4299], "47": [0.3029, 0.8913], "48": [0.4182, 0.5015], "50": [0.2783, 0.8796], "52": [0.3218, 0.7591], "53": [0.2915, 0.6166], "55": [0.3218, 0.7591], "56": [0.3218, 0.6754], "57": [0.3805, 0.8913], "59": [0.2355, 0.3625], "49": [0.3097, 0.3723], "61": [0.3805, 0.3556], "62": [0.3631, 0.3421], "63": [0.4182, 0.4031], "64": [0.3631, 0.3774], "65": [0.4986, 0.3973], "66": [0.4229, 0.3498], "67": [0.9453, 0.3851], "68": [0.9453, 0.3851], "69": [0.852, 0.5139], "70": [0.2915, 0.3148], "71": [0.2915, 0.3061], "72": [0.3218, 0.3719], "73": [0.4182, 0.4453], "74": [0.5071, 0.5277], "75": [0.4182, 0.4201], "76": [0.1974, 0.2861], "77": [0.4182, 0.4698], "78": [0.4182, 0.5093], "79": [0.3218, 0.3534], "80": [0.3709, 0.7218], "81": [0.852, 0.4775], "83": [0.3805, 0.6389], "84": [0.5071, 0.3102], "85": [0.5071, 0.5631], "86": [0.3719, 0.3403], "87": [0.3631, 0.333], "88": [0.3631, 0.333], "89": [0.3631, 0.333], "90": [0.3631, 0.333], "91": [0.3631, 0.333], "92": [0.3631, 0.4675], "93": [0.3631, 0.7156], "94": [0.3631, 0.4675], "95": [0.3631, 0.7156], "96": [0.3631, 0.4675], "97": [0.3631, 0.7156], "98": [0.3631, 0.7156], "99": [0.3631, 0.4675], "100": [0.3631, 0.4675]}
+ const poses={"14":[0.6747,0.9066],"15":[0.3097,0.3473],"16":[0.0222,0.3852],"11":[0.4089,0.5264],"7":[0.3218,0.5639],"19":[0.3218,0.5935],"22":[0.3218,0.6149],"25":[0.3218,0.6007],"31":[0.4182,0.4031],"32":[0.4182,0.3415],"33":[0.2915,0.5429],"34":[0.4182,0.3858],"35":[0.4182,0.4031],"36":[0.4636,0.3903],"37":[0.9098,0.4059],"38":[0.9736,0.3562],"39":[0.3514,0.3638],"40":[0.9098,0.4775],"41":[0.4636,0.6211],"42":[0.6273,0.4104],"43":[0.4182,0.4117],"44":[0.3218,0.4299],"47":[0.3029,0.8913],"48":[0.4182,0.5015],"50":[0.2783,0.8796],"52":[0.3218,0.7591],"53":[0.2915,0.6166],"55":[0.3218,0.7591],"56":[0.3218,0.6754],"57":[-0.2242,1.1363],"59":[0.2355,0.3625],"49":[0.3097,0.3723],"61":[0.3805,0.3556],"62":[0.3631,0.3421],"63":[0.4182,0.4031],"64":[0.3631,0.3774],"65":[0.4986,0.3973],"66":[0.4229,0.3498],"67":[0.9453,0.3851],"68":[0.9453,0.3851],"69":[0.852,0.5139],"70":[0.2915,0.3148],"71":[0.2915,0.3061],"72":[0.3218,0.3719],"73":[0.4182,0.4453],"74":[0.5071,0.5277],"75":[0.4182,0.4201],"76":[0.1974,0.2861],"77":[0.4182,0.4698],"78":[0.4182,0.5093],"79":[0.3218,0.3534],"80":[0.3709,0.7218],"81":[0.852,0.4775],"83":[0.3805,0.6389],"84":[0.5071,0.3102],"85":[0.5071,0.5631],"86":[0.3719,0.3403],"87":[0.3631,0.333],"88":[0.3631,0.333],"89":[0.3631,0.333],"90":[0.3631,0.333],"91":[0.3631,0.333],"92":[0.3631,0.4675],"93":[0.3631,0.7156],"94":[0.3631,0.4675],"95":[0.3631,0.7156],"96":[0.3631,0.4675],"97":[0.3631,0.7156],"98":[0.3631,0.7156],"99":[0.3631,0.4675],"100":[0.3631,0.4675],"101":[0.2637,0.3345],"102":[0.5566,0.5637],"103":[0.2915,0.3825],"104":[0.1781,0.5261],"105":[0.3805,0.3058],"106":[0.2915,0.3907],"107":[-0.2355,0.3539],"108":[0.2915,0.3907],"109":[0.3805,0.3878],"110":[0.2823,0.4399],"111":[0.3218,0.6357],"112":[0.6435,0.4145],"113":[0.5191,0.9792],"114":[0.588,0.9905],"115":[0.588,0.7705],"116":[0.588,0.946],"117":[0.4049,1.0409],"118":[0.6947,1.0907],"119":[0.588,1.0644],"120":[0.4636,0.5594],"121":[0.3218,0.4429],"122":[0.6435,0.6107],"123":[0.4049,0.9652],"124":[0.4636,0.6641],"125":[0.4182,0.4698],"126":[0.4182,0.4698],"127":[0.4049,1.0053],"128":[0.5071,0.5277],"129":[0.9273,0.8761],"130":[0.3588,0.9104],"136":[0.3805,0.9783],"145":[0.3218,0.9018],"150":[-0.4182,0.4117],"146":[0.3588,0.7612]}
  ;[yaw,tilt]=poses[current+1]||[.322,.425];zoom=1
 }
 
@@ -179,6 +232,7 @@ cv.addEventListener('webglcontextlost', e => {
 cv.addEventListener('webglcontextrestored', () => { if(dlg.open)loadCurrent(); });
 function cancelCurrent() {
   pointerMap.clear();
+  disposeHerbs();
   activeLoad?.abort();
   spin(false);
   releaseModel();
@@ -188,6 +242,11 @@ async function loadCurrent() {
   const item = entries[current];
   const request = new AbortController();
   activeLoad = request;
+  $('herbs').hidden=true;
+  // An herb-free shared link must never offer the original while the GLB loads.
+  if(noHerbs) $('dl').removeAttribute('href');
+  else $('dl').href=fileURL(item);
+  $('dl').download=item.file;
   cv.hidden = controls.hidden = true;
   $('still').hidden = false;
   $('still').src = thumbnail(item);
@@ -195,8 +254,8 @@ async function loadCurrent() {
   $('still').onerror = () => { $('still').alt = item.name+'（縮圖載入失敗）'; };
   hints('載入 3D 模型中…');
   gl ||= cv.getContext('webgl2',{antialias:true,alpha:true});
-  if (!gl) return fallback('靜態預覽 · 互動需要 WebGL 2', false);
-  if (gl.isContextLost()) return fallback('暫時無法預覽 3D 模型',true);
+  if (!gl && !item.cilantro) return fallback('靜態預覽 · 互動需要 WebGL 2', false);
+  if (gl?.isContextLost()) return fallback('暫時無法預覽 3D 模型',true);
   const timeout = setTimeout(()=>request.abort(),30000);
   try {
     const response = await fetch(fileURL(item),{signal:request.signal});
@@ -205,6 +264,12 @@ async function loadCurrent() {
     if (activeLoad!==request || !dlg.open) return;
     const view = new DataView(bytes.buffer);
     if (view.getUint32(0,true)!==0x46546c67 || view.getUint32(8,true)!==bytes.length) throw Error('GLB');
+    if(item.cilantro){
+      herbURL=URL.createObjectURL(withoutHerbs(bytes));
+      $('herbs').hidden=false;
+      setHerbs(noHerbs,false);
+    }
+    if (!gl) return fallback('靜態縮圖含香菜，可選擇下載版本。',false);
     cv.hidden = false;
     $('still').hidden = true;
     loadModel(bytes);
@@ -225,24 +290,14 @@ function openAt(i) {
   if (!ids.includes(i)) clearFilters();
   const item = entries[i], cat = category(i);
   current = i;
-  document.title = item.name+' · 台灣生活百景｜島嶼有影';
+  noHerbs=!!item.cilantro&&location.hash.endsWith('-plain');
+  document.title = item.name+'｜呆灣有影';
   $('key').textContent = number(i)+' · '+cats[cat];
   $('name').textContent = item.name;
-  $('meta').textContent = '建議最長邊 '+(item.size>=1 ? item.size+' m' : Math.round(item.size*1000)/10+' cm')+'　·　'+item.tris.toLocaleString('zh-TW')+' 個三角面';
-  $('notes').textContent = item.design;
-  $('obs').textContent = item.observe;
-  $('ref').replaceChildren();
-  item.links.filter(url=>/^https?:\/\//i.test(url)).forEach((url,j)=>{
-    const link = document.createElement('a');
-    link.href=url; link.target='_blank'; link.rel='noreferrer noopener';
-    link.textContent='實物照片 '+(j+1)+' ↗';
-    $('ref').append(link);
-  });
-  $('more').open=false;
+  $('notes').textContent = item.story;
   $('feedback').hidden=$('manualCopy').hidden=true;
   $('prev').disabled=$('next').disabled=ids.length===1;
-  $('dl').href=fileURL(item); $('dl').download=item.file;
-  $('stage').style.background=['#f9e8cc','#dceee8','#ffe1d6','#dceee8','#f9e8cc','#ffe1d6','#dceee8','#f9e8cc','#ffe1d6'][cat];
+  $('stage').style.background=['#fbe9cf','#ffe0d4','#e3efdc','#ddede8','#fae7cf','#deeff0','#fce7d9','#e3eeea','#dbeeea','#fce8d0'][cat];
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop=0;
   reset();
@@ -258,13 +313,14 @@ function change(n) {
   if (ids.length>1) navigate(ids[(ids.indexOf(current)+n+ids.length)%ids.length]);
 }
 function route() {
-  const hash=location.hash.slice(1);
+  const hash=location.hash.slice(1).replace(/-plain$/,'');
   const index=/^\d{1,3}$/.test(hash)?Number(hash)-1:-1;
   if (entries[index]) {
     if (!dlg.open || index!==current) openAt(index);
+    else if(entries[index].cilantro) setHerbs(location.hash.endsWith("-plain"),false);
   } else {
     if (dlg.open) dlg.close();
-    if (hash==='new') setFilter(3);
+    if(hash==='new')setFilter(0);
   }
 }
 function closeDialog() {
@@ -357,7 +413,7 @@ async function copy(text,label) {
   $('feedback').hidden=false;
 }
 $('share').onclick=()=>copy(address(current),'模型連結');
-$('credit').onclick=()=>copy('© 2026 樂咖 / Leka Wu《島嶼有影・'+entries[current].name+'》 '+address(current)+' ｜ CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ ｜ 素材按現狀提供，不提供保證。','署名，若有修改請註明變更。');
+
 
 function status(text='',action,label) {
   message.hidden=!text;
@@ -375,12 +431,12 @@ function showResults() {
   ids=[];
   for(let i=0;i<entries.length;i++){
     const item=entries[i];
-    const inVolume=!filter||(i<30?1:i<60?2:3)===filter;
+    const inVolume=!filter||item.category===cats[filter-1];
     const matches=!q || (numeric ? (q.length>1?number(i).startsWith(q):String(i+1).startsWith(q)) : item.search.includes(q));
     const card=list.children[i];
     card.hidden=!(inVolume&&matches);
     if(!card.hidden){
-      card.style.setProperty('--lag',Math.min(ids.length,12)*32+'ms');
+      card.style.setProperty('--lag',Math.min(ids.length,8)*28+'ms');
       ids.push(i);
     }
   }
@@ -413,7 +469,7 @@ async function init() {
     const response=await fetch('/catalog.json',{signal:controller.signal});
     if(!response.ok)throw Error('catalog');
     const data=await response.json();
-    if(!Array.isArray(data)||data.length!==100)throw Error('catalog');
+    if(!Array.isArray(data)||data.length!==150)throw Error('catalog');
     const cards=document.createDocumentFragment();
     data.forEach((item,i)=>{
       const card=$('card').content.firstElementChild.cloneNode(true);
@@ -428,7 +484,7 @@ async function init() {
         if(e.button||e.metaKey||e.shiftKey||e.altKey||e.ctrlKey)return;
         e.preventDefault();navigate(i);
       };
-      item.search=normalize([item.name,cats[category(i)],item.file.replace('.glb',''),item.design].join(' '));
+      item.search=normalize([item.name,item.category,item.story,item.file.replace('.glb',''),item.design].join(' '));
       cards.append(card);
     });
     entries=data;

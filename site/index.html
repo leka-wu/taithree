@@ -18,37 +18,112 @@ LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE A
 EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
 USE OR OTHER DEALINGS IN THE SOFTWARE.
-Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://taithree.lekawu.com/
+Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://daiwan.lekawu.com/
 -->
-<html lang="zh-Hant"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>島嶼有影｜海線小鎮・台灣日常 3D 模型圖鑑</title>
 
-<meta name="theme-color" content="#d7efed">
-<meta name="description" content="小鎮是想像的，日子是真的。 在 3D 海線小鎮看區間車、逛早市、看漁船，或從圖鑑下載 100 件台灣日常模型。樂咖製作，素材採 CC BY 4.0。">
-<link rel="canonical" href="https://taithree.lekawu.com/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://taithree.lekawu.com/">
-<meta property="og:title" content="島嶼有影｜海線小鎮"><meta property="og:description" content="小鎮是想像的，日子是真的。 旋轉小鎮，收藏 100 件台灣日常。">
-<meta property="og:image" content="https://taithree.lekawu.com/poster.jpg">
-<link rel="stylesheet" href="/town.css">
-<link rel="preload" href="/coast.bin" as="fetch" crossorigin>
-<script defer src="/town.js"></script><link rel="icon" href="/icon.svg"></head>
+<!-- SPDX-License-Identifier: MIT. Model artwork and renders: CC BY 4.0, 樂咖. -->
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>呆灣有影｜150 件台灣日常 3D 圖鑑</title>
+  <meta name="description" content="從藍白拖、玉蘭花到台灣山景，轉一轉 150 件小小的 3D 模型，把熟悉的日常下載帶回家。">
+  <meta name="theme-color" content="#fffaf0">
+  <link rel="canonical" href="https://daiwan.lekawu.com/">
+  <meta property="og:title" content="呆灣有影｜台灣日常 3D 圖鑑">
+  <meta property="og:description" content="一百五十件台灣小日子，旋轉、放大、帶回家。">
+  <meta property="og:image" content="https://daiwan.lekawu.com/poster.jpg">
+  <meta property="og:url" content="https://daiwan.lekawu.com/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/gallery/gallery.css">
+  <script defer src="/gallery/gallery.js"></script>
+<link rel="icon" href="/icon.svg"></head>
 <body>
-<canvas id="map" aria-label="海線小鎮 3D 互動場景，拖曳旋轉、滾輪縮放、右鍵拖曳平移"></canvas><img id="fallback" alt="海線小鎮俯瞰" src="/poster.jpg">
-<header><div class="brand"><svg viewBox="0 0 58 68" aria-hidden="true"><rect x="1" y="1" width="56" height="66" rx="25" fill="#126a61"/><circle cx="39" cy="16" r="6" fill="#ffca53"/><path fill="#fff5d9" d="M12 48h26l-5-25H17z"/><path fill="#ee6752" d="M15.5 31h19l1.6 8H14zM12 23h26v4H12zM14 18l11-8 11 8z"/><path d="M9 51q5-4 10 0t10 0t10 0t10 0M15 57q4-4 9 0t10 0t9 0M19 19v4m12-4v4" stroke="#fff6d8" stroke-width="3" stroke-linecap="round" fill="none"/></svg><h1>島嶼有影</h1></div>
-<div class="top">
-<a class="info plate" href="/about/" aria-label="授權與合作" title="授權與合作"><span>授權與合作</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg></a>
-<a class="gallery plate" href="/gallery/" title="100 件台灣日常 3D 模型"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>百件圖鑑</a><button class="plate icon" aria-label="自動環繞" aria-pressed="false" title="自動環繞" id="orbit"><svg viewBox="0 0 24 24"><path d="m5 10 4 4 4-4M9 14V7a9 6 0 1 1-5 10"/><path d="m15 10 3 2-3 2z"/></svg></button>
-<button class="plate" id="open" aria-label="搜尋小鎮物件" title="搜尋小鎮物件" aria-expanded="false" aria-controls="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><span>物件索引</span> <b>62</b></button></div></header>
-<div id="tools" class="plate">
-<button class="icon" id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
-<button class="icon" id="minus" title="縮小" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><hr>
-<button class="icon" id="pan" title="平移模式" aria-label="平移模式" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button>
-<button class="icon" id="over" title="正上方俯視" aria-label="正上方俯視"><svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg></button>
-<button class="icon" id="home" title="回到全景" aria-label="回到全景"><svg viewBox="0 0 24 24"><path d="m2 11 10-9 10 9m-17-2v12h5v-7h4v7h5V9"/></svg></button></div>
-<section id="picked" class="plate" hidden><button class="icon" id="prev" aria-label="上一件">‹</button><div aria-live="polite"><span id="which"></span><b id="label"></b></div><button class="icon" id="next" aria-label="下一件">›</button><button class="icon" id="alone" aria-pressed="false" aria-label="單獨檢視" title="單獨檢視"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg></button><a id="detail" href="/gallery/">看圖鑑 ↗</a><button id="back" aria-label="回到小鎮">×</button></section>
-<footer><nav id="nav" class="plate" aria-label="小鎮地點"></nav><p id="hint">拖曳旋轉・滾輪縮放・右鍵平移・點選物件看細節</p></footer>
-<section class="plate" id="find" hidden><div><input id="q" type="search" placeholder="找名稱、編號或地點" aria-label="搜尋模型"><button id="close" class="icon" aria-label="收起索引">×</button></div><p id="count"></p><section id="list"></section></section>
-<div id="loading" class="plate" role="status">正在布置小鎮…</div>
-<noscript><style>#loading,#tools,.top button,footer{display:none}</style></noscript>
-</body></html>
+<main class="container">
+  <header class="hero">
+    <h1><img src="/logo.svg" alt="呆灣有影" width="544" height="108"></h1>
+    <div class="hero-actions">
+      <a class="btn coastal" href="/town/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20V9l9-6 9 6v11h-6v-6H9v6z"/></svg>海線小鎮</a>
+      <button id="surprise" class="btn soft" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2.2c5.9 0 6.7 12 13.2 12H21m-3-3 3 3-3 3M3 18h2c2.2 0 4-2 5-3.5m4-5.3C15.2 7.3 16.4 6 18.3 6H21m-3-3 3 3-3 3"/></svg>隨機逛逛</button>
+      <a class="btn primary" href="https://github.com/leka-wu/taithree/releases/latest/download/Daiwan-150.zip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下載全套</a>
+    </div>
+  </header>
+  <section class="controls" aria-label="瀏覽與搜尋">
+    <div class="filters" role="group" aria-label="依類型篩選">
+      <button aria-pressed="true">全部</button>
+      <button aria-pressed="false">小吃</button>
+      <button aria-pressed="false">甜點飲料</button>
+      <button aria-pressed="false">水果</button>
+      <button aria-pressed="false">居家</button>
+      <button aria-pressed="false">街景</button>
+      <button aria-pressed="false">交通</button>
+      <button aria-pressed="false">童玩</button>
+      <button aria-pressed="false">文具校園</button>
+      <button aria-pressed="false">山景</button>
+      <button aria-pressed="false">新聞現場</button>
+    </div>
+    <label class="search">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.1"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="query" aria-label="搜尋模型、分類或編號" placeholder="找名稱或編號">
+      <span id="count" aria-live="polite"></span>
+    </label>
+  </section>
+  <div id="message" role="status"><p>正在翻開圖鑑…</p><button class="btn" hidden></button></div>
+  <noscript>互動圖鑑需要 JavaScript，或可直接下載全套模型。</noscript>
+  <div class="grid" id="gallery"></div>
+  <footer>
+    <a href="/author/">關於作者</a>
+    <a href="https://github.com/leka-wu/taithree" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="#">回頁首 ↑</a>
+  </footer>
+</main>
+<template id="card">
+  <a class="card" aria-haspopup="dialog">
+    <div class="thumb">
+      <img alt="" width="288" height="288" loading="lazy" decoding="async">
+      <span class="num"></span>
+    </div>
+    <div class="title"><span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+  </a>
+</template>
+<dialog id="dlg" aria-labelledby="name">
+  <div class="modal">
+    <button class="close round" id="closeBtn" aria-label="關閉" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <section id="stage" aria-label="3D 預覽">
+      <div class="surface">
+        <canvas id="cv" aria-label="拖曳旋轉模型，捲動或雙指縮放" hidden></canvas>
+        <img id="still" alt="">
+      </div>
+      <div class="bar" id="controls" hidden>
+        <button id="spin" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path id="playIcon" d="M8 6v12M16 6v12"/></svg><span>暫停</span></button>
+        <button id="minus" aria-label="縮小">−</button>
+        <button id="plus" aria-label="放大">＋</button>
+        <button id="topView">俯視</button>
+        <button id="rear">背面</button>
+        <button id="reset">重設</button>
+      </div>
+      <div class="hint" id="hint" role="status"><span>載入 3D 模型中…</span> <button id="retry" hidden>重試</button></div>
+    </section>
+    <section class="copy" aria-label="模型資料">
+      <div class="browse">
+        <small id="key"></small>
+        <button class="round" id="prev" aria-label="上一件" title="上一件">←</button>
+        <button class="round" id="next" aria-label="下一件" title="下一件">→</button>
+      </div>
+      <h2 id="name" aria-live="polite"></h2>
+      <p id="notes"></p>
+      <div id="herbs" role="group" aria-label="香菜選擇" hidden>
+        <button id="withHerbs" aria-pressed="true">加香菜</button>
+        <button id="noHerbs" aria-pressed="false">不加香菜</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="share">複製連結</button>
+        <a id="dl" class="btn primary" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下載 GLB</a>
+      </div>
+      <div id="feedback" role="status" hidden></div>
+      <textarea id="manualCopy" readonly hidden aria-label="複製下列文字"></textarea>
+    </section>
+  </div>
+</dialog>
+</body>
+</html>

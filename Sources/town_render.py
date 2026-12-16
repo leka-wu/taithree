@@ -65,6 +65,9 @@ for screen in bpy.data.screens:
             s.shading.type='SOLID';s.shading.color_type='MATERIAL';s.shading.light='STUDIO';s.shading.studio_light='paint.sl'
             s.shading.show_cavity=True;s.shading.cavity_type='BOTH';s.overlay.show_overlays=False
 bpy.context.view_layer.update()
+scene['Copyright']='© 2026 樂咖 / Leka Wu · 呆灣有影 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://daiwan.lekawu.com/'
+scene['License']='https://creativecommons.org/licenses/by/4.0/'
+scene['Source']='https://daiwan.lekawu.com/'
 if quality!='test':bpy.ops.wm.save_as_mainfile(filepath=str(dest/'Coast.blend'),compress=True)
 scene.render.filepath=str(dest/'Coast.png')
 bpy.ops.render.render(write_still=True)

@@ -13,7 +13,7 @@ opts=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 quality='test' if 'test' in opts else 'final'
 dest=D/'test' if quality=='test' else D/'pack'
 for folder in ['GLB','Previews']:(dest/folder).mkdir(exist_ok=True,parents=True)
-ids=[int(k) for k in opts if k.isdigit()] or list(range(1,101))
+ids=[int(k) for k in opts if k.isdigit()] or list(range(1,len(names)+1))
 def clear():
     bpy.data.batch_remove(list(bpy.data.objects))
     scene=bpy.context.scene
@@ -22,7 +22,7 @@ def clear():
     return scene
 def make(i):
     base=set(bpy.data.objects)
-    src='rain' if i in [14,15] else 'kitchen' if i<=10 else 'street' if i<=20 else 'food' if i<=30 else 'houses' if i<=36 else 'road' if i<=40 else 'home' if i<=50 else 'snacks' if i<=60 else 'places' if i<=73 else 'memories' if i<=86 else 'treats'
+    src='rain' if i in [14,15] else 'kitchen' if i<=10 else 'street' if i<=20 else 'food' if i<=30 else 'houses' if i<=36 else 'road' if i<=40 else 'home' if i<=50 else 'snacks' if i<=60 else 'places' if i<=73 else 'memories' if i<=86 else 'treats' if i<=100 else 'island' if i<=110 else 'stationery' if i<=130 and i!=121 else 'streetnews'
     getattr(importlib.import_module(src),f'm{i:02d}')()
     obs=[o for o in bpy.data.objects if o not in base]
     bpy.context.view_layer.update()
@@ -69,6 +69,7 @@ def geom(obs):
     return arrs,center,hi-lo,allv
 def write_glb(i,path,arrs,center,scale):
     g={'asset':{'version':'2.0','generator':'Taiwan Daily / procedural toy collection'},'scene':0,'scenes':[{'nodes':[]}],'nodes':[],'meshes':[],'materials':[],'buffers':[],'bufferViews':[],'accessors':[]}
+    g['asset'].update(copyright='© 2026 樂咖 / Leka Wu · 呆灣有影 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://daiwan.lekawu.com/',extras=dict(license='CC-BY-4.0',source='https://daiwan.lekawu.com/',notice='As is without warranty. Credit the author, link the license and state changes.'))
     blob=bytearray()
     def acc(a,kind,target):
         a=np.ascontiguousarray(a)
@@ -143,6 +144,8 @@ def studio(i,scene,vs,path):
         L.data.shape='DISK';L.data.energy=energy;L.data.size=size;L.data.color=col
         L.location=p;aim(L,(0,0,.8))
     floor=['#F6E9D4','#DFEDEB','#FFE4DB','#DFEDEB','#F6E9D4','#FFE4DB','#DFEDEB','#F6E9D4','#FFE4DB'][(i-1)//10 if i<=60 else 6 if i<=73 else 7 if i<=86 else 8]
+    if i>100:floor=["#F8EAD4","#E0EFED","#FFE6DE","#E2EDEE"][(i-101)//5%4]
+    if i==101:floor="C6E4DA"
     o=mesh([(-60,-60,0),(60,-60,0),(60,60,0),(-60,60,0)],[(0,1,2,3)],floor)
     o.location.z=-.001
     scene.render.engine='CYCLES'
@@ -162,6 +165,7 @@ def studio(i,scene,vs,path):
     scene.render.resolution_x=scene.render.resolution_y=440 if quality=='test' else (800 if i<=40 or 61<=i<=73 else 640)
     scene.render.image_settings.file_format='PNG'
     scene.render.image_settings.color_mode='RGB'
+    scene.render.use_stamp_filename=False
     scene.render.filepath=str(path)
     scene.view_settings.view_transform='Khronos PBR Neutral'
     scene.view_settings.exposure=-.49

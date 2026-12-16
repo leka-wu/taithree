@@ -25,9 +25,13 @@ def _slices(loops, color, bevel=0):
 
 def m21():
     """Caramel milk tea with broad candy-striped straw."""
-    lathe((0,0,0),[(0,0),(.515,0),(.574,.014),(.608,.045),(.628,.097),
-          (.637,.18),(.735,1.45),(.736,1.57),(.765,1.585),(.779,1.63),
+    cupbody=lathe((0,0,0),[(0,0),(.515,0),(.574,.014),(.608,.045),(.628,.097),
+          (.637,.18),(.65,.351),(.656,.427),(.662,.519),(.735,1.45),(.736,1.57),(.765,1.585),(.779,1.63),
           (.78,1.78),(.752,1.82),(0,1.82)],'#EBB77B')
+    for c in ['C58155','D79A61','E5AB6E']:cupbody.data.materials.append(mat(c))
+    for f in cupbody.data.polygons:
+        z=f.center.z
+        f.material_index=1 if z<.351 else 2 if z<.427 else 3 if z<.519 else 0
     ring((0,0,1.61),.766,.019,'cream')
     cyl((0,0,1.80),.854,.13,'mint',.059)
     cyl((0,0,1.857),.775,.096,'cream',.043)
@@ -58,14 +62,14 @@ def m21():
         r=.623+.0772*z
         ball((r*sin(ang),-r*cos(ang),z),(.051,.044,d),'#FFF0CA',(-.077,0,ang))
     rng=Random(21)
-    for j,n in enumerate((15,14,11)):
+    for j,n in enumerate((11,8)):
         for k in range(n):
             a=tau*(k+.45*j)/n
-            s=rng.uniform(.191,.227)
-            z=.228+j*.20+rng.uniform(-.029,.029)
-            if j==2:
-                z+=.054*sin(3*a)
-            rad=.563+.076*z
+            s=rng.uniform(.242,.276)
+            z=.201+j*.203+rng.uniform(-.029,.029)
+            if j==1:
+                z+=.047*sin(3*a)
+            rad=.552+.075*z
             ball((rad*sin(a),-rad*cos(a),z),(s,s*.81,s),
                  ('#472C30','#613732','#4A2F36')[(k+j)%3],(0,0,a))
     # The dark inset sits below the rolled rim, giving the straw a visible bore.
@@ -78,9 +82,7 @@ def m21():
         cyl(on_straw(d),.125,.10,'cream',.009,rot)
     ring(on_straw(.868),.103,.020,'red',rot)
     cyl(on_straw(.868),.089,.007,'#712F39',.002,rot)
-    for j in range(3):
-        a=2.45+j*.49
-        ball((.469*cos(a),.469*sin(a),1.905),(.072,.072,.028),'yellow')
+    tube([(-.49,-.17,1.908),(-.318,-.399,1.908),(-.177,-.483,1.909)],.016,'white')
 
 def _bowl(glaze,rim):
     cyl((0,0,.105),.598,.21,glaze,.062)
@@ -119,42 +121,33 @@ def m22():
     _bowl('white','#CE4034')
     rng=Random(22)
     ball((0,0,.941),(2.16,2.16,.60),'cream')
-    # Staggered rows of rice along the exposed outer crescent.
-    for row,n in ((0,24),(1,19)):
-        r=.94-.152*row
-        for i in range(n):
-            a=(i+.31*row)*tau/n
-            z=.936+.3*sqrt(1-(r/1.08)**2)
-            ball((r*cos(a),r*sin(a),z),(.251,.158,.127),'white',
-                 (0,0,a+1.55+rng.uniform(-.3,.3)))
-    ball((-.06,-.093,1.158),(1.58,1.43,.47),'#9A4A26')
-    for r,n in ((.681,15),(.431,10),(.162,4)):
-        for k in range(n):
-            a=k*tau/n+.43
-            x=r*cos(a)-.067
-            y=r*sin(a)-.126
-            z=1.402-.368*r*r+rng.uniform(-.035,.035)
-            col=rng.choice(['#A04D28','#7F3820','#BD652E','#CC793E','#A04D28'])
-            box((x,y,z),(.26+rng.uniform(-.034,.065),.227,.185+rng.random()*.073),
-                col,.077,(rng.uniform(-.4,.4),rng.uniform(-.4,.4),a+.48))
-    # Diced fatty bits in the braise.
-    for i in range(12):
-        a=i*tau/12+.198
-        if cos(a)>.58:continue
-        r=.524+.103*sin(6.7*i)
-        box((r*cos(a)-.05,r*sin(a)-.112,1.456-.358*r*r),(.141,.123,.108),
-            ('#ECAD63','#DB935B','#7F3D27')[i%3],.046,(.28,-.137,a))
+    # A soft mound of rice holds a spoonful of glossy, gently folded pork.
+    ball((-.103,-.101,1.117),(1.568,1.411,.354),'#813B21')
+    for k,(x,y,a) in enumerate([(-.563,-.405,-.569),(-.157,-.575,-.19),(.226,-.551,.273),(.474,-.363,.623),
+                                (-.532,-.085,.591),(-.176,-.196,.073),(.157,-.253,-.911),(-.226,.128,.809),(.072,.108,.243),(-.32,.37,.689),(-.658,-.004,-.611)]):
+        z=1.414-.308*(x*x+y*y)
+        col=('#A8502B','#8A3C24','#B76331')[k%3]
+        w=.337+.139*rng.random()
+        o=box((x,y,z),(w,.274,.249),col,.111,(.085,.112,a))
+        for v in o.data.vertices:v.co.z+=.023*sin(v.co.x*17+.315)
+        o.data.update()
+        if k in (0,1,4,6,7,10):
+            path=[]
+            for j in range(7):
+                u=w*(-.28+.56*j/6)
+                v=-.04+.025*cos(17*u)
+                path.append((x+u*cos(a)-v*sin(a),y+u*sin(a)+v*cos(a),z+.113+.022*sin(17*u+.315)-.114*u))
+            _round_line(path,.025,'#D88C51')
     for j in range(3):
-        box((-.82+j*.109,.192+j*.141,1.213),(.214,.436,.156),'yellow',
-            .066,(.092,-.27,-.54))
+        box((-.815+j*.116,.157+j*.159,1.175-.032*j),(.215,.431,.126),'#FFE261',
+            .057,(.192,-.281,-.54))
     # Sliced egg with a brown soy-braised rim. Axis points up and towards the viewer.
     a=.913
     for rad,thick,d,col in [(.445,.327,0,'#9D512B'),(.416,.158,.139,'cream'),(.256,.109,.219,'#FF9A27')]:
         p=(.533,.272-d*sin(a),1.361+d*cos(a))
         cyl(p,rad,thick,col,min(.093,thick*.45),(a,0,0))
     ball((.474,.063,1.557),(.105,.033,.066),'#FFDB65',(.54,0,.22))
-    for i,(x,y,z) in enumerate(((-.40,-.33,1.508),(-.27,-.241,1.522),(-.13,-.326,1.53),
-                               (-.103,-.50,1.458),(-.378,-.054,1.424))):
+    for i,(x,y,z) in enumerate(((-.401,-.118,1.508),(-.239,-.171,1.533),(-.099,-.255,1.512))):
         ring((x,y,z),.061,.027,('#4EAA59','#88CB61')[i%2],(.14,.28*cos(i),i*.55))
 
 def m23():
@@ -169,21 +162,14 @@ def m23():
                       (0,1.03),(.7,1),(1.01,.93),(1.16,.68),(1.238,.33),(1.27,.05)]:
             rows.append([(u,y+sign*.274*fac,z) for u,y,z in ellipse(x,.408*fac,.289*fac,.445+.076*x*x)])
         _slices(rows,rice)
-    rng=Random(23)
-    for sign in [-1,1]:
-        for j in range(3):
-            for i in range(12):
-                x=-.89+.161*i+rng.uniform(-.051,.051)
-                b=.42+j*.437+rng.uniform(-.16,.155)
-                y=sign*(.27+.274*cos(b))
-                z=.444+.076*x*x+.39*sin(b)
-                ball((x,y,z),(.126,.092,.091),rng.choice(['cream','#EDCC95','#FFFAE3','#FAD9A5']),
-                    (0,.62*cos(i+3*j),.15))
+    # A toasted seam on the soft rice casing.
+    for sign in (-1,1):
+        _round_line([(x,sign*(.571-.051*x*x),.494+.089*x*x) for x in (-.697,-.33,.08,.361,.629)],.013,'#E6BA77')
     # Slices of cucumber layered inside the slit.
     for i,x in enumerate((-.729,-.467,.238,.531,.779)):
         a=.966
-        for rad,d,clr in ((.177,0,'#519046'),(.149,.021,'#C1E684')):
-            cyl((x,-.291-d*sin(a),.812+d*cos(a)),rad,.05,clr,.016,(a,0,.4*sin(i)),n=28)
+        for rad,d,clr in ((.213,0,'#519046'),(.178,.021,'#C1E684')):
+            cyl((x,-.319-d*sin(a),.834+d*cos(a)),rad,.05,clr,.016,(a,0,.4*sin(i)),n=28)
     for i in range(7):
         box(((i-3)*.217,.235,.837),(.183,.164,.178),'#B1B542',.062,(.22,i,.51))
     # Roasted Taiwanese sausage: continuous skin, small knots, fat and grill spots.
@@ -192,20 +178,15 @@ def m23():
     _slices([ellipse(x,r,r,.921+.097*x*x) for x,r in prof],'#B93E28')
     for sign in [-1,1]:
         ball((sign*1.216,0,1.06),(.126,.116,.118),'#8E3926')
-    for k in range(22):
-        x=rng.uniform(-.93,.94)
-        a=rng.uniform(-1.12,.46)
-        r=.292-.048*x*x
-        ball((x,r*sin(a),.921+.097*x*x+r*cos(a)),
-            (.071,.04,.033),rng.choice(['#E88956','#953421','#8D291E']),( -a,0,.2*k))
-    for x in (-.852,-.29,.507,.724):
+    _round_line([(x,-.11,1.198+.049*x*x) for x in (-.621,-.453,-.283,.021,.279)],.017,'#ED8353')
+    for x in (-.747,.163,.396,.635,.849):
         pts=[]
         for i in range(6):
             a=-1.18+.154*i
             u=x+(i-2.5)*.022
             r=.292-.05*u*u
             pts.append((u,r*sin(a),.921+.097*u*u+r*cos(a)))
-        tube(pts,.016,'#822717')
+        tube(pts,.023,'#822717')
     # Cream paper wraps around one end, leaving the other end visible.
     def sleeve(a,t,dr=0):
         x=-1.37+(.937+.091*sin(a*2))*t
@@ -227,30 +208,26 @@ def m23():
 
 def m24():
     """A pair of amber filled pineapple cakes."""
-    # The far half is a full rounded loaf wearing a crown of three leaves.
-    box((-.247,.369,.697),(1.54,1.142,1.393),'#E99D43',.231,(0,0,-.176))
+    # A pineapple relief is pressed into the rear cake, like a pastry stamp.
+    box((-.247,.369,.697),(1.54,1.142,1.393),'#E59439',.231,(0,0,-.176))
     box((-.247,.369,1.332),(1.328,.975,.159),'#F8B854',.079,(0,0,-.176))
-    for i in (-1,1,0):
-        ball((-.317+i*.201,.38,1.514+(.073 if i==0 else 0)),
-             (.223,.176,.593 if i==0 else .51),('#7AC272' if i==0 else '#3EA57A'),(0,.818*i,0))
+    def top(u,v,h=1.413):
+        return (-.247+u*cos(-.176)-v*sin(-.176),.369+u*sin(-.176)+v*cos(-.176),h)
+    tube([top(.247*cos(t),.261*sin(t)-.081) for t in (tau*i/44 for i in range(44))],.023,'#CF7930',cyclic=True)
+    for side in (-1,1):
+        for v in (-.101,.007,.1):
+            _round_line([top(x,side*x*.665+v-.087) for x in (-.171,0,.171)],.015,'#DA8B34')
+        _round_line([top(0,.18),top(.074*side,.266),top(.183*side,.322)],.032,'#CF7930')
+    _round_line([top(0,.18),top(0,.377)],.031,'#CF7930')
     # The near half presents a cross section, with an inner layer of pale shortcrust.
     box((.263,-.498,.556),(1.658,.922,1.112),'#EBA24D',.168)
     box((.263,-.93,.559),(1.564,.237,1.038),'#FFE199',.117)
     box((.263,-1.014,.554),(1.246,.184,.742),'#F9AE23',.090)
-    rng=Random(24)
-    for j in range(34):
-        x=rng.uniform(-.219,.745)
-        z=rng.uniform(.261,.851)
-        col=rng.choice(['#E19028','#FFD155','#FBC850','#F1A32F'])
-        ball((x,-1.096,z),(rng.uniform(.098,.252),.047,.065),col,(0,rng.uniform(-.58,.45),0))
-    for j in range(9):
-        x=rng.uniform(-.212,.608)
-        z=rng.uniform(.282,.832)
-        tube([(x,-1.107,z),(x+.101,-1.121,z+.018),(x+.179,-1.108,z-.028)],.012,'#FFE885')
-    for i in range(4):
-        x=(-.206,-.117,.647,.749)[i]
-        z=(.764,.812,.299,.366)[i]
-        ball((x,-1.108,z),(.092,.024,.043),'#FFE084',(0,-.53,0))
+    for i,(x,z) in enumerate([(-.141,.627),(-.055,.488),(.206,.751),(.392,.387),(.39,.601)]):
+        _round_line([(x,-1.109,z),(x+.118,-1.112,z+.029),(x+.284,-1.103,z-.007)],.022,'#FFD366')
+    # A fine scorching on both upper edges.
+    for y in (-.805,-.263):
+        _round_line([(-.374,y,1.11),(.252,y,1.11),(.911,y,1.11)],.011,'#CA762F')
     for x,y,z,s in [(-.881,-.647,.078,.159),(-.771,-.875,.055,.11),(-1.013,-.813,.04,.08)]:
         box((x,y,z),(s,s,s),'#F2BC60',.035,(.1,.07,x))
 
@@ -262,19 +239,18 @@ def m25():
                         (-.788,.068,.202),(-.274,-.159,.26),(.194,-.13,.19),(-.533,.552,.215),
                         (-.061,.675,.211),(-.115,.272,.154),(.667,.37,.211)]):
         ball((x,y,1.023),(2*r,2*r,r*1.95),('pink','white')[i%2])
-    for i,(x,y) in enumerate([(-.459,.254),(.144,-.371),(.05,-.781),(.579,-.018),(.712,-.512),
-                    (-.464,-.649),(-.811,.348),(.879,.13),(.308,.747),(-.495,-.361),(-.366,.729),
-                    (.039,.472),(.862,-.194),(-.524,.024),(-.841,-.170)]):
-        angle=1.78*i
-        for j in (-1,1):
-            ball((x+.04*j*cos(angle),y+.04*j*sin(angle),1.046),
-                 (.128,.114,.107),'#D79A50',(0,0,angle))
+    for i,(x,y) in enumerate([(-.458,.257),(.129,-.352),(.049,-.745),(.577,-.013),(-.449,-.626),(-.774,.313),(.288,.743),(-.492,-.35)]):
+        a=1.782*i
+        ball((x,y,1.042),(.208,.132,.089),'#E4AD65',(0,.079,a))
+        tube([(x+u*cos(a),y+u*sin(a),1.077+.01*cos(19*u)) for u in (-.071,0,.071)],.009,'#BB722C')
     # Curved spoon held against the rear rim.
     _round_line([(.482,.254,1.142),(.785,.413,1.24),(1.165,.639,1.528),(1.627,.703,1.746)],.097,'white')
     ball((1.578,.703,1.733),(.375,.252,.181),'white',(0,-.369,.086))
     ball((.424,.208,1.164),(.791,.586,.197),'white',(0,-.133,.34))
     ball((.391,.208,1.24),(.613,.424,.122),'#F2D19B',(0,-.133,.34))
     ball((.421,.182,1.397),(.45,.45,.45),'pink')
+    _round_line([(.871,.463,1.394),(1.172,.63,1.618),(1.468,.689,1.759)],.017,'#357CA3')
+    ball((1.561,.699,1.805),(.154,.077,.044),'#357CA3',(0,-.369,.086))
 
 def m26():
     """Pressed rice cake on a curved leaf, with hand-pressed petals."""
@@ -311,30 +287,26 @@ def m26():
     stamp=set(bpy.data.objects)
     lathe((0,0,0),[(0,.09),(.514,.108),(.744,.19),(.825,.256),(.873,.394),
                    (.893,.587),(.866,.729),(.809,.862),(.703,.951),(.578,1.011),
-                   (.325,1.035),(0,1.036)],'#8CA84B')
+                   (.325,1.035),(0,1.036)],'#719B43')
     # Petal rosette, reminiscent of a stamped mould.
     for i in range(10):
         a=tau*i/10
-        ball((.491*cos(a),.491*sin(a),1.012),(.377,.152,.092),'#ACC35D',(0,.182,a))
+        ball((.491*cos(a),.491*sin(a),1.012),(.377,.152,.092),'#9DC353',(0,.182,a))
     cyl((0,0,1.037),.234,.064,'#BFD569',.026)
     for i in range(5):
         a=tau*i/5
         ball((.133*cos(a),.133*sin(a),1.084),(.202,.156,.087),'cream',(0,0,a))
     ball((0,0,1.107),(.157,.157,.093),'yellow')
     ring((0,0,1.016),.327,.028,'#9DBC52')
-    # A carved seal around the edge, and flecks of mugwort.
+    # A carved seal around the edge.
     for j in range(24):
         a=tau*j/24
         points=[(.701*cos(a-.038),.701*sin(a-.038),.95),
                 (.752*cos(a),.752*sin(a),.918),
                 (.816*cos(a+.028),.816*sin(a+.028),.852)]
         tube(points,.024,'#A3BD50')
-    for j in range(31):
-        a=tau*(j+.012*cos(j))/31
-        z=.552+.14*cos(12*a)
-        r=(.893-.10*(.587-z)) if z<.587 else .893-.186*(z-.587)
-        ball((r*sin(a),-r*cos(a),z),(.062,.021,.031),
-             ('#6E903E','#A5BB51','#74903A')[j%3],(0,.946*sin(j),a))
+    for z,r in ((.361,.869),(.439,.883)):
+        ring((0,0,z),r,.018,'#9BB950')
     for o in set(bpy.data.objects)-stamp:
         o.matrix_basis=Matrix.Translation((0,0,.052))@Matrix.Diagonal((1.085,1.085,.680,1))@o.matrix_basis
 
@@ -353,23 +325,19 @@ def m27():
             cyl(pos(sign*d),r,.335,'#E69948',.086,rot)
             cyl(pos(sign*(d+.14)),r*.888,.089,'#F1B456',.044,rot)
             ring(pos(sign*(d+.186)),r*.726,.013,'#CB8036',rot)
-        # Fine pale speckles and darker toasted dots on the two exposed crusts.
-        rng=Random(49+j)
-        for i in range(22):
-            a=2.40*i
-            rr=(.214+rng.random()*.37)*r
-            pt=pos(d+.183)
-            q=(pt[0]+rr*cos(a),pt[1]+rr*sin(a)*cos(angle),pt[2]+rr*sin(a)*sin(angle))
-            u=rng.uniform(.022,.057)
-            ball(q,(u,u*.905,.014),rng.choice(['#D8923E','#FAD38B','#EAA14D']),rot)
+        if j==0:
+            # One bean silhouette pressed into the crust.
+            for k in (-1,1):
+                ball((x+.062*k,y-d-.191,z+.108*k),(.357,.042,.306),'#BE672C',(0,.302,0))
+            _round_line([(x-.071,y-d-.211,z-.174),(x+.048,y-d-.216,z-.058),(x-.039,y-d-.217,z+.105)],.024,'#EEA85D')
         if not j:
             cyl(pos(0),r+.013,.099,'#FFDB8D',.044,rot)
         else:
             cyl(pos(0),r-.036,.223,'#823745',.073,rot)
-            for i in range(18):
-                a=i*tau/18
-                ball((x+.669*cos(a),y+.669*sin(a),z),(.178,.246,.187),
-                     ('#983D4D','#783040','#AC5156')[i%3],(.256*cos(i),0,a))
+            rows=[]
+            for dz,r in [(-.118,.638),(-.058,.719),(.047,.741),(.125,.665)]:
+                rows.append([(x+cos(a)*r*(1+.026*cos(7*a)),y+sin(a)*r*(1+.026*cos(7*a)),z+dz+.024*sin(7*a)) for a in [tau*k/64 for k in range(64)]])
+            _slices(rows,'#91384B')
             # Two embossed beans on the toasted crust.
             for i in (-1,1):
                 ball((x+i*.091,y,z+.444),(.17,.28,.047),'#A85237',(0,0,-.62*i))
@@ -395,10 +363,13 @@ def m28():
            ('#FFF2D1',[(.555,.28,2.053),(.555,.28,2.587),(.539,.268,2.663),(.498,.238,2.711),(.437,.192,2.732)])]
     for col,steps in bands:
         _slices([section(w,d,z) for w,d,z in steps],col)
-    # Small drips from the top layer held in front of the mould flutes.
-    for x,lower in [(-.404,1.935),(-.346,1.995),(.139,1.963)]:
-        _round_line([(x,-.247,2.063),(x,-.254,lower)],.046,'#FFF2D1')
+    # Soft drips from the top layer held in front of the mould flutes.
+    for x,lower in [(-.407,1.824),(-.327,1.963),(.139,1.912)]:
+        _round_line([(x,-.247,2.063),(x,-.254,lower)],.051,'#FFF2D1')
+        ball((x,-.254,lower),(.114,.086,.147),'#FFF2D1')
     _round_line([(-.426,-.264,2.323),(-.426,-.264,2.528),(-.404,-.256,2.633)],.017,'white')
+    for x,length in [(.39,.161),(-.139,.088)]:
+        _round_line([(x,-.251,1.406),(x,-.253,1.367-length)],.037,'#974B52')
     for i in range(3):
         x=-.365+.256*i
         tube([(x,-.252,.893),(x,-.252,1.08+.058*cos(i*3))],.01,'#FFA963')
@@ -421,14 +392,14 @@ def m29():
         return (x*sin(a)*(1+.245*cos(a)),y*(-cos(a)+.047*sin(a)**2),z)
     def loop(z,dr=0):
         return [point(z,tau*i/64,dr) for i in range(64)]
-    _slices([loop(z) for z,x,y in profile],'#8DA448')
+    _slices([loop(z) for z,x,y in profile],'#9B9C43')
     # Overlap the lower sheet along a diagonal fold.
     def edge(a):
-        return .477+.192*sin(a)
+        return .49+.231*sin(a-.197)
     _slices([loop(z,.02) for z in (.051,.068,.137,.246)]+
             [[point(.246+(edge(i*tau/64)-.246)*j/8,i*tau/64,.024)
               for i in range(64)] for j in range(1,9)],
-            '#526F3C')
+            '#475E36')
     tube([point(edge(i*tau/48),i*tau/48,.021) for i in range(48)],.023,'#B6C558',cyclic=True)
     for j in range(3):
         tube([point(.437+.056*j+.077*i,-1.604+.135*i,.008) for i in range(16)],.012,'#9BAC4D')
@@ -445,7 +416,7 @@ def m29():
             k=len(verts)-1
             if j>0 and i>0:
                 quads.append([k-9,k-1,k,k-8])
-    mesh(verts,quads,'#718841')
+    mesh(verts,quads,'#687D37')
     for j in range(5):
         tube([verts[i*8+j+3] for i in range(21)],.006 if j<4 else .015,
              '#87994D' if j<4 else '#BAC769',False)
@@ -456,6 +427,8 @@ def m29():
     for i in (0,1):
         tube([point(1.186+.078*i+.034*sin(j*tau/40),j*tau/40,.032)
               for j in range(40)],.041,'cream',cyclic=True)
+    # One long tie sweeps diagonally across the overlapping folds.
+    tube([point(z,.238-.594*(1.234-z),.047) for z in (.096,.139,.252,.386,.59,.779,.931,1.053,1.229)],.039,'cream')
     for a in (1.096,4.24):
         pts=[point(z,a,.033) for z,w,d in profile[1:9]]
         tube(pts,.039,'cream')
@@ -465,7 +438,7 @@ def m29():
         tube([(x,y,z),(x+.219*s,y-.043,z+.212),(x+.343*s,y-.06,z+.18),
               (x+.322*s,y-.06,z+.054),(x+.176*s,y-.078,z+.016),(x,y,z)],
              .037,'cream',cyclic=True)
-        _round_line([(x,y,z),(x+.102*s,y-.108,z-.103),(x+.245*s,y-.16,z-.185)],.038,'cream')
+        _round_line([(x,y,z),(x+.102*s,y-.108,z-.103),(x+.245*s,y-.18,z-.25)],.038,'cream')
     ball((x,y-.069,z),(.191,.153,.155),'#F9D497')
 
 def m30():
@@ -515,12 +488,18 @@ def m30():
     puffs=[(-.481,.237,1.267,.268),(.018,.214,1.279,.279),(.468,.21,1.279,.272),
         (-.484,-.246,1.307,.272),(-.024,-.242,1.302,.263),(.457,-.244,1.368,.29),
         (-.309,-.013,1.666,.299),(.253,.032,1.665,.282),(-.044,.272,1.694,.27),
-        (.115,-.128,2.013,.264)]
+        (.075,-.129,2.028,.281)]
     for i,(x,y,z,r) in enumerate(puffs):
-        c=('#F6AB29','#F6B53F','#A45774','#F8912A','#B76483','#FFBC3E',
+        c=('#F6AB29','#F6B53F','#9F5588','#F8912A','#B9668D','#FFBC3E',
            '#FFB328','#F59527','#A35672','#FFBB3E')[i]
-        ball((x,y,z),(2*r,1.94*r,2*r),c)
-        if i in (3,5,6,7,9):
+        if i==9:
+            # A split puff reveals a hollow, thin and crisp shell.
+            # Fold the cut edge irregularly toward the hollow centre.
+            def scallop(t,r,z,k):
+                return (x+r*cos(t),y+r*sin(t)*.704-z*.711,z*.702+.711*r*sin(t)+2.013+k*.023*cos(5*t))
+            _slices([[scallop(t,u,v,k) for t in (tau*q/44 for q in range(44))] for u,v,k in [(.03,-r,0),(.124,-.253,0),(.229,-.168,0),(.27,-.077,0),(.28,.009,0),(.251,.107,.17),(.202,.171,.84),(.141,.198,1),(.119,.179,.491),(.142,.14,.664),(.19,.039,.043),(.161,-.071,0),(.1,-.121,0),(.03,-.136,0)]],c)
+        else:ball((x,y,z),(2*r,1.94*r,2*r),c)
+        if i in (3,5,6,7):
             ball((x-.089,y-r*.806,z+r*.461),(.107,.052,.066),'#FFDE81',(.45,-.257,0))
     _round_line([(.141,-.134,2.016),(.489,-.022,2.655)],.042,'#CA8A46')
     ball((.477,-.026,2.626),(.125,.124,.23),'#F0BE74',(-.133,.482,0))

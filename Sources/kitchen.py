@@ -180,10 +180,11 @@ def m05():
         tube(pts,.019,'cream',False)
         for q in pts:ball(q,(.038,)*3,'cream')
     for a,z,r in [(-.596,1.175,.126),(.596,.721,.116)]:_pickle(a,z,r)
-    cyl((0,0,1.89),.821,.304,'red',.087)
+    cyl((0,0,1.89),.821,.304,'E63B2B',.087)
+    ring((0,0,1.747),.796,.033,'CC3A27')
     cyl((0,0,2.031),.656,.041,'#F9705D',.02)
     ring((0,0,2.042),.637,.019,'#D94744')
-    for r in (.322,.523):ring((0,0,2.051),r,.013,'cream')
+    for r in (.405,):ring((0,0,2.051),r,.013,'cream')
     for j in range(12):
         a=pi*j/6
         ball((.426*sin(a),-.426*cos(a),2.049),(.037,.113,.023),'cream',(0,0,a))
@@ -240,10 +241,9 @@ def m06():
     lathe((0,-.124,0),[(0,.285),(.243,.285),(.267,.31),(.269,.357),(.34,.406),(.428,.482),(.489,.618),(.48,.665),(0,.667)],'red')
     ring((0,-.124,.653),.459,.031,'cream')
     ball((0,-.124,.656),(.861,.836,.502),'white')
-    for j in range(7):
-        a=j*2*pi/7
-        ball((.224*cos(a),-.124+.224*sin(a),.805+.027*sin(a*3)),(.239,.223,.117),'pink' if j%3 else 'red')
-    ball((0,-.16,.902),(.174,.166,.146),'red')
+    tube([(.316*cos(t),-.124+.226*sin(t),.789+.038*sin(t)) for t in [j*.28 for j in range(23)]],.033,'E56158')
+    ball((-.066,-.141,.863),(.388,.246,.193),'ED8464',(0,-.14,.82))
+    ball((.147,-.154,.914),(.187,.111,.059),'9CCA5A',(0,.24,.47))
 
 def _bun(x,y,z,r,tw):
     # Radiating pleats tighten together as they reach the pinched top.
@@ -254,7 +254,7 @@ def _bun(x,y,z,r,tw):
     for j,(rd,h,amount) in enumerate(rings):
         for k in range(n):
             a=2*pi*k/n
-            w=cos(10*a+2.36*h+tw)
+            w=cos(8*a+2.46*h+tw)
             rr=r*rd*(1-amount*((1+w)/2)**2.8)
             vs.append((x+rr*cos(a),y+rr*sin(a),z+r*h-.227*r*amount*w))
             if j:
@@ -263,7 +263,7 @@ def _bun(x,y,z,r,tw):
                 fs.append((p,q,q+n,p+n))
     fs.append(tuple(reversed(range(n))))
     fs.append(tuple(range(len(vs)-n,len(vs))))
-    mesh(vs,fs,'#FFF0D2')
+    mesh(vs,fs,'#FFE6B9' if r>.3 else '#FFF3DB')
 
 def m07():
     lathe((0,0,0),[(0,.023),(1.05,.023),(1.154,.039),(1.18,.084),(1.18,.638),(1.161,.665),(1.081,.665),(1.058,.628),(1.058,.547),(0,.547)],'#E8AE66')
@@ -283,7 +283,9 @@ def m07():
     for j in range(5):
         a=tau*j/5+.24
         _bun(.641*sin(a),-.641*cos(a),.557,.355+.012*sin(3*a),a*1.2)
-    _bun(.0,.0,.561,.294,.2)
+    _bun(0,0,.59,.312,.2)
+    for a in (-.43,.81,2.13,3.38,4.7):
+        ball((.868*sin(a),-.868*cos(a),.594),(.497,.221,.087),"AAC367",(0,0,a+.286))
     for a in (0,.75,1.5,2.25,3.,3.75,4.5,5.25):
         tube([(1.176*sin(a+.006*sin(z*24)),-1.176*cos(a+.006*sin(z*24)),z) for z in (.106,.265,.39,.534)],.01,'#CE914F')
 

@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 樂咖 / Leka Wu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://daiwan.lekawu.com/
+-->
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>呆灣有影｜海線小鎮・台灣日常 3D 模型圖鑑</title>
+
+<meta name="theme-color" content="#d7efed">
+<meta name="description" content="在 3D 海線小鎮看區間車、逛早市、看漁船，或從圖鑑下載 150 件台灣日常模型。">
+<link rel="canonical" href="https://daiwan.lekawu.com/town/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://daiwan.lekawu.com/town/">
+<meta property="og:title" content="呆灣有影｜海線小鎮"><meta property="og:description" content="旋轉小鎮，收藏 150 件台灣日常。">
+<meta property="og:image" content="https://daiwan.lekawu.com/poster.jpg">
+<link rel="stylesheet" href="/town.css">
+<link rel="preload" href="/coast.bin" as="fetch" crossorigin>
+<script defer src="/town.js"></script><link rel="icon" href="/icon.svg"></head>
+<body>
+<canvas id="map" aria-label="海線小鎮 3D 互動場景，拖曳旋轉、滾輪縮放、右鍵拖曳平移"></canvas><img id="fallback" alt="海線小鎮俯瞰" src="/poster.jpg">
+<header><a href="/" class="brand" aria-label="呆灣有影，回圖鑑"><img src="/logo.svg" alt="呆灣有影" width="544" height="108"></a>
+<div class="top">
+<a class="gallery plate" href="/" title="150 件台灣日常 3D 模型"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>回圖鑑</a><button class="plate icon" aria-label="自動環繞" aria-pressed="false" title="自動環繞" id="orbit"><svg viewBox="0 0 24 24"><path d="m5 10 4 4 4-4M9 14V7a9 6 0 1 1-5 10"/><path d="m15 10 3 2-3 2z"/></svg></button>
+<button class="plate" id="open" aria-label="搜尋小鎮物件" title="搜尋小鎮物件" aria-expanded="false" aria-controls="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><span>物件索引</span> <b>62</b></button></div></header>
+<div id="tools" class="plate">
+<button class="icon" id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+<button class="icon" id="minus" title="縮小" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><hr>
+<button class="icon" id="pan" title="平移模式" aria-label="平移模式" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button>
+<button class="icon" id="over" title="正上方俯視" aria-label="正上方俯視"><svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg></button>
+<button class="icon" id="home" title="回到全景" aria-label="回到全景"><svg viewBox="0 0 24 24"><path d="m2 11 10-9 10 9m-17-2v12h5v-7h4v7h5V9"/></svg></button></div>
+<section id="picked" class="plate" hidden><button class="icon" id="prev" aria-label="上一件">‹</button><div aria-live="polite"><span id="which"></span><b id="label"></b></div><button class="icon" id="next" aria-label="下一件">›</button><button class="icon" id="alone" aria-pressed="false" aria-label="單獨檢視" title="單獨檢視"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg></button><a id="detail" href="/">看圖鑑 ↗</a><button id="back" aria-label="回到小鎮">×</button></section>
+<footer><nav id="nav" class="plate" aria-label="小鎮地點"></nav><p id="hint">拖曳旋轉・滾輪縮放・右鍵平移・點選物件看細節</p></footer>
+<section class="plate" id="find" hidden><div><input id="q" type="search" placeholder="找名稱、編號或地點" aria-label="搜尋模型"><button id="close" class="icon" aria-label="收起索引">×</button></div><p id="count"></p><section id="list"></section></section>
+<div id="loading" class="plate" role="status">正在布置小鎮…</div>
+<noscript><style>#loading,#tools,.top button,footer{display:none}</style></noscript>
+</body></html>
