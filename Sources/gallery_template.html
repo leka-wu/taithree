@@ -1,0 +1,169 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 樂咖 / Leka Wu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://taithree.lekawu.com/
+-->
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>島嶼有影 · 台灣生活 3D 模型 · 百件特輯</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#39302d;font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif}main{margin:auto;max-width:1320px;padding:0 4% 45px}header{display:flex;flex-wrap:wrap;gap:1em;align-items:center;justify-content:space-between;border-bottom:1px solid #e2d9c7;padding:36px 0 23px}h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,58px);line-height:1.25;letter-spacing:.045em;font-weight:900}small,.num{font:700 12px/1.3 ui-monospace,monospace;letter-spacing:.14em}small{color:#267469}header p{font-size:15px;color:#775f53;margin-top:6px}.buttons,nav,.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}nav{margin:24px 0}nav span{margin-left:auto;color:#8a6453;font-size:14px}button,.btn{border:1px solid #e4d7bd;border-radius:24px;background:#fffdf8;color:inherit;cursor:pointer;padding:9px 17px;font:inherit;font-weight:600;text-decoration:none;transition:transform .17s,background .17s}button:hover,.btn:hover{background-color:#ffedc2;transform:translateY(-2px)}button:focus-visible,a:focus-visible{outline:3px solid #f18771}button.active,.btn{background-color:#206858;color:white;border-color:#206858}.btn:hover{background:#164b43}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 16px}.card{display:block;min-width:0;border-radius:22px;padding:0;border:1px solid #eae0d1;overflow:hidden;background:#fffef9;position:relative;text-align:left;box-shadow:0 3px 0 #ede5d850;color:#403129}.card:hover{transform:translateY(-4px);box-shadow:0 6px 0 #ebdfcb}.card img{width:100%;display:block;aspect-ratio:1;object-fit:cover}.card .num{position:absolute;top:11px;left:12px;background:#fffdf8db;border-radius:16px;padding:4px 8px;font-size:11px;letter-spacing:.06em}.title{padding:12px 15px;display:flex;align-items:center;gap:4px;justify-content:space-between;font-size:clamp(14px,1.35vw,18px)}.go{color:#327a66;font-size:18px}.card[hidden]{display:none}footer{margin:35px 0 0;padding:15px 0;border-top:1px solid #e4d7bd;color:#795e51;font-size:14px}
+dialog{border:0;padding:0;background:#fffdf6;color:inherit;max-width:min(94vw,1060px);width:1000px;max-height:94dvh;border-radius:28px;box-shadow:0 18px 55px #39251225}dialog::backdrop{background:#25191396;backdrop-filter:blur(5px)}.modal{display:grid;grid-template-columns:55% 45%}.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:470px;overflow:hidden;background:#ffeecc}.stage:before{content:"";position:absolute;bottom:7%;width:72%;height:10%;background:radial-gradient(ellipse,#68462d32,transparent 70%);border-radius:50%}canvas,#still{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#still{object-fit:contain}.copy{padding:50px 30px 27px}.copy h2{font-size:32px;line-height:1.4;margin:10px 0}.copy p{margin:12px 0}.copy #notes{min-height:76px}.close{position:absolute;top:12px;right:12px;font-size:24px;width:37px;height:37px;line-height:26px;padding:0;z-index:3}.actions{margin:22px 0}.actions button{font-size:14px;padding:6px 12px}.dim{font-size:13px;color:#7c6354}a{color:#20705f}#more{margin:10px 0;font-size:14px;color:#805c4e}.buttons{margin-top:19px}.buttons button{padding:7px 13px}.buttons .btn{margin-left:auto}.hint{position:absolute;bottom:10px;background:#fff9;border-radius:15px;padding:2px 12px;color:#574b45;pointer-events:none;font-size:13px}#source{cursor:pointer}body:has(dialog[open]){overflow:hidden}
+@media(max-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.modal{grid-template-columns:50% 50%}.copy{padding:45px 18px 18px}}@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.modal{display:block}.stage{min-height:0;height:42dvh}.copy{padding:16px 18px}.copy h2{margin:2px 0;font-size:25px}.copy #notes{min-height:0;margin:5px 0}.actions,.buttons{margin:10px 0}.card .num{top:7px;left:7px}nav span{display:none}nav button{padding:7px 12px;font-size:14px}}@media(max-width:535px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.title{padding:9px 11px}nav{gap:5px;justify-content:space-between}nav button{padding:6px 9px;font-size:13px}header{padding-top:24px}.actions{gap:4px}.actions button{padding:6px 10px}}
+.focus{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.focus button{padding:8px 14px;font-size:14px;background:#e3f1ef;border-color:#b3d8d3;color:#215165}.focus button:last-child{background:#ffebb8;border-color:#f5cc7b;color:#704215}.focus button:hover{background:white}.focus small{margin-right:5px;font-weight:600;font-size:13px;letter-spacing:.08em}.actions{gap:6px}.actions button{padding:6px 10px}.actions button:active{background:#e8f5de}@media(max-width:535px){.focus small{display:none}.focus button{font-size:13px;padding:7px 10px}.actions button{font-size:13px;padding:6px 8px}.buttons .btn{font-size:14px;padding:8px 12px}}
+@media(max-width:680px){nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:14px}.focus button{font-size:12px;padding:7px 11px}}@media(max-width:410px){.title{font-size:13px;padding:9px 8px}.go{font-size:12px}}</style></head><body><main>
+<header><div><small>TAIWAN EVERYDAY &nbsp; / &nbsp; COLLECTION &nbsp; / &nbsp; NO. 01–100</small>
+<h1>島嶼有影 <span style="color:#227261;font-size:.6em">百件特輯</span></h1>
+<p>從灶腳到海邊，收錄 100 件台灣日常。點開旋轉看細節，或單獨下載 GLB。</p></div><div class="focus"><small>編輯選物</small><button id="house">49　雙卡收錄音機 ↗</button><button id="truck">68　藍白區間車 ↗</button></div></header>
+<nav><button class="active">全部 100 件</button><button>第一輯 01–30</button><button>第二輯 31–60</button><button>第三輯 61–100</button><span id="count">100 件模型</span></nav>
+<div class="grid" id="gallery"></div><footer>原創立體模型 · 以實物照片觀察輪廓，重新設計比例、細節和配色。尺寸是場景配置的建議值。檔案內含模型與縮圖，可離線瀏覽。實物出處需連網開啟。<br><a href="https://taithree.lekawu.com/about/">© 2026 樂咖 / Leka Wu · 素材 CC BY 4.0 · 檢視器 MIT</a></footer>
+</main>
+<dialog id="dlg"><div class="modal"><button class="close" aria-label="關閉" id="closeBtn">×</button>
+<div class="stage" id="stage"><canvas id="cv" aria-label="可拖曳旋轉的 3D 模型"></canvas><img hidden id="still" alt="模型渲染圖"><div class="hint" id="hint">拖曳旋轉 · 滾輪縮放</div></div>
+<div class="copy"><small id="key"></small><h2 id="name"></h2><div class="dim" id="meta"></div><p id="notes"></p>
+<div class="actions" id="controls"><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="放大">＋</button><button id="topView">俯視</button><button id="rear">背面</button><button id="home">重設視角</button></div>
+<details id="more"><summary id="source">實物觀察與照片出處</summary><p id="obs"></p><div id="ref"></div></details>
+<div class="dim" id="tip"></div>
+<div class="buttons"><button id="prev" aria-label="上一件">←</button><button id="next" aria-label="下一件">→</button><a id="dl" class="btn">下載 GLB ↓</a></div>
+</div></div></dialog>
+<script>
+const entries=/*RECORDS*/;
+const $=s=>document.getElementById(s), dlg=$('dlg'),cv=$('cv'),gl=cv.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true});
+let current=-1,ids=[],blobURL,unit,program,all=[],yaw=.322,tilt=.425,zoom=1;
+const number=i=>String(i+1).padStart(2,'0');
+const cats=['灶腳時光','巷口散步','點心時間','街頭巷尾','家裡的寶','來呷好料','街坊鄰居','放學以後','果香食光'];
+function shader(type,src){
+ const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;
+}
+function setup(){
+ program=gl.createProgram()
+ gl.attachShader(program,shader(gl.VERTEX_SHADER,`#version 300 es
+ layout(location=0) in vec3 pos;
+ layout(location=1) in vec3 normal;
+ uniform vec3 center;uniform vec2 xy;uniform vec2 angles;uniform float scale;
+ out vec3 n;out float elev;
+ vec3 rot(vec3 a){
+ float c=cos(angles.x),s=sin(angles.x),r=cos(angles.y),t=sin(angles.y);
+ float z=s*a.x+c*a.z;
+ return vec3(c*a.x-s*a.z,r*a.y-t*z,t*a.y+r*z);
+ }
+ void main(){
+ vec3 v=rot((pos-center)*scale);
+ n=rot(normal);elev=(pos.y-center.y)*scale;
+ gl_Position=vec4(v.xy*xy,-v.z*.24,1.);
+ }`))
+ gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ in vec3 n;in float elev;uniform vec3 color;uniform float metal;out vec4 result;
+ void main(){
+ vec3 N=normalize(n); if(N.z<0.)N=-N;
+ vec3 l=normalize(vec3(-.56,.84,.64));
+ float a=max(dot(N,l),0.);
+ float edge=max(dot(N,normalize(vec3(.78,.61,-.38))),0.);
+ float diffuse=.615+.50*a+.16*N.y+.18*edge;
+ float gloss=pow(max(dot(N,normalize(l+vec3(0.,0.,1.))),0.),36.);
+ float side=pow(max(dot(N,normalize(vec3(.85,.42,.35))),0.),24.);
+ vec3 col=color*diffuse*(vec3(1.,.982,.962)+(.035*vec3(-1.,0.,1.)*(1.-N.y)))+.115*gloss+.085*side+.16*metal*(gloss+side);
+ col+=.078*pow(1.-N.z,3.)*max(.0,N.y+.16);
+ col*=smoothstep(-1.25,-.4,elev)*.075+.925;
+ result=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1.);
+ }`))
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+ gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0)
+}
+const uni=k=>gl.getUniformLocation(program,k)
+function loadModel(bytes){
+ if(!program)setup()
+ for(const o of all){for(const b of o.buffers)gl.deleteBuffer(b);gl.deleteVertexArray(o.vao)}
+ all=[]
+ const dv=new DataView(bytes.buffer),len=dv.getUint32(12,true),bin=28+len
+ const g=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+len)))
+ let lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x)
+ for(const mesh of g.meshes)for(const p of mesh.primitives){
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao)
+ const buffers=[]
+ function buf(id,l){
+ const a=g.accessors[id],v=g.bufferViews[a.bufferView],target=l<0?gl.ELEMENT_ARRAY_BUFFER:gl.ARRAY_BUFFER
+ const b=gl.createBuffer();buffers.push(b);gl.bindBuffer(target,b)
+ const start=bin+(v.byteOffset||0)+(a.byteOffset||0)
+ gl.bufferData(target,bytes.subarray(start,start+v.byteLength),gl.STATIC_DRAW)
+ if(l>=0){gl.vertexAttribPointer(l,3,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(l)}
+ return a}
+ const a=buf(p.attributes.POSITION,0);buf(p.attributes.NORMAL,1)
+ for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],a.min[k]);hi[k]=Math.max(hi[k],a.max[k])}
+ const ind=buf(p.indices,-1),m=g.materials[p.material].pbrMetallicRoughness
+ all.push({vao,buffers,n:ind.count,type:ind.componentType,rgb:m.baseColorFactor.slice(0,3),metal:m.metallicFactor})
+ }
+ gl.uniform3fv(uni('center'),lo.map((v,i)=>(v+hi[i])/2))
+ unit=1.425/Math.max(...lo.map((v,i)=>hi[i]-v))
+ draw()
+}
+function draw(){
+ if(!gl||!program||!dlg.open)return
+ const d=Math.min(devicePixelRatio,2.5),w=Math.max(2,Math.round(cv.clientWidth*d)),h=Math.max(2,Math.round(cv.clientHeight*d))
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ gl.uniform1f(uni('scale'),unit)
+ gl.uniform2f(uni('xy'),zoom*Math.min(1,h/w),zoom*Math.min(1,w/h))
+ gl.uniform2f(uni('angles'),yaw,tilt)
+ for(const o of all){gl.bindVertexArray(o.vao);gl.uniform3fv(uni('color'),o.rgb);gl.uniform1f(uni('metal'),o.metal);gl.drawElements(gl.TRIANGLES,o.n,o.type,0)}
+}
+function reset(){
+ const poses={"14": [0.6747, 0.9066], "15": [0.3097, 0.3473], "16": [0.0222, 0.3852], "11": [0.4089, 0.5264], "7": [0.3218, 0.5639], "19": [0.3218, 0.5935], "22": [0.3218, 0.6149], "25": [0.3218, 0.6007], "31": [0.4182, 0.4031], "32": [0.4182, 0.3415], "33": [0.2915, 0.5429], "34": [0.4182, 0.3858], "35": [0.4182, 0.4031], "36": [0.4636, 0.3903], "37": [0.9098, 0.4059], "38": [0.9736, 0.3562], "39": [0.3514, 0.3638], "40": [0.9098, 0.4775], "41": [0.4636, 0.6211], "42": [0.6273, 0.4104], "43": [0.4182, 0.4117], "44": [0.3218, 0.4299], "47": [0.3029, 0.8913], "48": [0.4182, 0.5015], "50": [0.2783, 0.8796], "52": [0.3218, 0.7591], "53": [0.2915, 0.6166], "55": [0.3218, 0.7591], "56": [0.3218, 0.6754], "57": [0.3805, 0.8913], "59": [0.2355, 0.3625], "49": [0.3097, 0.3723], "61": [0.3805, 0.3556], "62": [0.3631, 0.3421], "63": [0.4182, 0.4031], "64": [0.3631, 0.3774], "65": [0.4986, 0.3973], "66": [0.4229, 0.3498], "67": [0.9453, 0.3851], "68": [0.9453, 0.3851], "69": [0.852, 0.5139], "70": [0.2915, 0.3148], "71": [0.2915, 0.3061], "72": [0.3218, 0.3719], "73": [0.4182, 0.4453], "74": [0.5071, 0.5277], "75": [0.4182, 0.4201], "76": [0.1974, 0.2861], "77": [0.4182, 0.4698], "78": [0.4182, 0.5093], "79": [0.3218, 0.3534], "80": [0.3709, 0.7218], "81": [0.852, 0.4775], "83": [0.3805, 0.6389], "84": [0.5071, 0.3102], "85": [0.5071, 0.5631], "86": [0.3719, 0.3403], "87": [0.3631, 0.333], "88": [0.3631, 0.333], "89": [0.3631, 0.333], "90": [0.3631, 0.333], "91": [0.3631, 0.333], "92": [0.3631, 0.4675], "93": [0.3631, 0.7156], "94": [0.3631, 0.4675], "95": [0.3631, 0.7156], "96": [0.3631, 0.4675], "97": [0.3631, 0.7156], "98": [0.3631, 0.7156], "99": [0.3631, 0.4675], "100": [0.3631, 0.4675]}
+ ;[yaw,tilt]=poses[current+1]||[.322,.425];zoom=1
+}
+function openAt(i){
+ const o=entries[i],cat=i<60?Math.floor(i/10):i<73?6:i<86?7:8;current=i;reset()
+ $('tip').textContent='GLB 已內含材質。尺寸為配置場景時的建議值。'
+ $('rear').textContent='背面'
+ dlg.scrollTop=0
+ $('key').textContent='NO. '+number(i)+'　/　'+cats[cat];$('name').textContent=o.name;$('notes').textContent=o.design
+ $('meta').textContent='最長邊約 '+(Math.round(o.size*1000)/10)+' cm　·　'+o.tris.toLocaleString()+' 個三角面'
+ $('obs').textContent=o.observe;$('ref').replaceChildren()
+ o.links.forEach((url,j)=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noreferrer';a.textContent='實物參考 '+(j+1)+' ↗　';$('ref').append(a)})
+ $('more').open=false
+ $('stage').style.background=['#ffedcb','#dceee8','#ffe1d6','#dceee8','#ffedcb','#ffe1d6','#dceee8','#ffedcb','#ffe1d6'][cat]
+ if(!dlg.open)dlg.showModal()
+ const bytes=Uint8Array.from(atob(o.data),c=>c.charCodeAt(0))
+ if(blobURL)URL.revokeObjectURL(blobURL)
+ blobURL=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}));$('dl').href=blobURL;$('dl').download=o.file
+ try{if(!gl)throw Error();loadModel(bytes);$('controls').style.display='';$('hint').textContent='拖曳旋轉 · 滾輪縮放';$('still').hidden=true}
+ catch(e){$('still').src=o.img;$('still').hidden=false;$('controls').style.display='none';$('hint').textContent='靜態預覽 · 互動需 WebGL 2'}
+}
+function change(n){openAt(ids[(ids.indexOf(current)+n+ids.length)%ids.length])}
+$('prev').onclick=()=>change(-1);$('next').onclick=()=>change(1);$('closeBtn').onclick=()=>dlg.close()
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+document.onkeydown=e=>{if(dlg.open){if(e.key==='ArrowRight')change(1);if(e.key==='ArrowLeft')change(-1)}}
+$('home').onclick=()=>{reset();draw()}
+$('topView').onclick=()=>{tilt=Math.PI/2;yaw=0;zoom=1.06;draw()}
+$('rear').onclick=()=>{reset();yaw+=Math.PI;tilt=Math.min(tilt,.38);draw()}
+const magnify=f=>{zoom=Math.max(.45,Math.min(3.2,zoom*f));draw()}
+$('plus').onclick=()=>magnify(1.17);$('minus').onclick=()=>magnify(.855)
+let ptr
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr=[e.clientX,e.clientY]}
+cv.onpointermove=e=>{if(!ptr)return;yaw-=(e.clientX-ptr[0])*.011;tilt=Math.max(-1.56,Math.min(1.56,tilt+(e.clientY-ptr[1])*.011));ptr=[e.clientX,e.clientY];draw()}
+cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=()=>ptr=null
+cv.addEventListener('wheel',e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0018))},{passive:false})
+new ResizeObserver(draw).observe(cv)
+entries.forEach((o,i)=>{const b=document.createElement('button');b.className='card';b.innerHTML='<img loading="lazy" alt=""><span class="num">'+number(i)+'</span><span class="title">'+o.name+'<span class="go">↗</span></span>';b.firstChild.src=o.img;b.onclick=()=>openAt(i);$('gallery').append(b);ids.push(i)})
+const filters=[...document.querySelectorAll('nav button')];filters.forEach((b,k)=>b.onclick=()=>{ids=[];filters.forEach(x=>x.classList.toggle('active',x===b));[...$('gallery').children].forEach((x,i)=>{x.hidden=!!k&&(i<30?0:i<60?1:2)!==k-1;if(!x.hidden)ids.push(i)});$('count').textContent=ids.length+' 件模型'})
+function shortcut(i){if(!ids.includes(i))filters[0].click();openAt(i)}
+$('house').onclick=()=>shortcut(48);$('truck').onclick=()=>shortcut(67)
+if(location.hash==='#new')filters[3].click()
+</script></body></html>

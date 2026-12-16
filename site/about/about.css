@@ -1,0 +1,143 @@
+/*
+MIT License
+
+Copyright (c) 2026 樂咖 / Leka Wu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+:root {
+  --ink: #183f3f;
+  --sea: #176b60;
+  --muted: #4d6863;
+  --line: #2e645626;
+  --shade: 0 3px 2px #445e5510, 0 8px 28px #3153460a;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
+[hidden] { display: none !important }
+body {
+  margin: 0; color: var(--ink); background: #fffaf0;
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+h1, h2, h3, p { margin: 0 }
+h1, h2, h3 { line-height: 1.35; font-weight: 850; text-wrap: balance }
+h1 { font-size: clamp(38px, 4.45vw, 64px); letter-spacing: .065em; margin: 7px 0 }
+h2 { font-size: clamp(24px, 2.4vw, 33px); letter-spacing: .035em; margin: 12px 0 }
+h3 { font-size: 22px }
+p { color: var(--muted); margin-top: 10px; text-wrap: pretty }
+strong, .tagline { color: var(--ink) }
+a, button { touch-action: manipulation }
+a { color: var(--sea); text-underline-offset: .24em; text-decoration-thickness: 1px }
+header a, .btn, .postcard { color: inherit; text-decoration: none }
+img { display: block; max-width: 100% }
+button { font: inherit; cursor: pointer; border: 0 }
+:focus-visible { outline: 3px solid #e45937; outline-offset: 4px }
+small, .kicker { font: 700 12px/1.3 ui-monospace, "SFMono-Regular", "Menlo", monospace; color: var(--sea); letter-spacing: .13em }
+.container { max-width: 1390px; margin: auto; padding-inline: 4.8% }
+header { background: #fffdf6; border-bottom: 1px solid var(--line) }
+.mast, footer, .brand, nav, .kicker, .actions, .btn, .files, .stamps { display: flex; align-items: center }
+.mast, footer { justify-content: space-between; flex-wrap: wrap; gap: 15px }
+.mast { padding-block: 13px }
+.brand { gap: 9px; font-weight: 850; font-size: 21px; letter-spacing: .07em; line-height: 1.24 }
+.brand img { width: 39px; height: 46px; transform: rotate(-6deg) }
+.brand small { display: block; font-size: 10px; margin-top: 1px }
+nav { gap: 3px; font-size: 15px; line-height: 1.6; font-weight: 600 }
+nav a { padding: 8px 15px; border-radius: 999px }
+nav a[aria-current] { background: #d9f0e6; color: #115d52 }
+.git { margin-left: 8px; background: #f4f0e3 }
+.pair { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(28px, 5vw, 75px); padding-block: clamp(35px, 4.5vw, 65px) }
+.pair > * { min-width: 0 }
+.kicker { gap: 11px }
+.rail { width: 43px; height: 10px; border-radius: 999px; background: repeating-linear-gradient(-58deg, #ef6750 0 6px, #fece60 6px 12px) }
+.tagline { font-weight: 700; font-size: clamp(17px, 1.5vw, 21px); margin: 4px 0 }
+.actions, .files { flex-wrap: wrap; gap: 12px; margin-top: 22px }
+.btn { gap: 8px; justify-content: center; border-radius: 99px; font-weight: 650; padding: 10px 20px; min-height: 46px; line-height: 1.5; white-space: nowrap; box-shadow: var(--shade) }
+.btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.primary { background: var(--sea); color: white }
+.soft { background: #ffe4a3; color: #583d1c }
+.files { margin-top: 16px; gap: 5px 13px; font-size: 14px; color: var(--muted) }
+.postcard { position: relative; display: block; border-radius: 26px; border: 7px solid #fffef9; box-shadow: var(--shade), 0 0 0 1px var(--line); transform: rotate(1.5deg) }
+.postcard img { width: 100%; border-radius: 20px }
+.postcard span { position: absolute; right: 12px; bottom: 11px; padding: 6px 13px; border-radius: 30px; background: #fffdf6f5; box-shadow: var(--shade); font-size: 14px; font-weight: 700; color: var(--sea) }
+.license { border-top: 1px solid var(--line) }
+.aside { font-size: 14px; margin-top: 16px }
+.credit { padding: clamp(22px, 2.5vw, 34px); background: #fffef9; border: 1px solid var(--line); border-radius: 23px; box-shadow: var(--shade); font-size: 15px }
+.credit p { margin-top: 7px }
+.credit pre { padding: 14px 16px; background: #e7f3ed; border-radius: 13px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; font-size: 14px; line-height: 1.75; user-select: text }
+.credit .actions { gap: 18px; margin-top: 17px }
+#feedback { font-size: 14px; font-weight: 600; color: var(--sea) }
+#feedback:not(:empty) { margin-top: 10px }
+.commission { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(24px, 3vw, 46px); background: #154f49; color: #fffef9; padding: clamp(24px, 3vw, 42px); border-radius: 25px }
+.commission h2 { font-size: clamp(22px, 2vw, 28px); margin: 0 }
+.commission p { color: #e8f6ee; margin-top: 7px }
+.stamps a { width: clamp(62px, 6.5vw, 88px); border: 4px solid #fffef9; border-radius: 14px; box-shadow: 0 4px 16px #082a2740; transform: rotate(-8deg) }
+.stamps img { border-radius: 10px; aspect-ratio: 1; width: 100% }
+.stamps a + a { margin-left: -8px; transform: rotate(4deg) translateY(-7px) }
+.stamps a:last-child { transform: rotate(11deg) translateY(2px) }
+footer { padding-block: 28px 44px; color: var(--muted); font-size: 14px }
+@media (hover:hover) {
+  nav a:hover, .btn.soft:hover { color: #533a18; background: #ffedbd }
+  .btn.primary:hover { background: #095246 }
+  p a:hover, .files a:hover, footer a:hover { color: #a14822 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .postcard, .btn, .stamps a, nav a, .brand img { transition: transform .3s, background-color .2s }
+  .brand:hover img { transform: rotate(5deg) }
+  .postcard:hover, .postcard:focus-visible { transform: rotate(0) translateY(-3px) }
+  .btn:hover { transform: translateY(-2px) }
+  .stamps a:hover, .stamps a:focus-visible { transform: translateY(-8px); z-index: 1 }
+}
+@media (min-width:1700px) { .container { max-width: 1420px; padding-inline: 68px } }
+@media (max-width:1000px) {
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px }
+  .btn { font-size: 14px; padding-inline: 15px }
+  .files { font-size: 13px; gap: 4px 10px }
+  .commission { grid-template-columns: 1fr auto; gap: 18px }
+  .stamps { grid-column: 2; justify-self: center }
+  .commission div:nth-child(2) { grid-area: 1 / 1 / 3 / 2 }
+  .commission .btn { justify-self: center }
+}
+@media (max-width:800px) {
+  .mast { gap: 10px; padding-block: 10px }
+  nav a { padding: 7px 10px }
+  .pair { grid-template-columns: minmax(0, 1fr); padding-block: 32px }
+  .postcard { margin-inline: 5px; transform: rotate(1deg) }
+  .hero p:not(.tagline), .license p:not(.aside), .commission p { font-size: 15px }
+}
+@media (max-width:699px) {
+  .container { padding-inline: 4% }
+  .mast { gap: 6px }
+  .brand { font-size: 17px; gap: 6px }
+  .brand small { font-size: 8px }
+  .brand img { width: 30px; height: 36px }
+  nav { gap: 0; font-size: 13px }
+  nav a { padding-inline: 7px }
+  .git { display: none }
+  .hero .actions { gap: 8px; margin-top: 17px }
+  .hero .btn { flex: 1; padding-inline: 10px }
+  .commission { grid-template-columns: minmax(0, 1fr); padding: 25px 21px }
+  .commission div:nth-child(2), .stamps { grid-area: auto }
+  .commission .btn, .stamps { justify-self: start }
+  .postcard span { font-size: 12px; padding: 5px 11px; right: 6px; bottom: 6px }
+  .credit { padding: 18px }
+  .credit pre { padding: 12px; font-size: 13px }
+  .credit .actions { gap: 12px; font-size: 14px }
+  footer { font-size: 13px }
+}
+@media (max-width:375px) {
+  nav a { padding-inline: 4px; font-size: 12px }
+  .brand { font-size: 16px }
+  .files span { flex-basis: 100% }
+}

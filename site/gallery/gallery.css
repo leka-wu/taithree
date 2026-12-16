@@ -1,0 +1,218 @@
+/*
+MIT License
+
+Copyright (c) 2026 樂咖 / Leka Wu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+/* SPDX-License-Identifier: MIT */
+:root {
+  --ink: #183f3f;
+  --sea: #176b60;
+  --muted: #4d6863;
+  --line: #2e645626;
+  --cream: #fffaf0;
+  --card: #fffef9;
+  --shade: 0 3px 2px #445e5510, 0 8px 28px #3153460a;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
+[hidden] { display: none !important }
+html { scroll-padding-top: 18px }
+body {
+  margin: 0; color: var(--ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background: var(--cream);
+}
+body:has(dialog[open]) { overflow: hidden }
+h1, h2, p { margin: 0 }
+a { color: inherit; text-decoration: none }
+a, button { touch-action: manipulation }
+button, input, textarea { font: inherit; color: inherit; background: transparent; border: 0; padding: 0 }
+button, summary { cursor: pointer; font-weight: 600 }
+:focus-visible { outline: 3px solid #e45937; outline-offset: 3px }
+button:disabled { opacity: .48; cursor: default }
+small, .kicker, .num { font: 700 12px/1.3 ui-monospace, "SFMono-Regular", "Menlo", monospace; letter-spacing: .07em }
+.icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
+.container { max-width: 1390px; margin: auto; padding-inline: 4.8% }
+header { background: #fffdf6; border-bottom: 1px solid var(--line) }
+.mast, .hero, .controls, footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px }
+.mast { padding-block: 13px }
+.brand, nav, .hero-actions, .filters, .btn, .search, .title, .actions, .bar, .browse, .credit, .round, #spin { display: flex; align-items: center; gap: 9px }
+.brand { font-weight: 850; font-size: 21px; letter-spacing: .07em; line-height: 1.24 }
+.brand svg { width: 39px; height: 46px; transform: rotate(-6deg) }
+.brand small { display: block; font-size: 10px; color: var(--sea); letter-spacing: .133em; margin-top: 1px }
+nav { gap: 3px; font-size: 15px; font-weight: 600 }
+nav a { padding: 8px 15px; border-radius: 999px }
+nav a[aria-current] { background: #d9f0e6; color: #115d52 }
+.git { margin-left: 8px; background: #f4f0e3 }
+.hero { padding: clamp(32px, 4.4vw, 62px) 0 28px; align-items: flex-end }
+.kicker { display: flex; align-items: center; gap: 11px; color: var(--sea); letter-spacing: .13em }
+.rail { display: inline-block; width: 43px; height: 10px; border-radius: 999px; background: repeating-linear-gradient(-58deg, #ef6750 0 6px, #fece60 6px 12px) }
+h1 { font-weight: 900; font-size: clamp(38px, 4.45vw, 64px); letter-spacing: .065em; line-height: 1.3; margin: 7px 0 4px }
+.hero p { color: var(--muted); font-size: clamp(14px, 1.3vw, 17px) }
+.hero-actions { margin-bottom: 2px }
+.btn, .filters button, .round { justify-content: center; background: var(--card); border: 1px solid var(--line); border-radius: 99px; font-weight: 650; padding: 9px 16px; white-space: nowrap }
+.btn { min-height: 46px; padding-inline: 20px; box-shadow: var(--shade) }
+.btn.primary, .filters button[aria-pressed=true] { background: var(--sea); color: white; border-color: var(--sea) }
+.btn.soft { background: #ffe4a3; border-color: #e6b94d6e; color: #583d1c }
+.controls { border-top: 1px solid var(--line); padding: 20px 0 }
+.filters { gap: 6px }
+.filters button { padding: 9px 15px; font-size: 15px }
+.filters small { margin-left: 3px; font-size: 12px; font-weight: 500 }
+.search { background: var(--card); border-radius: 24px; padding: 8px 14px; border: 1px solid var(--line); color: #537169; width: 338px; max-width: 100% }
+.search:focus-within { outline: 2px solid var(--sea); outline-offset: 1px }
+.search input { min-width: 0; flex: 1; font-size: 16px; color: var(--ink); outline: none }
+.search input::placeholder { font-size: 14px; color: #627c74 }
+#count { font-size: 13px; flex-shrink: 0 }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 18px }
+.card { display: block; min-width: 0; background: var(--card); box-shadow: var(--shade); border: 1px solid #254d4617; border-radius: 21px; overflow: hidden }
+.thumb { position: relative; aspect-ratio: 1; background: #efebdb; overflow: hidden }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover }
+.num { position: absolute; top: 12px; left: 12px; border-radius: 999px; background: #fffef6eb; color: var(--sea); padding: 5px 9px; letter-spacing: .035em; font-size: 12px; font-weight: 700 }
+.title { justify-content: space-between; padding: 14px 16px; gap: 4px; font-weight: 700; font-size: clamp(15px, 1.33vw, 18px) }
+.title .icon { color: var(--sea) }
+#message { text-align: center; padding-block: 13vh; font-size: 18px }
+#message button { margin: 20px auto }
+footer { border-top: 1px solid var(--line); margin-top: 44px; padding: 24px 0 44px; color: var(--muted); font-size: 14px }
+footer a, details a, .credit a, .credit button, #retry { color: var(--sea); text-decoration: underline; text-underline-offset: .22em }
+dialog { width: min(1010px, 94vw); max-width: none; max-height: 94vh; max-height: 94dvh; padding: 0; border: 0; background: var(--card); color: inherit; border-radius: 27px; box-shadow: 0 15px 72px #1538364d; overscroll-behavior: contain }
+dialog::backdrop { background: #0f2d2e9c; backdrop-filter: blur(5px) }
+.modal { display: grid; grid-template-columns: 53% 47% }
+.round { border-radius: 50%; width: 38px; height: 38px; padding: 0; font-size: 20px; flex-shrink: 0 }
+.close { position: absolute; top: 14px; right: 14px; z-index: 4; box-shadow: var(--shade) }
+.close .icon { width: 24px; height: 24px }
+#stage { position: relative; min-height: 490px; display: flex; justify-content: center; overflow: hidden; background: #e3ede4 }
+.surface { position: absolute; inset: 0 0 56px 0; display: grid; place-items: center }
+.surface::before { content: ""; position: absolute; width: 70%; height: 10%; bottom: 6%; background: radial-gradient(ellipse, #734f352b, transparent 69%); border-radius: 50% }
+canvas, #still { position: absolute; inset: 0; width: 100%; height: 100% }
+canvas { cursor: grab; touch-action: none }
+canvas:active { cursor: grabbing }
+#still { object-fit: contain }
+.bar, .hint { position: absolute; bottom: 17px; max-width: 98%; padding: 4px; border: 1px solid var(--line); background: #fffdf6f0; box-shadow: var(--shade); border-radius: 999px; justify-content: center; gap: 1px; font-size: 14px }
+.bar button { padding: 5px 11px; border-radius: 20px; min-height: 36px; white-space: nowrap }
+#spin { background: #d6eee3; gap: 3px; color: #0b584d }
+#spin[aria-pressed=false] { background: #ffe4a3; color: #583d1c }
+#spin .icon { width: 16px; stroke-width: 2.75 }
+#minus, #plus { font-size: 19px; width: 36px; height: 36px; line-height: 1; padding: 0 }
+.hint { padding: 8px 15px; text-align: center }
+.copy { min-width: 0; display: flex; flex-direction: column; padding: 42px 30px 32px }
+.browse { margin: 9px 0 10px }
+#key { color: var(--sea); margin-right: auto; letter-spacing: .1em }
+h2 { font-size: clamp(26px, 2.8vw, 34px); line-height: 1.35; letter-spacing: .035em; font-weight: 850 }
+#meta { font-size: 13px; color: var(--muted); margin-top: 5px }
+#notes { margin: 16px 0; line-height: 1.8 }
+details { margin-bottom: 22px; font-size: 14px; color: var(--muted) }
+details p { margin-block: 6px }
+#ref { display: flex; flex-wrap: wrap; gap: 8px 14px }
+.credit { border-top: 1px solid var(--line); margin-top: auto; padding-top: 16px; flex-wrap: wrap; font-size: 13px; gap: 4px 9px }
+.credit button { margin-left: auto }
+.actions { margin-top: 16px; flex-wrap: wrap }
+.actions .primary { flex: 1 }
+#feedback { margin-top: 9px; font-size: 14px; color: var(--sea) }
+#manualCopy { margin-top: 6px; background: var(--cream); min-height: 75px; width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 8px }
+@media (hover:hover) {
+  nav a:hover, .round:hover, .btn:not(:disabled):hover, .bar button:hover, .filters button[aria-pressed=false]:hover { background: #ffedbd; color: #533a18 }
+  .btn.primary:hover { background: #095246; color: white }
+  .card:hover { box-shadow: 0 6px 21px #3153461a; border-color: #27645547 }
+  footer a:hover, .credit button:hover, details a:hover { color: #a14822 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .brand svg, .card, .thumb img, .title .icon, .btn, .round, .filters button, nav a { transition: transform .3s, background-color .25s, box-shadow .25s }
+  .brand:hover svg { transform: rotate(5deg) }
+  .card { animation: arrive .48s backwards var(--lag, 0ms) }
+  dialog[open] { animation: arrive .22s both }
+  @keyframes arrive { from { opacity: 0; transform: translateY(13px) } to { opacity: 1 } }
+  @media (hover:hover) {
+    .card:hover, .card:focus-visible { transform: translateY(-4px) }
+    .card:hover .thumb img { transform: scale(1.05) }
+    .card:hover .title .icon { transform: translate(2px, -2px) }
+    .btn:not(:disabled):hover { transform: translateY(-2px) }
+  }
+}
+@media (min-width:1700px) { .container { max-width: 1420px; padding-inline: 68px } }
+@media (max-width:1080px) {
+  .grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px 13px }
+  .modal { grid-template-columns: 51% 49% }
+  .copy { padding-inline: 22px }
+}
+@media (max-width:970px) {
+  .filters button { padding-inline: 12px }
+  .filters small { display: none }
+  .search { width: 315px }
+  .hero-actions .btn { font-size: 14px; padding-inline: 14px; min-height: 42px }
+}
+@media (max-width:800px) {
+  .mast { gap: 10px; padding-block: 10px }
+  nav a { padding: 7px 10px }
+  .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .hero { padding-block: 27px 17px; gap: 15px }
+  .hero p { font-size: 15px }
+  .controls { gap: 11px; padding-block: 16px }
+  .title { padding: 12px }
+  .num { top: 8px; left: 8px }
+  .modal { display: block }
+  dialog { width: min(94vw,555px) }
+  #stage { height: clamp(310px, 44dvh, 455px); min-height: 0 }
+  .copy { padding: 17px 21px 23px }
+  .browse { margin: 0 0 4px }
+  #notes { margin-block: 10px; font-size: 15px }
+  details { margin-bottom: 12px }
+  .credit { padding-top: 12px }
+  .actions { margin-top: 13px }
+}
+@media (max-width:699px) {
+  .container { padding-inline: 4% }
+  .mast { gap: 6px }
+  .brand { font-size: 17px; gap: 6px }
+  .brand small { font-size: 8px }
+  .brand svg { width: 30px; height: 36px }
+  nav { gap: 0; font-size: 14px }
+  .git { display: none }
+  .search { width: 100% }
+  .controls { display: grid; grid-template-columns: 1fr }
+  .filters { justify-content: space-between; gap: 4px }
+  .filters button { flex: 1; padding: 8px 4px; font-size: 14px }
+  .filters small { display: inline; font-size: 11px }
+}
+@media (max-width:530px) {
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px 10px }
+  .card { border-radius: 16px }
+  .title { padding: 10px; font-size: 14px }
+  .num { font-size: 11px; padding: 4px 7px }
+  .title .icon { width: 16px; height: 16px }
+  .filters small { display: none }
+  .hero-actions { width: 100%; gap: 8px }
+  .hero-actions .btn { flex: 1 }
+  .actions .btn { font-size: 14px; padding-inline: 14px }
+  nav a { font-size: 13px; padding-inline: 7px }
+  .hero p { font-size: 14px }
+  .bar { bottom: 11px; font-size: 13px; padding: 3px }
+  .bar button { padding-inline: 8px }
+  #spin { gap: 1px }
+  .surface { bottom: 48px }
+  #minus, #plus { width: 32px }
+  .credit { font-size: 12px }
+  footer { font-size: 13px }
+  footer span { display: block }
+}
+@media (max-width:375px) {
+  nav a { padding-inline: 4px; font-size: 12px }
+  .brand { font-size: 16px }
+  .bar button { padding-inline: 5px }
+  .copy { padding-inline: 14px }
+  .title { font-size: 13px; padding-inline: 8px }
+  .hero-actions .btn { padding-inline: 9px }
+}

@@ -1,0 +1,12 @@
+.cloudflare/
+.wrangler/
+.DS_Store
+__pycache__/
+*.pyc
+*.blend1
+Sources/pack/
+Sources/test/
+Sources/Terrain.glb
+Sources/layout.json
+Sources/town.gz
+Sources/town.json

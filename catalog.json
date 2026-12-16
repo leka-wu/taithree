@@ -1,0 +1,1221 @@
+[
+  {
+    "name": "綠寶電鍋",
+    "file": "01_RiceCooker.glb",
+    "size": 0.36,
+    "tris": 22912,
+    "design": "改為收腰淺綠鍋身及短金屬耳，保留黑色梯形開關座、撥桿、紅燈與自畫米穗。",
+    "observe": "淺綠桶身向下收窄，金屬鍋蓋頂部有深色扭把，下方有獨立撥桿。",
+    "links": [
+      "https://www.etmall.com.tw/i/7715189"
+    ],
+    "sha256": "a083878da32a6a36b31f9956cece939a86ceefa049b33f5635d12b6f0e02ada1"
+  },
+  {
+    "name": "涼風桌扇",
+    "file": "02_TableFan.glb",
+    "size": 0.45,
+    "tris": 34448,
+    "design": "用彎曲肋條穿過同心網圈，搭配深綠扇葉、迷你三葉輪心與四色按鍵。",
+    "observe": "老桌扇有淺色外環、金屬放射網、深色扇葉和短底座。",
+    "links": [
+      "https://www.ruten.com.tw/item/22545390114770/"
+    ],
+    "sha256": "d61ec753db10c847ee18ace000c228a9d25b34bc314a2678b5a1daae8323ba77"
+  },
+  {
+    "name": "小花熱水瓶",
+    "file": "03_VacuumFlask.glb",
+    "size": 0.35,
+    "tris": 72484,
+    "design": "沿奶白瓶身繞一圈自畫的小花，向上伸出兩束彎藤，搭配莓紅色握把與銀色飾環。",
+    "observe": "花紋保溫瓶有窄頸、亮面頂蓋和奶白色筒身。",
+    "links": [
+      "https://amastore.base.shop/items/78571016"
+    ],
+    "sha256": "8e260495ffe4129a915a38a8a6ba6d67f20206c6aa72a3d8435a7c61127e2311"
+  },
+  {
+    "name": "雙層便當盒",
+    "file": "04_LunchBox.glb",
+    "size": 0.18,
+    "tris": 22280,
+    "design": "雙層盒身加上銀色滾邊與兩側鋼扣，蓋頂加一支薄荷色提把。",
+    "observe": "圓鋼盒兩側有扣耳，盒口與蓋緣皆有金屬滾邊。",
+    "links": [
+      "https://24h.pchome.com.tw/prod/DEBMF1-A900GEQKH"
+    ],
+    "sha256": "b0fc4aaa17c7c966cba57033a50faf3f6069d209ad47e96853dafd869c56193b"
+  },
+  {
+    "name": "紅蓋醬瓜罐",
+    "file": "05_PickleJar.glb",
+    "size": 0.12,
+    "tris": 62708,
+    "design": "罐蓋壓出圓環刻度，金黃紙標上用筆畫自製紅色「瓜」字圓章與小黃瓜切片。",
+    "observe": "矮玻璃罐有紅色旋蓋、深色罐身和寬紙標。",
+    "links": [
+      "https://eshop.tfa.org.tw/index.php?product_id=142&route=product%2Fproduct"
+    ],
+    "sha256": "ab066270db2cab4c0d319c598626080cc77b5bf9b4c2d99889450bc43355e576"
+  },
+  {
+    "name": "手搖剉冰機",
+    "file": "06_IceShaver.glb",
+    "size": 0.58,
+    "tris": 37912,
+    "design": "糖果色大飛輪搭配自畫的「冰」字搪瓷牌及小波浪，底下接一碗果醬剉冰。",
+    "observe": "手搖剉冰機有側面大輪、頂部壓軸、拱形機頭和下方接冰台。",
+    "links": [
+      "https://rafuju.jp/products/detail.php?product_id=788439"
+    ],
+    "sha256": "6d6705a8a14d25e9892c6a97044a2f0e3395d5765c1a4b8c363170a302618a1e"
+  },
+  {
+    "name": "蒸籠小包子",
+    "file": "07_BaoSteamer.glb",
+    "size": 0.21,
+    "tris": 34668,
+    "design": "竹片接縫外露，籠中排入六顆各有不同收口方向的包子。",
+    "observe": "蒸籠有兩層竹箍與竹片接縫，包子頂部有收口摺紋。",
+    "links": [
+      "https://www.walkerland.com.tw/article/view/143998"
+    ],
+    "sha256": "cce73ee9260b51189c9c07b5c6f2b91a4ea22733e33ec92c507c3e468a08734f"
+  },
+  {
+    "name": "瓦斯桶",
+    "file": "08_GasCylinder.glb",
+    "size": 0.78,
+    "tris": 21304,
+    "design": "圓肩粉藍桶身帶紅色 20 KG 記號，護圈上嵌金屬小牌。",
+    "observe": "台灣家用瓦斯桶為灰色圓肩金屬桶，頂部有護圈和橘色旋鈕。",
+    "links": [
+      "https://news.pts.org.tw/article/430551"
+    ],
+    "sha256": "2a0749e3ee7629207472b93269fc99e7f35ca5ecbd27e23a25883626722dae9a"
+  },
+  {
+    "name": "涼水壺與杯",
+    "file": "09_WaterPitcher.glb",
+    "size": 0.28,
+    "tris": 19684,
+    "design": "保留壺嘴、壺蓋、杯子與水量刻度，加入雙色水位和自畫白帆船。",
+    "observe": "藍色水壺有半透壺壁、淺色壺蓋、短尖壺嘴和大側把。",
+    "links": [
+      "https://www.jh555888.com/productdetail-27034.html"
+    ],
+    "sha256": "73345431c7788ec2f2ff2242492d903025f32517b5e9d3002476415ced70c57d"
+  },
+  {
+    "name": "湯鍋與湯杓",
+    "file": "10_SoupPot.glb",
+    "size": 0.34,
+    "tris": 28120,
+    "design": "雙耳綠釉鍋邊加兩圈金線，湯中放入蔥花、豆腐與丸子，斜放一支紅白湯杓。",
+    "observe": "綠釉雙耳鍋有金色邊緣與低圓外形，湯匙有圓腹和寬柄。",
+    "links": [
+      "https://www.ebay.com/itm/205025095610",
+      "https://www.rakuten.com.tw/shop/jdworkshop/product/bc04drg50/"
+    ],
+    "sha256": "0d7d49b45910ce5f393374609440308d0dcf7537c0091a8071a69bc482bed893"
+  },
+  {
+    "name": "紅色塑膠凳",
+    "file": "11_RedStool.glb",
+    "size": 0.43,
+    "tris": 11824,
+    "design": "保留中孔和凳面壓紋，細收凳腿再向外伸，讓座沿順著腿頂的弧度收邊。",
+    "observe": "中孔、四支微外張腳與圓面。",
+    "links": [
+      "https://samhunghong.com/products/3.61c_%E7%B4%85A-Red-A-%E5%A1%91%E8%86%A0%E5%9C%93%E5%87%B3%E5%9C%93%E6%A4%85-%23351-%E5%9C%93%E6%AB%88.html"
+    ],
+    "sha256": "026ca67a8227a046431b990b8d125fb91d01253ce208d057dde1dab11fd6b8f4"
+  },
+  {
+    "name": "紅綠郵筒",
+    "file": "12_Mailboxes.glb",
+    "size": 1.35,
+    "tris": 31672,
+    "design": "一紅一綠並排的弧頂郵筒，配雙投遞口、取信門、鉸鏈與手繪 POST 字樣。",
+    "observe": "紅綠兩筒均有兩個投遞口，共用的造型是弧頂、單柱和底板。",
+    "links": [
+      "https://motto.tw/taiwan/culture/taiwan-mailbox.html"
+    ],
+    "sha256": "6d11342a9bad5988cdf3769cdaae371e4f56bfeae0ef1d4ac3461d7ef08ae86d"
+  },
+  {
+    "name": "茄芷袋",
+    "file": "13_KaChiBag.glb",
+    "size": 0.42,
+    "tris": 45924,
+    "design": "在紅綠藍條紋上交錯排入短線，呈現塑膠編織感。提帶順著袋身彎曲，保留撞色車線。",
+    "observe": "紅綠藍橫紋與上下延伸的提帶。",
+    "links": [
+      "https://mincyuan.cyberbiz.co/products/m02256915"
+    ],
+    "sha256": "e2e1d1aae1023a16bef76a6b4204a0dec6fd3bee8deea93f884140ee98085128"
+  },
+  {
+    "name": "藍白拖",
+    "file": "14_Slippers.glb",
+    "size": 0.29,
+    "tris": 38744,
+    "design": "分別拉出左右腳的腰身、翹頭與鞋底止滑紋，鞋面做成弧形前帶與 V 字交疊，並把三個藍色壓點做成立體。",
+    "observe": "白色鞋床密布細橫紋，前掌寬、後跟收窄。鈷藍色鞋面由兩條薄帶搭接，交接處有三個壓點。",
+    "links": [
+      "https://istyle.ltn.com.tw/article/3852"
+    ],
+    "sha256": "da4d3884b1f16693bc7ae4f8746e7a20a41db65185f9568e5b4b7c47cef41dda"
+  },
+  {
+    "name": "放學雨衣與雨靴",
+    "file": "15_Raincoat.glb",
+    "size": 1.08,
+    "tris": 63938,
+    "design": "以放學雨天為題。雨衣有弧形帽簷、反光帶、書包背褶與三年二班名牌。雨靴配上海藍滾邊、分段齒底和紅色提耳。",
+    "observe": "台灣學童雨衣常見長下襬、連帽、按扣與放書包的背褶，雨靴有較厚的對比色底。",
+    "links": [
+      "https://mall.iopenmall.tw/083877/index.php?action=product_detail&prod_no=P8387712100943",
+      "https://shopee.tw/%E7%99%BE%E6%8C%AF%E6%B1%9F%E9%9B%A8%E9%9E%8B-%E7%B4%A0%E9%9D%A2%E9%BB%83%EF%BC%88%E5%B0%8F%E6%9C%8B%E5%8F%8B%E6%AC%BE%EF%BC%89-i.6184183.23572123912"
+    ],
+    "sha256": "8af50d9741212df8540362912aa3bee760444fe5d40cbdc61407bcd8ab9d4b29"
+  },
+  {
+    "name": "小綿羊機車",
+    "file": "16_Scooter.glb",
+    "size": 1.72,
+    "tris": 68088,
+    "design": "薄荷色弧面車盾搭配米白散熱格柵，另加琥珀方向燈、煞車拉桿與後座扶手。",
+    "observe": "低踏板、前擋泥板、圓頭燈和雙後照鏡。",
+    "links": [
+      "https://17gogo.com.tw/page.php?object_number=O20260401231430802"
+    ],
+    "sha256": "849615548daf028acff61a2e2690ccdf723e3ff3a6a919e6817b8cb9c677a05f"
+  },
+  {
+    "name": "半罩安全帽",
+    "file": "17_Helmet.glb",
+    "size": 0.29,
+    "tris": 20284,
+    "design": "在奶油黃帽殼上沿弧面鋪橘白賽車條紋，帽沿加三枚鉚釘與皮革色滾邊。",
+    "observe": "半球形帽殼、深色滾邊、鉚釘和頤帶。",
+    "links": [
+      "https://shopee.tw/%E3%80%90KK%E3%80%91EVO-CA019%E3%80%90%E7%B2%BE%E8%A3%9D%E3%80%91%E7%B4%A0%E8%89%B2%E7%A2%97%E5%85%AC%E5%B8%BD-%E9%80%81%E9%98%B2%E6%B0%B4%E9%95%B7%E9%8F%A1%E7%89%87-%E5%8D%8A%E7%BD%A9-%E8%BC%95%E4%BE%BF%E5%9E%8B-%E5%BE%A9%E5%8F%A4%E5%B8%BD-%E5%AE%89%E5%85%A8%E5%B8%BD-%E6%99%BA%E5%90%8C-i.1505814.18441316586"
+    ],
+    "sha256": "43cfeaac09bbc9b0b6813f0d8019db9be8069670cd24f33e4c06994ad8c855e4"
+  },
+  {
+    "name": "塑膠菜籃",
+    "file": "18_MarketBasket.glb",
+    "size": 0.38,
+    "tris": 49156,
+    "design": "橘紅色網眼由窄底向上張開，籃底鋪一層橘子，再放上番茄、白蘿蔔與紅蘿蔔。",
+    "observe": "塑膠網格、小底大口及單弧形提把。",
+    "links": [
+      "https://shopee.tw/-%E5%8F%B0%E7%81%A3%E7%8F%BE%E8%B2%A8-%E5%A4%9A%E6%AC%BE%E5%BC%8F%E5%A1%91%E8%86%A0%E7%B1%83-%E6%B0%B4%E6%9E%9C%E7%B1%83-%E5%A1%91%E8%86%A0%E7%B1%83-%E7%A6%AE%E7%89%A9%E7%B1%83-%E9%9B%B6%E9%A3%9F%E7%B1%83-%E8%8A%B1%E7%B1%83-%E5%BF%83%E5%9E%8B-%E6%89%8B%E6%8F%90%E7%B1%83-%E5%A9%9A%E7%A6%AE%E6%8F%90%E7%B1%83-%E5%B8%B6%E8%B7%AF%E9%9B%9E-%E5%A3%BD%E6%A1%83%E7%B1%83-%E6%8B%9C%E6%8B%9C-%E5%BB%9F%E6%9C%83-i.527826970.23823808769"
+    ],
+    "sha256": "7aab4c3b9aed1903552c64782478bfcded7465d21818e1d60b06204d0262d507"
+  },
+  {
+    "name": "螺旋蚊香",
+    "file": "19_MosquitoCoil.glb",
+    "size": 0.15,
+    "tris": 40980,
+    "design": "扁平盤香架在放射狀金屬托架上，深綠罐身以星月和橢圓數字牌點綴。",
+    "observe": "平面盤香、金屬托盤與短罐身。",
+    "links": [
+      "https://www.cts-shop.com/products/iu30g"
+    ],
+    "sha256": "e4021f24dc68717efc38e4e46a66c30f39868e274238310a556ab76233d9ad60"
+  },
+  {
+    "name": "水瓢與臉盆",
+    "file": "20_WashBasin.glb",
+    "size": 0.41,
+    "tris": 35776,
+    "design": "短柄紅水瓢斜靠在薄荷色臉盆內，在前方盆壁排上自製的花朵與嫩葉。",
+    "observe": "塑膠水瓢有長柄、上緣外翻，臉盆下窄上寬。",
+    "links": [
+      "https://shopee.tw/%E5%A1%91%E6%96%99%E6%B0%B4%E7%93%A2%E3%80%90%E7%B7%A3%E5%B1%8B%E7%99%BE%E8%B2%A8%E3%80%91%E5%A4%A9%E5%A4%A9%E5%87%BA%E8%B2%A8-%E6%B0%B4%E5%8B%BA-%E5%8A%A0%E5%8E%9A-%E5%A4%A7%E8%99%9F-%E5%B0%8F%E8%99%9F%E5%9C%93%E5%9E%8B-%E6%B0%B4%E8%88%80%E5%AD%90-%E6%A8%B9%E8%84%82%E5%BD%A9%E8%89%B2%E6%9D%93-%E6%B5%B4%E5%AE%A4-%E8%88%80%E6%B0%B4-%E5%A1%91%E8%86%A0-%E6%96%B9%E4%BE%BF-%E9%95%B7%E6%9F%84-i.164823633.5855349126",
+      "https://tw.bid.yahoo.com/item/100969046333"
+    ],
+    "sha256": "f8ed14290be17f96215cce02c4f415ad251fef4a722dc08e934d104068deee6a"
+  },
+  {
+    "name": "珍珠奶茶",
+    "file": "21_BubbleTea.glb",
+    "size": 0.23,
+    "tris": 36900,
+    "design": "以細白圈和薄荷色封口凸顯杯緣，杯底聚著深淺不一的珍珠。杯身用曲線手寫「茶」，旁邊加上容量刻度。",
+    "observe": "奶茶呈焦糖色，圓珠聚在窄杯底，寬吸管穿過封膜。",
+    "links": [
+      "https://4travel.jp/travelogue/10898608"
+    ],
+    "sha256": "32a09017a01cb89bce0f255806de88ceeb2da305400fd8a5869c54104948330d"
+  },
+  {
+    "name": "滷肉飯",
+    "file": "22_BraisedPorkRice.glb",
+    "size": 0.15,
+    "tris": 57984,
+    "design": "白瓷碗繞一圈朱紅回紋，滷汁裡加上深色肉丁、蜜色肥肉與點點蔥花。切半滷蛋放在碗邊。",
+    "observe": "滷肉切成大小不一的深淺方丁，滷蛋和醃蘿蔔靠在碗邊。",
+    "links": [
+      "https://www.businessweekly.com.tw/style/blog/20587"
+    ],
+    "sha256": "9ae208ed3277e5bbf70f7ea61fb2bedfd3e21cc3015094a21412f8a9bccda710"
+  },
+  {
+    "name": "大腸包小腸",
+    "file": "23_SausageInRice.glb",
+    "size": 0.18,
+    "tris": 61692,
+    "design": "米腸剖成兩瓣，露出糯米粒和醃小黃瓜。烤香腸兩端收口，外面套著紅色菱紋小紙套。",
+    "observe": "紅褐色香腸夾在剖開的淺色糯米腸中，兩端渾圓。",
+    "links": [
+      "https://www.tripadvisor.com.tw/Restaurant_Review-g13806879-d8615337-Reviews-Sheng_s_Shihlin_sausage-Shilin_Taipei.html"
+    ],
+    "sha256": "66552e00953c4166c0c8d4502d204c23df2a6b719601ea385e6b012b8ae8d896"
+  },
+  {
+    "name": "鳳梨酥",
+    "file": "24_PineappleCake.glb",
+    "size": 0.095,
+    "tris": 26792,
+    "design": "讓蜜金色果餡露出切面，以弧形纖維和餅屑呈現酥皮口感，後方一塊加上三片俏皮的鳳梨葉。",
+    "observe": "切面有淡色餅皮包著金黃、帶纖維的鳳梨內餡。",
+    "links": [
+      "https://cookpad.com/eng/recipes/15711471"
+    ],
+    "sha256": "174560d7b7b40a19e2466f4bc905364e601d777ca6489beea58d7b7543213552"
+  },
+  {
+    "name": "花生湯圓",
+    "file": "25_PeanutTangyuan.glb",
+    "size": 0.17,
+    "tris": 46844,
+    "design": "瓷碗外圍畫上放射狀藍條紋，紅白圓仔錯落在花生湯裡，湯匙盛起一顆粉紅圓仔。",
+    "observe": "紅白小圓仔浮在乳白的花生湯裡，花生仁帶細長弧形。",
+    "links": [
+      "https://food.ltn.com.tw/article/12029"
+    ],
+    "sha256": "46f0b5ddf8cd64e8d7b346194b5ce4249687f7ff5491126094c86f6073f7e7f5"
+  },
+  {
+    "name": "草仔粿",
+    "file": "26_Caozaiguo.glb",
+    "size": 0.12,
+    "tris": 27924,
+    "design": "把草仔粿壓成矮圓形，保留細碎草葉、沿邊斜紋與頂部花押，墊一片邊緣微捲的葉子。",
+    "observe": "米粿略扁，周圍壓有淺紋，表皮有細小的草葉顆粒。",
+    "links": [
+      "https://inmap.tw/archives/60918"
+    ],
+    "sha256": "4f3205fed374085dc1f4b75a0d3bd1424fe54a86a1120accfe70eb533710461a"
+  },
+  {
+    "name": "紅豆車輪餅",
+    "file": "27_WheelCakes.glb",
+    "size": 0.13,
+    "tris": 35520,
+    "design": "一顆側立、一顆露出紅豆餡，淺色腰線和焦糖色烤斑保留銅模煎餅的特徵。",
+    "observe": "車輪餅外緣有一圈淺色接縫，紅豆餡能見到豆粒。",
+    "links": [
+      "https://udn.com/news/story/120911/4668478"
+    ],
+    "sha256": "de99a977a44da2f3a63ae7ae6748158139c2a68b569a2e39eecd0b991d3b5938"
+  },
+  {
+    "name": "三色冰棒",
+    "file": "28_Popsicle.glb",
+    "size": 0.16,
+    "tris": 6368,
+    "design": "沿著四道圓稜做出縱向冰模溝槽，乳白、紅豆、橘色三層保留實物配色，添幾滴微融的冰。",
+    "observe": "古早味冰棒有木柄、直條冰模紋和三種橫向分層。",
+    "links": [
+      "https://www.walkerland.com.tw/article/view/112777"
+    ],
+    "sha256": "bba80a7502939284b5f603715d2a86fb63aab36c09a8cb18a492aff259125038"
+  },
+  {
+    "name": "竹葉粽",
+    "file": "29_Zongzi.glb",
+    "size": 0.12,
+    "tris": 15784,
+    "design": "用深淺橄欖綠葉片彼此斜疊，葉面壓出平行細紋，雙圈棉繩在粽葉稜角前打成小蝴蝶結。",
+    "observe": "竹葉重疊形成尖角，淺色棉繩緊貼粽身與稜角。",
+    "links": [
+      "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/5145918"
+    ],
+    "sha256": "c95ab363bfed6e01e337e656128ccb29626f2c4610cd790839d514c8c8e3b513"
+  },
+  {
+    "name": "地瓜球",
+    "file": "30_SweetPotatoBalls.glb",
+    "size": 0.19,
+    "tris": 19492,
+    "design": "紙袋口做成鋸齒折邊，用幾何線段手寫朱紅「地瓜球」三字，雙色炸球在袋口堆成小山。",
+    "observe": "紙袋裝著金黃、紫色的炸地瓜球，袋口略有折角。",
+    "links": [
+      "https://fooday.app/zh-TW/spots/hcygDk7DhXFuhQrBaKZeFa"
+    ],
+    "sha256": "f20ce11bd1e8b332d1be29ea88e2980be52ee9d9abdb90ea165a585bf976e122"
+  },
+  {
+    "name": "鐵窗花公寓",
+    "file": "31_WindowGrilleFlat.glb",
+    "size": 12,
+    "tris": 50920,
+    "design": "把三層樓疊成薄荷綠與粉橘色的小公寓。陽台有盆栽和菱形窗花，側邊掛著冷氣，屋頂水塔繞上四圈金屬箍。",
+    "observe": "台灣老公寓的磁磚外牆與外推鐵窗形成一格格陽台，鐵欄間常有菱形連續花紋。",
+    "links": [
+      "https://www.roomie.tw/posts/68332"
+    ],
+    "sha256": "da14500215a97984ecfcb3f39a84fef6f1f7b61d813c4352bc7bbbfbd6ae662c"
+  },
+  {
+    "name": "巷口早餐店",
+    "file": "32_BreakfastShop.glb",
+    "size": 5.2,
+    "tris": 26452,
+    "design": "掀起一半鐵捲門，配上紅白遮雨棚、立體三明治和手寫「早安」招牌。煎台留了兩顆荷包蛋。",
+    "observe": "騎樓有藍色鐵捲門、橫木櫃台、小板凳和面向行人的立式菜單。",
+    "links": [
+      "https://tw.news.yahoo.com/%E3%80%90%E5%8F%B0%E5%8C%97%E4%B8%89%E9%87%8D%E3%80%91%E9%A8%8E%E6%A8%93%E4%B8%8B%E7%9A%84%E5%A5%B6%E6%B2%B9%E6%85%A2%E7%81%AB%E7%86%B1%E7%85%8E%E7%BE%8E%E5%91%B3%E6%97%A9%E9%A4%90%EF%BC%8E%E9%90%B5-071718030.html"
+    ],
+    "sha256": "797cada95fbf2cb75bfeefe0466b529ca73dc9a4081ec8860f3f67a60e29cb3e"
+  },
+  {
+    "name": "紅磚三合院",
+    "file": "33_BrickCourtyard.glb",
+    "size": 21,
+    "tris": 47468,
+    "design": "把傳統院落縮成一廳與左右兩翼的三合院，前埕鋪方磚，廳門有兩枚紅紙菱花和一對小燈籠。",
+    "observe": "參考高雄吳家燕尾古厝的紅磚牆、紅瓦斜頂與兩端微翹的屋脊。",
+    "links": [
+      "https://mituo.kcg.gov.tw/cp.aspx?n=18E7E139217DAAE0"
+    ],
+    "sha256": "0da48e5830ebb7dca55d049eb81e334bb296ae809944a8a691bc311fa7cb48e5"
+  },
+  {
+    "name": "霓虹檳榔攤",
+    "file": "34_BetelNutKiosk.glb",
+    "size": 3.65,
+    "tris": 24424,
+    "design": "改用桃紅、黃綠與水藍色的放射燈，在中央畫一株檳榔樹。檯面排上彩盒，櫃前以立體線條寫「檳榔」。",
+    "observe": "路邊小攤在櫃面前後分別掛上橫式招牌，燈管從屋頂的支架向外放射。",
+    "links": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=325976&indexCode=Culture_Object"
+    ],
+    "sha256": "9da85575c77c362c7bc0b218d43d2a3ae3410c2fa303273406a50dea583e4a5b"
+  },
+  {
+    "name": "土地公小廟",
+    "file": "35_WaysideShrine.glb",
+    "size": 4.2,
+    "tris": 33896,
+    "design": "以紅柱、青色翹脊、琉璃瓦、燈籠和金色福字圍出小祠。兩邊各有錢紋圓窗，前方放著一座三炷香的小香爐。",
+    "observe": "小岸土地公廟立在岩面高處，磚造立面配上琉璃瓦和紅柱。早期烘爐地的小祠前面有香爐。",
+    "links": [
+      "https://www.guoshing.gov.tw/TouristSpotContribution/touristspotcontributions/6a83400e-772c-4c13-8129-a06074cdff0b",
+      "https://www.hunglodei.tw/mobile/history_2.php"
+    ],
+    "sha256": "fa4fcf687ed726b23b8568579132228d3a2eb432682518e3394c73b84b351633"
+  },
+  {
+    "name": "木造火車小站",
+    "file": "36_TimberStation.glb",
+    "size": 14,
+    "tris": 40632,
+    "design": "替虛構的「小山站」做青綠瓦頂、木板外牆和山形雨庇，在簷下掛圓鐘。窗邊放了一張黃木椅，月台外有一小段鋼軌。",
+    "observe": "車埕車站的木柱撐起長屋簷，柱頭分出斜撐，前方留出一整段候車空間。",
+    "links": [
+      "https://travel.nantou.gov.tw/article/%E6%9A%A2%E9%81%8A%E9%9B%86%E9%9B%86%E9%90%B5%E9%81%93%E8%BB%B8%EF%BC%8C%E8%B7%9F%E8%91%97%E6%88%91%E5%80%91%E4%B8%80%E8%B5%B7%E6%90%AD%E9%9B%86%E9%9B%86%E5%B0%8F%E7%81%AB%E8%BB%8A%E9%81%8A%E5%8D%97/"
+    ],
+    "sha256": "5caad0700701325f10985d24795da0bca6b6912a0df01b3fcea907c5e42bc2c6"
+  },
+  {
+    "name": "計程車小黃",
+    "file": "37_YellowTaxi.glb",
+    "size": 4.5,
+    "tris": 68024,
+    "design": "縮短車頭和車尾，保留白色凸頂燈牌與紅字車牌。用線段畫出 TAXI，車門壓一列深藍與奶白方格。",
+    "observe": "四門黃色車身，擋風玻璃向後傾斜，車頂的燈牌中央高、兩側低。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:2019_Toyota_Corolla_Altis_hybrid_in_Taiwan_taxi_service_01.jpg",
+      "https://commons.wikimedia.org/wiki/File:2015-11-14_Taxi_in_Taipei.jpg"
+    ],
+    "sha256": "85625384781788d58756f2c497b8b3c4f3d8932662f3b6eb5467fc715e8aade8"
+  },
+  {
+    "name": "音樂垃圾車",
+    "file": "38_MusicTruck.glb",
+    "size": 7.2,
+    "tris": 74272,
+    "design": "做出高車廂、背後的收料口、壓縮臂和尾端踏板。把巷口熟悉的音樂變成車身上的立體音符。",
+    "observe": "台北街頭常見的清運車有黃色車身、寬擋風玻璃、大型後視鏡和高起的集運廂。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:Fuso_Fighter_Waste_Collection_Truck_of_DEP,_Taipei_City_Government_20140130.jpg",
+      "https://commons.wikimedia.org/wiki/File:DEPTC_221-BV_on_Beiping_East_Road_20150811.jpg"
+    ],
+    "sha256": "99650d365b0fcf183a2789357f4c634cc141b328f971e6d4b5153e8d9817da69"
+  },
+  {
+    "name": "紅頂公用電話亭",
+    "file": "39_Payphone.glb",
+    "size": 2.25,
+    "tris": 32808,
+    "design": "用捲起的紅色屋簷和白色線條框住電話亭，裡面裝進藍聽筒、撥號鍵盤與一條垂墜的金屬話線。",
+    "observe": "松山街頭的電話亭有紅色波浪頂和細框。話機側掛聽筒，面板上有顯示窗、金屬按鍵和退幣口。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:Two_Telephone_Booths_at_Lane_68,_Sanming_Road,_Songshan_District,_Taipei_20130316.jpg",
+      "https://commons.wikimedia.org/wiki/File:CHT_telephone_box_interior_20190814.jpg"
+    ],
+    "sha256": "0673002a00e6e143b4eead762198b51145804674e41a72c00800ce2913bea01c"
+  },
+  {
+    "name": "載菜發財車",
+    "file": "40_VeggieTruck.glb",
+    "size": 3.6,
+    "tris": 127732,
+    "design": "用厚實小輪胎撐起天藍色短車頭。後面擺滿木箱裝的高麗菜、紅蘿蔔與柑橘，保留折疊貨板和扣鉤。",
+    "observe": "早期的藍色小貨車車鼻短、擋風玻璃傾斜，貨斗側板有壓紋和多個扣件。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:1980s_CMC_Varica_truck.jpg"
+    ],
+    "sha256": "639991d4ca8256dee0b499ae3b921e6a2d0d64878aafe6c476aa55d9c47b6151"
+  },
+  {
+    "name": "轉盤紅電話",
+    "file": "41_RotaryPhone.glb",
+    "size": 0.29,
+    "tris": 33248,
+    "design": "把米白電話改成番茄紅，拱形握柄底下是奶油色撥盤。話筒線繞出一圈圈彈簧。",
+    "observe": "有厚聽筒和斜面的轉盤，十個撥孔旁都有數字。",
+    "links": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=2195475&indexCode=Culture_Object"
+    ],
+    "sha256": "7184f2a2c6fd1e67131c43b2870e71d73fe9d55c147c5a5092367de128677a78"
+  },
+  {
+    "name": "阿公的藤搖椅",
+    "file": "42_RattanRocker.glb",
+    "size": 0.99,
+    "tris": 33404,
+    "design": "座面和椅背以淺色細藤交織，兩側用蜂蜜色圓藤彎出捲曲扶手，接點綁上深色藤皮。",
+    "observe": "藤條從座面往上延伸到椅背，弧形底架前後翹起。",
+    "links": [
+      "https://shop.logis.com.tw/product_d.php?id=13240&lang=tw&tb=1"
+    ],
+    "sha256": "3e724c18166248af4cd020bc69063e1d601c47bb9b2bbd93b89c2c8570ff3a6b"
+  },
+  {
+    "name": "腳踏裁縫機",
+    "file": "43_TreadleMachine.glb",
+    "size": 1.15,
+    "tris": 45328,
+    "design": "在深藍黑機殼畫金線花枝，保留側邊手輪、桌下皮帶和鏤空踏板，抽屜換上圓銅鈕。",
+    "observe": "上方是黑色拱形機身和木桌，桌下有腳踏板及傳動輪。",
+    "links": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=105000040685&indexCode=MOCCOLLECTIONS"
+    ],
+    "sha256": "43fef4a7a1c73a9f53c832ca7f5b4a1b4702430d4c4e809bb0381739c5680d4b"
+  },
+  {
+    "name": "水果磅秤",
+    "file": "44_MarketScale.glb",
+    "size": 0.41,
+    "tris": 52202,
+    "design": "把錶盤放大，用紅針和細刻度顯示重量。弧形金屬盤放上三顆帶葉橘子。",
+    "observe": "機械式磅秤有淺綠機座、白色圓錶和翹起的秤盤。",
+    "links": [
+      "https://www.bsmi.gov.tw/wSite/public/Data/f1743146064212.pdf#page=19"
+    ],
+    "sha256": "5a401568e75e8d970647769123ba04733f09a7940555ddc5cd9de2c1d5e0126a"
+  },
+  {
+    "name": "廟口保冷茶桶",
+    "file": "45_TeaDispenser.glb",
+    "size": 0.41,
+    "tris": 50444,
+    "design": "把金屬桶改成大紅色塑膠殼，配蛋黃色寬蓋、撞色提把和奶油白壓把式龍頭。",
+    "observe": "圓筒上裝著提把、旋蓋，靠近桶底有出水龍頭。",
+    "links": [
+      "https://www.dafa1990.com.tw/product_detail?item=1038"
+    ],
+    "sha256": "da260cb058231638180e157381bb1584422b8914feb2da2d265c5863fbedea05"
+  },
+  {
+    "name": "彈珠汽水",
+    "file": "46_MarbleSoda.glb",
+    "size": 0.2,
+    "tris": 31560,
+    "design": "用青綠色重畫束腰玻璃瓶，留出瓶頸放置藍色彈珠，瓶身繞上白色汽泡和水波。",
+    "observe": "綠色玻璃瓶的瓶頸內凹，瓶口有一圈凸緣。",
+    "links": [
+      "https://www.th.gov.tw/Epaper_Content/237/6727/"
+    ],
+    "sha256": "a161be2f596b67c07ea10a697d3728577192007b54a0792e2fd37845f0b5f29b"
+  },
+  {
+    "name": "木框算盤",
+    "file": "47_Abacus.glb",
+    "size": 0.34,
+    "tris": 51268,
+    "design": "將算珠做成圓角扁珠，幾顆紅珠撥向橫梁，木框轉角加上黃銅包角。",
+    "observe": "舊式木算盤有一條橫梁，每檔上兩珠、下五珠。",
+    "links": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=104000002028&indexCode=MOCCOLLECTIONS"
+    ],
+    "sha256": "8681cd236a32d1522e2c35e68554bf071911d4a4b454fe1e5f68dba1f526bc1c"
+  },
+  {
+    "name": "竹編斗笠",
+    "file": "48_BambooHat.glb",
+    "size": 0.48,
+    "tris": 123676,
+    "design": "以深淺兩色竹篾交織，寬帽沿加繞線包邊，帽頂和下巴繫帶用朱紅色收尾。",
+    "observe": "竹編斗笠頂端尖窄，越往帽沿越平，竹篾交錯成細密網眼。",
+    "links": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=17120006380&indexCode=MOCCOLLECTIONS"
+    ],
+    "sha256": "6cf7afac399f5364ed10ccec5d94592a3927b258757d293a99a4a8fa96fa2ef3"
+  },
+  {
+    "name": "雙卡收錄音機",
+    "file": "49_CassetteRadio.glb",
+    "size": 0.5,
+    "tris": 84220,
+    "design": "用窄窗和直刻度取代兩組外露捲軸，改成方形格柵，保留伸縮天線、提把、彩色按鍵和指針式選台刻度。",
+    "observe": "雙卡收錄音機的卡匣有深色窄窗，有些款式的左右喇叭採長方形格柵。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:Crown_SZ-K220.JPG",
+      "https://commons.wikimedia.org/wiki/File:Audio_Cassette_Player_and_Radio.jpg",
+      "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=342204"
+    ],
+    "sha256": "01e0fb197cbeb50ec5d8d000015de4150b754efe0d84c03e6f7bea70f95d62ac"
+  },
+  {
+    "name": "紅包與金元寶",
+    "file": "50_LuckyEnvelope.glb",
+    "size": 0.2,
+    "tris": 35660,
+    "design": "將兩封紅包錯開，壓上手畫的金色春字和梅花，旁邊放一枚兩端翹起的金元寶。",
+    "observe": "元寶兩側向上翹，中間有凸起的圓腹。紅包多用長方形紅紙搭配金色裝飾。",
+    "links": [
+      "https://www.yuanda.tw/products/9-0007",
+      "https://time.udn.com/udntime/story/122835/9325796?from=udn-next-newnews_ch8009"
+    ],
+    "sha256": "c8dd1bb048ec86d20da37c5521bbcc3a776c7504c35e056581714723899c9207"
+  },
+  {
+    "name": "芒果雪花冰",
+    "file": "51_MangoSnowIce.glb",
+    "size": 0.2,
+    "tris": 32436,
+    "design": "把薄冰片捲成旋轉的奶白裙襬，搭配芒果丁、芒果冰淇淋球和薄荷葉。",
+    "observe": "芒果塊沿碗緣堆疊，雪花冰片上淋果醬，頂端有整塊芒果。",
+    "links": [
+      "https://www.mango-ice.com.tw/products"
+    ],
+    "sha256": "f4ee433fdbeeabe5a6ed85cb4eeee43f0c3d39c0d31b12294153028a5ee1cf54"
+  },
+  {
+    "name": "蚵仔煎",
+    "file": "52_OysterOmelet.glb",
+    "size": 0.23,
+    "tris": 45256,
+    "design": "用多層波浪曲面堆出蛋皮和甜辣醬，留出露餡的缺口，底下伸出豆芽。",
+    "observe": "焦脆蛋邊不規則，蚵仔在煎漿中隆起，醬汁沿高低起伏流下。",
+    "links": [
+      "https://www.epochtimes.com.tw/n501735/%E8%9A%B5%E4%BB%94%E7%85%8E%E7%9A%84%E9%9D%88%E9%AD%82-%E8%97%8F%E5%9C%A8%E9%86%AC%E6%B1%81%E8%A3%A1-.html"
+    ],
+    "sha256": "59d33ee039c51a2af8fc7078e2916dec66f7dc2e0949bf1f99410dc58aad245e"
+  },
+  {
+    "name": "早餐店蛋餅",
+    "file": "53_DanBing.glb",
+    "size": 0.22,
+    "tris": 66964,
+    "design": "把蛋餅排入紅線早餐紙盒，讓切面朝外，畫出螺旋夾層、醬油膏和竹籤。",
+    "observe": "蛋餅切段後可見蛋皮、蔥與軟餅皮捲起的扁圓斷面。",
+    "links": [
+      "https://ludaddylumalife.com/breakfast-egg-pancake/"
+    ],
+    "sha256": "a25b84619dd2bc105e13aca52ff260b2f5ec9d95f7190733f18a34f1811b343a"
+  },
+  {
+    "name": "夜市雞排",
+    "file": "54_ChickenCutlet.glb",
+    "size": 0.24,
+    "tris": 29080,
+    "design": "刻出兩翼不等高的厚雞排和酥脆麵衣，裝在手繪「香」字的紅白條紋紙袋。",
+    "observe": "炸衣表面是大小交雜的金黃顆粒，雞排輪廓一端較寬，一端漸收。",
+    "links": [
+      "https://jayhellola.com/nanjichang-haochi-fried-chicken/"
+    ],
+    "sha256": "25ab0faae0cf0ca6fdd87f28f85a558bfd8d9d9f45975c8920032603b37a698d"
+  },
+  {
+    "name": "泡菜臭豆腐",
+    "file": "55_StinkyTofu.glb",
+    "size": 0.21,
+    "tris": 29240,
+    "design": "把每塊豆腐中央壓出醬窩，疊起波浪狀的菜葉，穿插橘色花片和紅辣椒圈。",
+    "observe": "金黃豆腐切方塊、頂部淋醬，旁邊有泡菜、紅蘿蔔花片及辣椒圈。",
+    "links": [
+      "https://icook.tw/recipes/40790"
+    ],
+    "sha256": "8b486893d845cdb1fdcce20476430c132673e641e44409c8663c5cb7340cd0c5"
+  },
+  {
+    "name": "紅燒牛肉麵",
+    "file": "56_BeefNoodles.glb",
+    "size": 0.225,
+    "tris": 37276,
+    "design": "用起伏麵條、帶筋牛肉塊和青江菜分區，鋪上蔥圈，碗外緣加手繪藍色水波。",
+    "observe": "深色紅燒湯面鋪牛肉塊，青菜分成葉梗與葉片，米白麵條沿著湯邊盤繞。",
+    "links": [
+      "https://icook.tw/recipes/487905"
+    ],
+    "sha256": "8777e10e408d582a90e9440fd13309950ee0e47adf722024f61d2d449b44c0d9"
+  },
+  {
+    "name": "番茄糖葫蘆",
+    "file": "57_CandiedTomatoes.glb",
+    "size": 0.27,
+    "tris": 23168,
+    "design": "兩串糖葫蘆錯落排開，留下深紫蜜餞夾層，以圓亮糖珠和彩色芝麻點綴。",
+    "observe": "糖衣包住小番茄，切口夾深色梅肉，竹籤穿過中心。",
+    "links": [
+      "https://icook.tw/recipes/108663",
+      "https://candylife.tw/scaldcandiedhaws/"
+    ],
+    "sha256": "fb67e0231bb4b1b2c9df37742fa175d07d8d851411fa190b4db77720b5c6299b"
+  },
+  {
+    "name": "黑珍珠蓮霧",
+    "file": "58_WaxApples.glb",
+    "size": 0.165,
+    "tris": 6052,
+    "design": "用縱向淺稜和四瓣果萼做出鐘形的蓮霧，深紅果實配一瓣剖面與帶脈絡的葉子。",
+    "observe": "黑珍珠表皮深紅，果頂窄圓，果底寬而有凹褶。",
+    "links": [
+      "https://fae.moa.gov.tw/theme_data.php?id=4891&sub_theme=knowledge&theme=topics"
+    ],
+    "sha256": "8ba44b5725b0fc5d742bfe5b16762859598546f026fc47b6658ce2f6d825718b"
+  },
+  {
+    "name": "刈包",
+    "file": "59_GuaBao.glb",
+    "size": 0.14,
+    "tris": 27520,
+    "design": "做出包住餡料的厚軟麵皮，分層呈現滷肉、油脂、碎酸菜與三瓣香菜。",
+    "observe": "白色麵皮對折，夾有五花肉、酸菜，上面撒花生粉與香菜。",
+    "links": [
+      "https://guide.michelin.com/tw/zh_TW/article/features/gua-bao-michelin-guide-taipei-taichung"
+    ],
+    "sha256": "fac37eed623205f974dc812b77a1563442a61791dd866ad39aa80d13f1025ccd"
+  },
+  {
+    "name": "粉紅壽桃",
+    "file": "60_PeachBuns.glb",
+    "size": 0.18,
+    "tris": 18152,
+    "design": "沿正面收進麵皮做出桃溝，疊出由淺到深的桃紅色，搭配一大一小的雙桃和綠葉。",
+    "observe": "壽桃包上尖下圓，粉色由桃尖向白色底部暈染，正面有一道縱向凹槽。",
+    "links": [
+      "https://www.hopine.com.tw/article_detail/102"
+    ],
+    "sha256": "3464198bb9cc2a3a947a84d5b3d4f61668fd3a7ac61609fe48e4eebbb077c6ff"
+  },
+  {
+    "name": "水果行",
+    "file": "61_FruitStand.glb",
+    "size": 5.6,
+    "tris": 29282,
+    "design": "把不同顏色的水果鋪成三欄，搭配青白帆布和切開的西瓜招牌。",
+    "observe": "台北果攤前後排滿塑膠果籃，同樣的水果集中擺放，上方插了價目牌。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:Fruit_market_in_Taipei%2C_Taiwan.jpg"
+    ],
+    "sha256": "c9a7247a575130b17ab511388f66b4f6ca109632c626e979457a00da22f1b38c"
+  },
+  {
+    "name": "巷口理髮廳",
+    "file": "62_BarberShop.glb",
+    "size": 5.1,
+    "tris": 20036,
+    "design": "把旋轉燈柱和剪刀放大，店裡留一張紅色升降椅和大面鏡。",
+    "observe": "門邊燈柱的紅白藍條紋呈螺旋狀，座椅背面是圓角皮墊。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:Barber%27s_signboard.jpg",
+      "https://commons.wikimedia.org/wiki/File:DFC_2472_A_cozy_well-worn_neighborhood_barbershop_open_late_with_a_barber_at_work_among_mismatched_chairs_mirrors_and_hanging_portraits.jpg"
+    ],
+    "sha256": "3042a3d11238c94a2688157e54e983d79605127151cf8c483f851aac915faf0a"
+  },
+  {
+    "name": "街角郵局",
+    "file": "63_PostOffice.glb",
+    "size": 8.2,
+    "tris": 9736,
+    "design": "保留綠色腰線和大片窗格，另畫一個立體信封和中文局名。",
+    "observe": "信義郵局有橫向的綠色招牌、挑高玻璃窗和淺綠外牆。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:Taipei_Xinyi_Post_Office_20220305.jpg"
+    ],
+    "sha256": "f0272832cf0852ecbc4959491ed4a8245ac5b8169923b7561e44a91968775fa7"
+  },
+  {
+    "name": "手搖茶店",
+    "file": "64_TeaShop.glb",
+    "size": 4.8,
+    "tris": 27074,
+    "design": "把珍珠茶杯做成屋頂立體招牌，櫃台旁擺上封口機、茶桶和飲料。",
+    "observe": "手搖店有寬闊橫招、遮簷與外帶窗口，封口杯上插了一支粗吸管。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:Come_Buy_Taipei_Yuanshan_Store_20210228.jpg",
+      "https://commons.wikimedia.org/wiki/File:50_Lan_Bubble_Tea_in_Taichung_20141201.jpg"
+    ],
+    "sha256": "921008769e7519449417f9d548b17b861913bd827a39dc484e85010b5ab91dd2"
+  },
+  {
+    "name": "炭烤地瓜車",
+    "file": "65_SweetPotatoCart.glb",
+    "size": 2.2,
+    "tris": 17856,
+    "design": "在矮輪車架上放炭烤甕和地瓜籃，手寫小幌旗。",
+    "observe": "烤爐上緣圍著一圈地瓜，攤車上的陶甕肚子大、開口小。",
+    "links": [
+      "https://taiwan17go.com/bakedsweetpotato/",
+      "https://www.swcoast-nsa.gov.tw/zh-tw/shop/details/365"
+    ],
+    "sha256": "36b126e09ce792c6af09b17ae3ed8bbd60d2029edf92ca60c39598a21e087b4a"
+  },
+  {
+    "name": "燈籠烤物攤",
+    "file": "66_SkewerStall.glb",
+    "size": 3.1,
+    "tris": 29584,
+    "design": "做橘紅與奶油白間隔的布棚，加入串燒烤架和提燈。",
+    "observe": "夜市攤車有金屬檯面和頭頂的遮雨棚，紅燈籠掛在棚架上。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:Night_markets_of_Taipei_-_TaipeiNM4951.jpg",
+      "https://commons.wikimedia.org/wiki/File:DZ6_1795_A_bustling_night_market_stall_decorated_with_red_lanterns_and_festive_ornaments_as_crowds_browse_and_stroll_down_a_lantern-lit_street.jpg"
+    ],
+    "sha256": "4015837f09ff1e99ba286671b6ba4c47855e99fd02a08c9bada30fc2108a6c5a"
+  },
+  {
+    "name": "市區公車",
+    "file": "67_CityBus.glb",
+    "size": 10.5,
+    "tris": 20244,
+    "design": "縮短車身並改用青綠配奶油白，前後都加上自畫的路線數字。",
+    "observe": "市區公車車頭有大擋風玻璃，上方是發亮的路線跑馬燈，車側有前後車門。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:293-FZ_%E8%87%BA%E5%8C%97%E5%AE%A2%E9%81%8B_%E7%B6%A01_%E8%87%BA%E5%8C%97%E5%B8%82%E6%94%BF%E5%BA%9C%E2%86%92%E6%96%B0%E5%BA%97_%E6%9D%BE%E4%BB%81%E5%BF%A0%E5%AD%9D%E8%B7%AF%E5%8F%A3_20170914.jpg"
+    ],
+    "sha256": "1a55ef27d8209350d8420a1a911987008182509910a6e0cb95be703a855f018b"
+  },
+  {
+    "name": "藍白區間車",
+    "file": "68_LocalTrain.glb",
+    "size": 20.2,
+    "tris": 32740,
+    "design": "用短短的一節表現列車，畫出貫通門框、車頂設備和防撞警示條。",
+    "observe": "列車前端中央有貫通門，車身是銀色波紋板，車首下緣有黃黑斜紋。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:TRA_EMU500_running_a_local_train_service_on_the_Yilan_Line_approaching_Yilan_Station.jpg"
+    ],
+    "sha256": "91fd5358c15b8b2bc90e0d24aeef6f3e26af43796d75d9104aa258457ccf3776"
+  },
+  {
+    "name": "港邊小漁船",
+    "file": "69_HarborBoat.glb",
+    "size": 8,
+    "tris": 15678,
+    "design": "用收尖的船首和外擴船舷塑形，加輪胎護舷、駕駛艙和後甲板遮陽篷。",
+    "observe": "八尺門漁港的漁船是藍色甲板，船緣有輪胎，船尾上方用柱子撐住遮棚。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E5%B0%BA%E9%96%80%E6%BC%81%E6%B8%AF%E5%85%A7%E7%9A%84%E6%BC%81%E8%88%B9.jpg",
+      "https://commons.wikimedia.org/wiki/File:20250812_105656_%E6%AD%A3%E6%BF%B1%E6%BC%81%E6%B8%AF%E7%9A%84%E8%88%B9%E9%9A%BB.jpg"
+    ],
+    "sha256": "dc62172b56eac3db0563324e972c5713bacbdcfa5948df634a516bace1d0dbea"
+  },
+  {
+    "name": "路線公車站牌",
+    "file": "70_BusStop.glb",
+    "size": 2.8,
+    "tris": 25982,
+    "design": "在直書的站名旁畫出路線編號、停靠站點和公車圖示。",
+    "observe": "公車站牌由金屬圓柱從側邊支撐，站名直書，路線資訊以色塊分列。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:Taipei_202_Bus_stop.jpg",
+      "https://commons.wikimedia.org/wiki/File:Bus_stop_of_Chih-Nan_Bus_at_Soochow_University_Downtown_Campus_20100610.jpg"
+    ],
+    "sha256": "42e6efeebba3e711dc8b7ed471308568cad827e01aab8562e29edcd469e47c1e"
+  },
+  {
+    "name": "巷口凸面鏡",
+    "file": "71_TrafficMirror.glb",
+    "size": 3.1,
+    "tris": 5314,
+    "design": "以微鼓的藍色鏡面加上斜向反光，背面保留固定座。",
+    "observe": "路口的反射鏡有橘紅帽簷和黑黃斜紋立柱。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:Renai_Road_wall_and_round_traffic_mirrors%2C_CKS_Memorial_Hall_20190811.jpg"
+    ],
+    "sha256": "f55d34924afbebab64b6ad5c14106b3093ba9f86d05e5072e1e348538c703b2f"
+  },
+  {
+    "name": "鐵路平交道",
+    "file": "72_RailCrossing.glb",
+    "size": 5.5,
+    "tris": 8320,
+    "design": "將兩盞號誌燈做成一亮一暗，欄杆略為抬起，做出準備放下的瞬間。",
+    "observe": "鐵路邊可以看到黃黑交叉號誌、黑色遮簷和紅白柵欄。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:The_Zhulin_Road_Level_Crossing_in_Linbian_Township_20260723b.jpg",
+      "https://commons.wikimedia.org/wiki/File:2023-09-12_Taimali_Level_Crossing_01.jpg"
+    ],
+    "sha256": "fa4953cd0cf1f50fe875fe79d61fdb675a925427ad2c9e69760c65cc0ca53525"
+  },
+  {
+    "name": "夾娃娃機",
+    "file": "73_ClawMachine.glb",
+    "size": 1.95,
+    "tris": 16486,
+    "design": "用開放式櫥窗呈現抓爪和獎品，放入小禮盒與彩球，避免人偶五官。",
+    "observe": "台灣的夾物機台有醒目的黃色框體，透明上櫃能看見懸爪，下櫃設有控制台和取物口。",
+    "links": [
+      "https://commons.wikimedia.org/wiki/File:A_Claw_Crane_Shop_on_Shuitian_St._in_Hsinchu_City.jpg"
+    ],
+    "sha256": "1acc5297e564216c3bb79ece7f0c9a5cecee11b8c391349d9e7e28c71d77e426"
+  },
+  {
+    "name": "木製課桌椅",
+    "file": "74_SchoolDesk.glb",
+    "size": 1.03,
+    "tris": 19704,
+    "design": "座椅往旁邊挪一點，露出桌下抽屜和新課本。在打磨過的蜂蜜色桌上留下一本作業簿和鉛筆。",
+    "observe": "木頭課桌有收納空間，椅背有一道橫板，椅腳間也以木條固定。",
+    "links": [
+      "https://www.taichung.gov.tw/3152100/post"
+    ],
+    "sha256": "10af30c04023ac6f8531d99555e2fa3b45f38e711d5a70ed3936e13d05bdbb99"
+  },
+  {
+    "name": "帆布小書包",
+    "file": "75_SchoolSatchel.glb",
+    "size": 0.59,
+    "tris": 12212,
+    "design": "把包身改成金黃色，縫上滾邊、焦糖色扣帶與偏左的布標。斜背帶鬆鬆地拱過頂端。",
+    "observe": "早期書包的寬翻蓋有兩條直立搭扣，肩帶連到書包兩端。",
+    "links": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=11000106469&indexCode=MOCCOLLECTIONS"
+    ],
+    "sha256": "777953922a713fbea6770ba77fb8abd442e43b3a1014d03a0ced4029b134ba94"
+  },
+  {
+    "name": "粉筆黑板",
+    "file": "76_Chalkboard.glb",
+    "size": 2.65,
+    "tris": 7052,
+    "design": "把深色板面換成松綠色，配上粉筆小算式、手畫的山和太陽，留幾段短粉筆與絨面板擦。",
+    "observe": "黑板有細長邊框與下方的置物槽，漆面和粉筆的白色反差明顯。",
+    "links": [
+      "https://zh.wikipedia.org/wiki/%E9%BB%91%E6%9D%BF"
+    ],
+    "sha256": "6ddaf598dcd4e8712cba973b9a70ebc1f8b5293605568f8da80aae68965f256b"
+  },
+  {
+    "name": "打陀螺",
+    "file": "77_SpinningTop.glb",
+    "size": 0.18,
+    "tris": 12664,
+    "design": "用曲面做出木陀螺的肩線，在頂部漆一圈彩帶。繩子沿著尖錐纏繞，末端落在一旁。",
+    "observe": "傳統木陀螺上寬下尖、頂部隆起，腰身有階差，另備棉繩。",
+    "links": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=11000197102&indexCode=MOCCOLLECTIONS"
+    ],
+    "sha256": "c3fc4016731b0b02e95577ec3ae44a33a8fa9f2ec1f64891764ebbbc36c9472a"
+  },
+  {
+    "name": "雙色扯鈴",
+    "file": "78_Diabolo.glb",
+    "size": 0.43,
+    "tris": 19168,
+    "design": "把兩端做成西瓜紅和藍綠色的厚唇碗，讓線繞過中軸，兩支木棍斜斜展開。",
+    "observe": "扯鈴兩端像碗一樣外擴，中間透過細軸相連。",
+    "links": [
+      "https://jta.com.hk/products/%E9%A3%9B%E6%BC%BE%E5%96%AE%E5%9F%B9%E9%88%B4"
+    ],
+    "sha256": "07d86a87db0fbd6cf4d8f69ce2f4b275d6ea582cb426804020880a242ae54ff0"
+  },
+  {
+    "name": "雞毛毽子",
+    "file": "79_Shuttlecock.glb",
+    "size": 0.17,
+    "tris": 14280,
+    "design": "底座用藍色滾邊包起，羽毛改作亮麗彩色，分出羽軸和兩側的小缺口。",
+    "observe": "毽子的羽枝插在布包的圓形底座上，羽梗往不同方向彎曲。",
+    "links": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=11000048545&indexCode=MOCCOLLECTIONS"
+    ],
+    "sha256": "03c5f93c0449f2690146dd101773be072772fdb2f5b018742298dc12dbe735b9"
+  },
+  {
+    "name": "夜市彈珠檯",
+    "file": "80_PinballBoard.glb",
+    "size": 0.96,
+    "tris": 47528,
+    "design": "做成汽水藍和西瓜紅的斜檯，手繪星星計分區，讓銀色彈珠穿過錯排的黃銅釘。",
+    "observe": "檯面右邊留有長長的彈射軌道，上方是圓弧，底下排列成行的孔洞。",
+    "links": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=11000040428&indexCode=MOCCOLLECTIONS",
+      "https://www.siha.com.tw/portal_c1_cnt_page.php?button_num=c1&cnt_id=62686&folder_id=9553&owner_num=c1_76168"
+    ],
+    "sha256": "09498ae6b4d8c68588ec1c5b9c1d73198dd1a4cb8d8b0f784c18fb555566530d"
+  },
+  {
+    "name": "磨石子溜滑梯",
+    "file": "81_TerrazzoSlide.glb",
+    "size": 5.3,
+    "tris": 46688,
+    "design": "做兩道奶油白滑道，兩旁嵌著零星彩色石子，後面加一排矮階梯與扶手。",
+    "observe": "水泥滑道順著緩坡延伸，下端平順接近地面，兩邊有突起的護緣。",
+    "links": [
+      "https://www.hrcm.ntpc.gov.tw/Topic/Assets/%E7%89%B9%E8%89%B2%E9%81%8A%E6%88%B2%E5%A0%B4/%E5%B9%B8%E9%81%8B%E8%8D%89%E6%BA%9C%E6%BB%91%E6%A2%AF"
+    ],
+    "sha256": "c1e2270f2c8bc6250dc710f5b815b65a7cbbec1765610243f45d1f830d57ea81"
+  },
+  {
+    "name": "柑仔店糖罐",
+    "file": "82_CandyJars.glb",
+    "size": 0.52,
+    "tris": 45140,
+    "design": "將糖果分兩罐，分別放入薄荷糖和橘子糖，以水藍色輪廓與高光線暗示玻璃。",
+    "observe": "圓筒玻璃罐大口直身，罐蓋頂部有一小截可以拿起來的把手。",
+    "links": [
+      "https://www.ruten.com.tw/item/22650356299526/"
+    ],
+    "sha256": "56bfdbb7097ccd6c5e5a04107433b98271c03bf1a08d2c8382e453b53d22ab11"
+  },
+  {
+    "name": "塑膠洗衣板",
+    "file": "83_Washboard.glb",
+    "size": 0.52,
+    "tris": 12016,
+    "design": "保留鮮紅的拱形波紋，在板端放一塊打出泡沫的黃色肥皂。",
+    "observe": "紅色洗衣板中段有一排排凸起的弧紋，上下各留一段平面。",
+    "links": [
+      "https://www.ruten.com.tw/item/21308287717769/"
+    ],
+    "sha256": "a68338e78342499645256e11ef074dc4d7e6dadf0f7146676bc34ae59a713ca6"
+  },
+  {
+    "name": "圓形曬衣夾",
+    "file": "84_SockHanger.glb",
+    "size": 0.39,
+    "tris": 51864,
+    "design": "把小夾子交錯換成彩色，夾上條紋短襪，頭頂再彎一支大掛鉤。",
+    "observe": "曬襪架用短鏈連著掛鉤，外圈下方掛著一排小夾子。",
+    "links": [
+      "https://24h.pchome.com.tw/prod/DQBX2S-A900GI3Y0"
+    ],
+    "sha256": "45e457d8adffff723299e37e98a2c6c81137fd1caac7d86663cf9f7823214b78"
+  },
+  {
+    "name": "大花布棉被",
+    "file": "85_FloralQuilt.glb",
+    "size": 0.74,
+    "tris": 71300,
+    "design": "重新排出自己的立體花瓣和葉子，讓折起的被子邊緣露出奶白色裡布。",
+    "observe": "台灣花布常在鮮紅底色上散布大朵花卉，小花和綠葉填在空隙。",
+    "links": [
+      "https://kids.moa.gov.tw/theme_data.php?id=187&sub_theme=A01&theme=kids_learning"
+    ],
+    "sha256": "e2068de4d437cbc80d12c0e4fe18037cf1f2dbfaaa5db26077a4296aedb63805"
+  },
+  {
+    "name": "旋鈕老電視",
+    "file": "86_TubeTV.glb",
+    "size": 0.62,
+    "tris": 30748,
+    "design": "機殼改成柿子橘，螢幕呈現彩條測試畫面，側板加上調台刻度和排孔。",
+    "observe": "映像管電視螢幕略微向外鼓，右側依序排著旋鈕和散熱格柵，機頂伸出天線。",
+    "links": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=107000035015&indexCode=MOCCOLLECTIONS"
+    ],
+    "sha256": "438408fb3f5fead8b8f5eec01668bc25bcd58701066486fdfc0693e61b54585f"
+  },
+  {
+    "name": "金鑽鳳梨",
+    "file": "87_GoldenPineapple.glb",
+    "size": 0.31,
+    "tris": 33280,
+    "design": "排出螺旋狀的金黃果目，翠綠冠葉由內朝外逐圈彎下。",
+    "observe": "果皮是金黃和橄欖綠交錯的菱格，長劍形葉片簇成冠芽。",
+    "links": [
+      "https://jkmkt.com.tw/website/product_detailed/932"
+    ],
+    "sha256": "0c8dabdb337c332ddba13bd6e94364cd34cb6884955aadbde042e78dcd2a838b"
+  },
+  {
+    "name": "紅心芭樂",
+    "file": "88_PinkGuava.glb",
+    "size": 0.19,
+    "tris": 13056,
+    "design": "留一顆帶葉的完整芭樂，旁邊斜放半切的芭樂，剖面藏細碎種籽。",
+    "observe": "外皮帶淺綠斑點，果肉中心粉紅、果籽淺黃。",
+    "links": [
+      "https://bigmicfruit.com/products/%E5%88%87%E9%96%8B%E8%89%B7%E7%B4%85-%E7%B4%85%E9%91%BD%E7%B4%85%E5%BF%83%E8%8A%AD%E6%A8%82"
+    ],
+    "sha256": "fe1cc8948f42ff7d1bc3cc44396eaa05bc0f37bca04ce9e6962a3fdd64ad205a"
+  },
+  {
+    "name": "大目釋迦",
+    "file": "89_SugarApple.glb",
+    "size": 0.14,
+    "tris": 17236,
+    "design": "做成上寬下窄的心形，安排三種綠色的飽滿鱗目和短彎梗。",
+    "observe": "外皮一瓣瓣隆起，靠果梗端最寬，青綠鱗目之間留有深縫。",
+    "links": [
+      "https://mall.iopenmall.tw/001704/index.php?action=product_detail&prod_no=P0170400142808"
+    ],
+    "sha256": "29cb459e0f996786bbde583ab10b3380c03b0ab97467f1f75ca8c20349773cac"
+  },
+  {
+    "name": "麻豆文旦",
+    "file": "90_MatouPomelo.glb",
+    "size": 0.24,
+    "tris": 8836,
+    "design": "並排一顆黃綠色整柚和半顆開面柚，果肉間以白色薄膜分隔。",
+    "observe": "文旦頭尖底寬，剖面能看到海綿似的白色厚內皮和分瓣的果肉。",
+    "links": [
+      "https://5012fun.wtainan.com.tw/store/blogInfo/49"
+    ],
+    "sha256": "3077b10153710cbd746186a7ce330781ea7e6ad917537278f86196b65bdaf8f6"
+  },
+  {
+    "name": "白肉火龍果",
+    "file": "91_DragonFruit.glb",
+    "size": 0.26,
+    "tris": 25680,
+    "design": "讓鱗片向上翹，旁邊配一半橢圓切面和不規則散布的種籽。",
+    "observe": "果皮桃紅，鱗片端部轉綠，雪白果肉散布黑色小籽。",
+    "links": [
+      "https://travel.udn.com/travel/story/7266/8322635?from=udn-referraltravel_ch2artbottom"
+    ],
+    "sha256": "709b69482b153352f811ff43f25b3952ecbc102a0b0e124ed358d0f73d41c560"
+  },
+  {
+    "name": "紫米飯糰",
+    "file": "92_PurpleRiceRoll.glb",
+    "size": 0.16,
+    "tris": 40564,
+    "design": "做出一對錯落高低的斜切飯糰，混色米粒包住不同顏色的餡料。",
+    "observe": "紫米層裡包著酥脆油條、蛋和肉鬆，切面飽滿。",
+    "links": [
+      "https://icook.tw/recipes/322106"
+    ],
+    "sha256": "9cf27bc1f07c77fafd21afb613c9d0bc42a79317eef3f2e351cf1f3cab3f9c86"
+  },
+  {
+    "name": "彰化肉圓",
+    "file": "93_ChanghuaBaWan.glb",
+    "size": 0.155,
+    "tris": 18908,
+    "design": "留出咬開的一角，白嫩外皮露出肉餡和筍丁，搭配紅甜醬與香菜。",
+    "observe": "肉圓表皮飽滿光滑，醬汁順著切口流到碗底，頂上放一小撮香菜。",
+    "links": [
+      "https://supertaste.tvbs.com.tw/food/342361"
+    ],
+    "sha256": "95192cec2b52d5d2dda25d648ba568c72475a940fb218cc9883d6ac6421eace1"
+  },
+  {
+    "name": "花生豬血糕",
+    "file": "94_PeanutRiceCake.glb",
+    "size": 0.23,
+    "tris": 28192,
+    "design": "竹籤插進厚厚的方糕，撒上粗細不同的花生碎和三瓣香菜。",
+    "observe": "米血是長方形，暗色糕體外面沾滿花生粉和香菜。",
+    "links": [
+      "https://taiwanflavor.iseetaiwan.org/review-content.php?id=1941"
+    ],
+    "sha256": "cd76b1595f16062bf5feefecffe00e3422ac4aa988119fbbd7b918e93c47ee7d"
+  },
+  {
+    "name": "香蔥油餅",
+    "file": "95_ScallionPancake.glb",
+    "size": 0.24,
+    "tris": 72160,
+    "design": "將餅切成扇形，分離一角讓人看得見酥皮和蔥花夾層。",
+    "observe": "蔥油餅散布綠色的蔥花和金褐色的焦斑，酥皮深淺不一。",
+    "links": [
+      "https://icook.tw/recipes/360629"
+    ],
+    "sha256": "4b4359666258226b16044a154dfca64a87fdc81416abd74e3db476afcfc11df6"
+  },
+  {
+    "name": "九層塔鹽酥雞",
+    "file": "96_BasilPopcornChicken.glb",
+    "size": 0.18,
+    "tris": 49604,
+    "design": "用紅白紙盒裝滿一口大小的雞塊、九層塔和蒜片，斜插兩支竹籤。",
+    "observe": "雞塊外層有金棕色麵衣和不規則細粒，炸九層塔穿插其間。",
+    "links": [
+      "https://icook.tw/recipes/412133"
+    ],
+    "sha256": "4e0c23e664b599e0e2cb50a6586fdae35be8f041b3a2e7af139b68bd74fe7335"
+  },
+  {
+    "name": "焦糖布丁",
+    "file": "97_CaramelFlan.glb",
+    "size": 0.15,
+    "tris": 10468,
+    "design": "把布丁的奶黃色斜邊做得更圓，讓焦糖從頂面緩緩滴落，旁邊加一小枝薄荷。",
+    "observe": "焦糖在布丁表面形成深色圓頂，底緣有一圈流出的糖漿。",
+    "links": [
+      "https://icook.tw/recipes/400836"
+    ],
+    "sha256": "2f4bfbede26202248875676e7047ba0b0ede49ace1a231bf22e3964811802a19"
+  },
+  {
+    "name": "紅豆豆花",
+    "file": "98_RedBeanDouhua.glb",
+    "size": 0.17,
+    "tris": 19956,
+    "design": "以藍色碗盛裝柔軟彎曲的豆花片，旁邊是一勺紅豆和陶瓷湯匙。",
+    "observe": "豆花像薄片般疊在琥珀色糖水裡，深紅豆粒在一側堆起。",
+    "links": [
+      "https://foodintainan.com.tw/xiuandohua/"
+    ],
+    "sha256": "43a7ebb82f6861a76178ed0e5b50444551241051c36d35a9efd79f390956f06b"
+  },
+  {
+    "name": "千層芋頭酥",
+    "file": "99_TaroSpiral.glb",
+    "size": 0.15,
+    "tris": 33192,
+    "design": "揉出圓鼓的酥皮，在外層繞出兩色螺旋，一旁的切面露出滿滿芋泥。",
+    "observe": "芋頭酥表面有緊密圓弧紋路，切開可見厚厚的紫色內餡。",
+    "links": [
+      "https://moon-cake.cc/%E8%8A%8B%E9%A0%AD%E9%85%A5%E6%8E%A8%E8%96%A6/"
+    ],
+    "sha256": "10367b225b06400c03998f0b0ac78efe82c7605a3cd6b272ebdc2d1c6fcb1d51"
+  },
+  {
+    "name": "台式牛粒",
+    "file": "100_CreamSandwichCakes.glb",
+    "size": 0.15,
+    "tris": 36984,
+    "design": "堆起三枚夾心小西點，在圓頂撒糖粉，露出厚厚的香草與草莓夾心。",
+    "observe": "麵糊烤成小巧圓頂，兩片相夾，中間露出一層奶油，表面覆糖粉。",
+    "links": [
+      "https://icook.tw/recipes/171603/"
+    ],
+    "sha256": "97f40134b31fbaebfc22c1ce7165923e19a3c045fdbe98ff11ecd204c79bb75d"
+  }
+]
