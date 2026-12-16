@@ -226,7 +226,7 @@ function openAt(i) {
   const item = entries[i], cat = category(i);
   current = i;
   document.title = item.name+' · 台灣生活百景｜島嶼有影';
-  $('key').textContent = 'NO. '+number(i)+'　/　'+cats[cat];
+  $('key').textContent = number(i)+' · '+cats[cat];
   $('name').textContent = item.name;
   $('meta').textContent = '建議最長邊 '+(item.size>=1 ? item.size+' m' : Math.round(item.size*1000)/10+' cm')+'　·　'+item.tris.toLocaleString('zh-TW')+' 個三角面';
   $('notes').textContent = item.design;

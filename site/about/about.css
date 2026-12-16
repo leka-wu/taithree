@@ -44,23 +44,19 @@ header a, .btn, .postcard { color: inherit; text-decoration: none }
 img { display: block; max-width: 100% }
 button { font: inherit; cursor: pointer; border: 0 }
 :focus-visible { outline: 3px solid #e45937; outline-offset: 4px }
-small, .kicker { font: 700 12px/1.3 ui-monospace, "SFMono-Regular", "Menlo", monospace; color: var(--sea); letter-spacing: .13em }
 .container { max-width: 1390px; margin: auto; padding-inline: 4.8% }
 header { background: #fffdf6; border-bottom: 1px solid var(--line) }
-.mast, footer, .brand, nav, .kicker, .actions, .btn, .files, .stamps { display: flex; align-items: center }
+.mast, footer, .brand, nav, .actions, .btn, .files, .stamps { display: flex; align-items: center }
 .mast, footer { justify-content: space-between; flex-wrap: wrap; gap: 15px }
 .mast { padding-block: 13px }
 .brand { gap: 9px; font-weight: 850; font-size: 21px; letter-spacing: .07em; line-height: 1.24 }
 .brand img { width: 39px; height: 46px; transform: rotate(-6deg) }
-.brand small { display: block; font-size: 10px; margin-top: 1px }
 nav { gap: 3px; font-size: 15px; line-height: 1.6; font-weight: 600 }
 nav a { padding: 8px 15px; border-radius: 999px }
 nav a[aria-current] { background: #d9f0e6; color: #115d52 }
 .git { margin-left: 8px; background: #f4f0e3 }
 .pair { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(28px, 5vw, 75px); padding-block: clamp(35px, 4.5vw, 65px) }
 .pair > * { min-width: 0 }
-.kicker { gap: 11px }
-.rail { width: 43px; height: 10px; border-radius: 999px; background: repeating-linear-gradient(-58deg, #ef6750 0 6px, #fece60 6px 12px) }
 .tagline { font-weight: 700; font-size: clamp(17px, 1.5vw, 21px); margin: 4px 0 }
 .actions, .files { flex-wrap: wrap; gap: 12px; margin-top: 22px }
 .btn { gap: 8px; justify-content: center; border-radius: 99px; font-weight: 650; padding: 10px 20px; min-height: 46px; line-height: 1.5; white-space: nowrap; box-shadow: var(--shade) }
@@ -120,7 +116,6 @@ footer { padding-block: 28px 44px; color: var(--muted); font-size: 14px }
   .container { padding-inline: 4% }
   .mast { gap: 6px }
   .brand { font-size: 17px; gap: 6px }
-  .brand small { font-size: 8px }
   .brand img { width: 30px; height: 36px }
   nav { gap: 0; font-size: 13px }
   nav a { padding-inline: 7px }

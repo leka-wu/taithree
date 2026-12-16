@@ -44,7 +44,7 @@ button, input, textarea { font: inherit; color: inherit; background: transparent
 button, summary { cursor: pointer; font-weight: 600 }
 :focus-visible { outline: 3px solid #e45937; outline-offset: 3px }
 button:disabled { opacity: .48; cursor: default }
-small, .kicker, .num { font: 700 12px/1.3 ui-monospace, "SFMono-Regular", "Menlo", monospace; letter-spacing: .07em }
+small, .num { font: 700 12px/1.3 ui-monospace, "SFMono-Regular", "Menlo", monospace; letter-spacing: .07em }
 .icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
 .container { max-width: 1390px; margin: auto; padding-inline: 4.8% }
 header { background: #fffdf6; border-bottom: 1px solid var(--line) }
@@ -53,15 +53,12 @@ header { background: #fffdf6; border-bottom: 1px solid var(--line) }
 .brand, nav, .hero-actions, .filters, .btn, .search, .title, .actions, .bar, .browse, .credit, .round, #spin { display: flex; align-items: center; gap: 9px }
 .brand { font-weight: 850; font-size: 21px; letter-spacing: .07em; line-height: 1.24 }
 .brand svg { width: 39px; height: 46px; transform: rotate(-6deg) }
-.brand small { display: block; font-size: 10px; color: var(--sea); letter-spacing: .133em; margin-top: 1px }
 nav { gap: 3px; font-size: 15px; font-weight: 600 }
 nav a { padding: 8px 15px; border-radius: 999px }
 nav a[aria-current] { background: #d9f0e6; color: #115d52 }
 .git { margin-left: 8px; background: #f4f0e3 }
 .hero { padding: clamp(32px, 4.4vw, 62px) 0 28px; align-items: flex-end }
-.kicker { display: flex; align-items: center; gap: 11px; color: var(--sea); letter-spacing: .13em }
-.rail { display: inline-block; width: 43px; height: 10px; border-radius: 999px; background: repeating-linear-gradient(-58deg, #ef6750 0 6px, #fece60 6px 12px) }
-h1 { font-weight: 900; font-size: clamp(38px, 4.45vw, 64px); letter-spacing: .065em; line-height: 1.3; margin: 7px 0 4px }
+h1 { font-weight: 900; font-size: clamp(38px, 4.45vw, 64px); letter-spacing: .065em; line-height: 1.3; margin: 0 0 4px }
 .hero p { color: var(--muted); font-size: clamp(14px, 1.3vw, 17px) }
 .hero-actions { margin-bottom: 2px }
 .btn, .filters button, .round { justify-content: center; background: var(--card); border: 1px solid var(--line); border-radius: 99px; font-weight: 650; padding: 9px 16px; white-space: nowrap }
@@ -110,7 +107,7 @@ canvas:active { cursor: grabbing }
 .hint { padding: 8px 15px; text-align: center }
 .copy { min-width: 0; display: flex; flex-direction: column; padding: 42px 30px 32px }
 .browse { margin: 9px 0 10px }
-#key { color: var(--sea); margin-right: auto; letter-spacing: .1em }
+#key { color: var(--sea); margin-right: auto; font-family: inherit; font-weight: 650; font-size: 14px; letter-spacing: .04em }
 h2 { font-size: clamp(26px, 2.8vw, 34px); line-height: 1.35; letter-spacing: .035em; font-weight: 850 }
 #meta { font-size: 13px; color: var(--muted); margin-top: 5px }
 #notes { margin: 16px 0; line-height: 1.8 }
@@ -177,7 +174,6 @@ details p { margin-block: 6px }
   .container { padding-inline: 4% }
   .mast { gap: 6px }
   .brand { font-size: 17px; gap: 6px }
-  .brand small { font-size: 8px }
   .brand svg { width: 30px; height: 36px }
   nav { gap: 0; font-size: 14px }
   .git { display: none }
@@ -185,13 +181,13 @@ details p { margin-block: 6px }
   .controls { display: grid; grid-template-columns: 1fr }
   .filters { justify-content: space-between; gap: 4px }
   .filters button { flex: 1; padding: 8px 4px; font-size: 14px }
-  .filters small { display: inline; font-size: 11px }
+  .filters small { display: inline; font-size: 12px }
 }
 @media (max-width:530px) {
   .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px 10px }
   .card { border-radius: 16px }
   .title { padding: 10px; font-size: 14px }
-  .num { font-size: 11px; padding: 4px 7px }
+  .num { font-size: 12px; padding: 4px 7px }
   .title .icon { width: 16px; height: 16px }
   .filters small { display: none }
   .hero-actions { width: 100%; gap: 8px }
