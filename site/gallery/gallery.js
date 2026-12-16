@@ -294,7 +294,8 @@ function openAt(i) {
   document.title = item.name+'｜呆灣有影';
   $('key').textContent = number(i)+' · '+cats[cat];
   $('name').textContent = item.name;
-  $('notes').textContent = item.story;
+  // A closing quote belongs with the sentence before the break.
+  $('notes').textContent = item.story.replace(/(。[」』）】》〉”’]*)\s*/gu, '$1\n').trimEnd();
   $('feedback').hidden=$('manualCopy').hidden=true;
   $('prev').disabled=$('next').disabled=ids.length===1;
   $('stage').style.background=['#fbe9cf','#ffe0d4','#e3efdc','#ddede8','#fae7cf','#deeff0','#fce7d9','#e3eeea','#dbeeea','#fce8d0'][cat];

@@ -100,7 +100,7 @@ canvas:active { cursor: grabbing }
 .browse { margin: 9px 0 10px }
 #key { color: var(--sea); margin-right: auto; font-family: inherit; font-weight: 650; font-size: 14px; letter-spacing: .04em }
 h2 { font-size: clamp(26px, 2.8vw, 34px); line-height: 1.35; letter-spacing: .035em; font-weight: 850 }
-#notes { margin:18px 0 23px;line-height:1.9;font-size:18px;text-wrap:pretty }
+#notes { white-space:pre-line;margin:18px 0 23px;line-height:1.9;font-size:18px;text-wrap:pretty }
 .actions { margin-top: auto; flex-wrap: wrap; padding-top:10px }
 .actions .primary { flex: 1 }
 #herbs { display:flex;width:fit-content;gap:3px;padding:4px;background:#f4eee2;border-radius:24px;margin-bottom:14px }
