@@ -77,4 +77,4 @@ header .brand{pointer-events:auto}
 .near .brand img{width:177px}
 @media(max-width:720px){.brand img{width:151px}.near .brand img{width:124px}}
 @media(max-width:365px){.brand img{width:125px}.near .brand img{width:108px}}
-.brand img { filter: drop-shadow(0.6px 2px 1.4px rgb(78 55 25 / 18%)) }
+.brand img { filter: drop-shadow(0.5px 1.5px 0.7px rgb(112 71 28 / 15%)) }

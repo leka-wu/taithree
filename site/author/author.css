@@ -43,4 +43,4 @@ footer{padding:28px 0 60px;gap:10px 25px;border-top:1px solid #e6ddc9;flex-wrap:
 footer strong{margin-right:auto}
 @media(max-width:850px){body{max-width:650px;padding:0 6vw}section,.story{grid-template-columns:1fr;gap:24px;padding:34px 0}.stamps{display:none}.back{font-size:14px;padding:6px 13px}p{font-size:16px}.photo{transform:rotate(1deg)}footer strong{width:100%}footer{font-size:15px;gap:7px 17px}}
 @media(max-width:413px){.intro p:first-of-type{font-size:15px}h1{font-size:20px}}
-header img { filter: drop-shadow(0.6px 2px 1.4px rgb(78 55 25 / 18%)) }
+header img { filter: drop-shadow(0.5px 1.5px 0.7px rgb(112 71 28 / 15%)) }

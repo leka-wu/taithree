@@ -225,4 +225,4 @@ footer a:hover{text-decoration:underline}
 @media(max-width:720px){.hero{flex-direction:column;gap:19px}.hero-actions{justify-content:center}.controls{gap:13px}.filters{gap:6px}.filters button{font-size:14px;padding:7px 12px}.title{font-size:14px}.title .icon{display:none}}
 @media(max-width:540px){.hero{padding:24px 0 16px;gap:17px}.hero-actions .btn{padding:8px 4px;font-size:14px;gap:4px;white-space:nowrap}.hero-actions .icon{width:16px}.filters button{padding:6px 10px;font-size:14px}.filters{gap:6px;justify-content:center}.controls{padding-top:13px}.hero h1 img{width:240px}footer{font-size:14px}}
 @media(max-width:365px){.hero-actions .icon{display:none}.filters button{font-size:13px;padding-inline:7px}.title{font-size:13px}}
-.hero h1 img { filter: drop-shadow(0.6px 2px 1.4px rgb(78 55 25 / 18%)) }
+.hero h1 img { filter: drop-shadow(0.5px 1.5px 0.7px rgb(112 71 28 / 15%)) }
