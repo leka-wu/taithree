@@ -1,6 +1,6 @@
 # 呆灣有影 · Taiwan Everyday 3D
 
-[![呆灣有影](site/logo.svg)](https://daiwan.lekawu.com/)
+[![呆灣有影](site/logo.png)](https://daiwan.lekawu.com/)
 
 想把我那小小的島，做成小小的模型。記錄那些天天路過、偶爾才發現很美的日常，留給想念這座島的人，也分享給還沒來過的人。
 
