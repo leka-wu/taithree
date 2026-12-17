@@ -295,3 +295,19 @@ footer a:hover{text-decoration:underline}
   :lang(nan) .filters{gap:4px}
   :lang(nan) .filters button{padding-inline:clamp(4px,5.5vw - 13.5px,9px)}
 }
+
+/* A fourth destination in the gallery masthead. */
+.hero-actions .arcade{background:#ffe0d5;color:#93351f;border-color:#a83b1e32}
+@media(hover:hover){.hero-actions .arcade:hover{background:#ffceba}}
+@media(max-width:960px){
+  .hero-actions{gap:6px}
+  .hero-actions .btn{padding-inline:10px;gap:5px}
+}
+@media(max-width:800px){.hero{flex-direction:column}}
+@media(max-width:540px){
+  .hero-actions{gap:5px}
+  .hero-actions .btn{gap:3px;font-size:clamp(13px,3.5vw,15px);min-height:41px;min-width:0;padding-inline:4px}
+  .hero-actions .arcade{flex:.9}
+  .hero-actions .icon{width:15px;height:15px}
+}
+@media(max-width:395px){.hero-actions .icon{display:none}}

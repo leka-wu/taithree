@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT. Models and artwork © 2026 樂咖 / Leka Wu, CC BY 4.0. -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d5f2eb">
+<title>海線小鎮・揣物件｜台灣有影</title>
+<meta name="description" content="聽台語，在海線小鎮裡尋找 62 件台灣日常。慢慢逛，或挑戰 90 秒找物。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="海線小鎮・揣物件｜台灣有影">
+<meta property="og:description" content="聽台語，在海線小鎮裡尋找 62 件台灣日常。慢慢逛，或挑戰 90 秒找物。">
+<meta property="og:url" content="https://taiuan.lekawu.com/games/find/">
+<meta property="og:image" content="https://taiuan.lekawu.com/games/find.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/icon.svg?v=taiuan">
+<link rel="canonical" href="https://taiuan.lekawu.com/games/find/">
+<link rel="stylesheet" href="style.css">
+<script defer src="/taigi.js?v=taigi2"></script>
+<script type="module" src="game.js"></script>
+</head>
+<body data-phase="0" data-view="menu">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true" width="0" height="0">
+<defs>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+ <symbol id="i-ear" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9c2 2 2 4 0 6m3-9c4 4 4 8 0 12"/></symbol>
+ <symbol id="i-quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 14A9 9 0 0 1 10 3.1 9 9 0 1 0 20.9 14Z"/></symbol>
+ <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+ <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l3 2M10 2h4m-2 0v4m6 2 2-2"/></symbol>
+ <symbol id="i-pan" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></symbol>
+ <symbol id="i-over" viewBox="0 0 24 24"><path d="M2 9 12 3l10 6-10 6zM2 14l10 6 10-6"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
+ <symbol id="i-again" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="m2 5 7-2 6 2 7-2v16l-7 2-6-2-7 2zM9 3v16M15 5v16"/></symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4c8-4 6 5 15 1v10c-9 4-8-5-15-1"/></symbol>
+</defs>
+</svg>
+<div class="sky" aria-hidden="true"></div>
+<div id="world">
+ <canvas id="map" tabindex="0" aria-label="拖曳旋轉小鎮，滾輪縮放，右鍵拖曳平移，點物品作答" data-nan-aria-label="拖咧予小鎮踅，用滾輪放大縮細、右鍵徙位，揤物件來回答"></canvas>
+ <button id="marker" class="marker" hidden aria-label="點選圈起來的物件" data-nan-aria-label="揤箍起來的物件"></button>
+ <div id="reticle" aria-hidden="true"></div>
+</div>
+<header>
+ <a class="pill games" data-nav href="/games/"><svg><use href="#i-arrow"/></svg><span data-nan="𨑨迌間">遊戲間</span></a>
+ <div class="scorecard pill" hidden>
+   <div class="score"><span>得分</span><strong id="score">0</strong></div>
+   <div class="combo" id="combo" hidden></div>
+   <div id="progress"></div>
+ </div>
+ <div class="actions">
+   <button id="light" class="iconButton" aria-label="切換日夜" data-nan-aria-label="換日時、暗時"><svg><use href="#i-sun"/></svg></button>
+   <button id="sound" class="iconButton" aria-label="開關音效" data-nan-aria-label="聲音開抑是關"><svg><use href="#i-ear"/></svg></button>
+   <button id="pause" class="iconButton" hidden aria-label="暫停" data-nan-aria-label="停一下"><svg><use href="#i-pause"/></svg></button>
+ </div>
+</header>
+<main id="menu">
+ <div class="title-block">
+  <div class="town-label"><i></i>海線小鎮<i></i></div>
+  <h1>揣物件</h1>
+  <p data-nan="聽台語，揣看覓物件囥佇佗位">聽台語，點出藏在小鎮裡的物件</p>
+ </div>
+ <div class="modes" id="modes">
+  <button class="mode" id="practice" disabled><svg><use href="#i-zoom"/></svg><span><b>慢慢揣</b><small data-nan="8 項物件，免趕時間">找 8 件，不限時間</small></span><svg><use href="#i-next"/></svg></button>
+  <button class="mode" id="race" disabled><svg><use href="#i-timer"/></svg><span><b data-nan="比手緊">限時挑戰</b><small data-nan="90 秒，看啥人手緊">90 秒內，找愈多愈好</small></span><svg><use href="#i-next"/></svg></button>
+ </div>
+ <div id="loading" role="status" data-nan="小鎮咧開市…">小鎮開市中…</div>
+ <div id="records" hidden></div>
+ <button id="reload" class="primary" hidden data-nan="閣試一擺">重新載入</button>
+</main>
+<div id="playing" hidden>
+ <section id="task" class="plate" aria-live="polite">
+   <div class="image"><img id="photo" alt="" hidden><b id="mystery">?</b></div>
+   <div class="words"><span id="question"></span><b lang="nan-Hant" id="han"></b><span lang="nan-Latn" id="lo"></span></div>
+   <button class="iconButton" id="listen" aria-label="聽教育部台語辭典原音" data-nan-aria-label="聽教育部台語辭典的原音"><svg><use href="#i-ear"/></svg></button>
+   <button id="hint"><svg><use href="#i-pin"/></svg><span></span></button>
+ </section>
+ <div id="tools" class="plate">
+   <button id="plus" aria-label="放大">＋</button>
+   <button id="minus" aria-label="縮小" data-nan-aria-label="縮細">−</button>
+   <button id="pan" aria-label="平移" data-nan-aria-label="徙位" aria-pressed="false"><svg><use href="#i-pan"/></svg></button>
+   <button id="over" aria-label="俯視" data-nan-aria-label="對頂懸看"><svg><use href="#i-over"/></svg></button>
+ </div>
+ <div id="message" role="status" hidden></div>
+ <footer>
+   <p id="gestures"></p>
+   <nav class="plate" id="areas" aria-label="快速前往" data-nan-aria-label="欲去佗位"></nav>
+ </footer>
+</div>
+<section class="shade" hidden id="shade">
+ <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div id="pauseContent">
+   <h2 id="sheet-title">歇一下</h2>
+   <p data-nan="聽台語，揤小鎮內底的物件來回答">聽台語，點小鎮裡的實物作答</p>
+   <ol>
+    <li data-nan="揤所在就會當飛過去，拖咧予小鎮踅">按地點飛到各區，拖曳旋轉看不同角度</li>
+    <li data-nan="揣無？揤一下提示，閣揤一擺看金色的箍">找不到？按提示飛近，再按一次看金圈</li>
+    <li data-nan="連紲揣著有加分，靠提示揣著嘛有分">連續答對有加分，用提示也有分</li>
+    <li data-nan="廟埕有紅包，揣著閣有好康">廟埕藏了紅包，找到有驚喜</li>
+   </ol>
+   <button class="primary" id="resume"><svg><use href="#i-play"/></svg><span data-nan="紲落來揣">繼續找</span></button>
+   <button class="secondary" id="finish"><svg><use href="#i-flag"/></svg><span data-nan="先揣到遮">提前結算</span></button>
+  </div>
+  <div id="result" hidden>
+   <h2 id="result-title"></h2>
+   <div class="total"><strong id="total"></strong> 分</div>
+   <p id="summary"></p>
+   <div id="prizes"></div>
+   <p id="record"></p>
+   <button class="primary" id="again"><svg><use href="#i-again"/></svg><span data-nan="閣揣一擺">再玩一局</span></button>
+   <button class="secondary" id="home"><svg><use href="#i-map"/></svg><span data-nan="轉去揀玩法">回到選單</span></button>
+  </div>
+ </div>
+</section>
+<a class="credit" href="https://sutian.moe.edu.tw/zh-hant/piantsip/pankhuan-singbing/" target="_blank" rel="noopener">教育部《臺灣台語常用詞辭典》原音 · CC BY-ND 3.0 TW ↗</a>
+</body>
+</html>

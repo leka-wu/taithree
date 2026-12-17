@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-nan="台灣疊疊樂｜台灣有影・𨑨迌間">台灣疊疊樂｜台灣有影・遊戲間</title>
+  <meta name="theme-color" content="#9bddf0">
+  <meta name="description" content="發財車今天出貨！把台灣有影的 150 件日常物品疊上車，撐過地震、颱風和急煞車。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="台灣疊疊樂｜台灣有影・遊戲間">
+  <meta property="og:description" content="發財車今天出貨！把台灣有影的 150 件日常物品疊上車，撐過地震、颱風和急煞車。">
+  <meta property="og:url" content="https://taiuan.lekawu.com/games/stack/">
+  <meta property="og:image" content="https://taiuan.lekawu.com/games/stack.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="/icon.svg?v=taiuan">
+  <link rel="canonical" href="https://taiuan.lekawu.com/games/stack/">
+  <link rel="stylesheet" href="stack.css">
+  <script defer src="/taigi.js?v=taigi2"></script>
+  <script defer src="../vendor/matter.min.js"></script>
+  <script type="module" src="stack.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7m-7-7h16"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="m16 9 6 6m-6 0 6-6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+  <symbol id="turn" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.9 6M20 4v6h-6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-6-6 6 6 6-6M5 20h14"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 19 2 14 2 8.5 2 2 9 1 12 6c3-5 10-4 10 2.5C22 14 15 19 12 21" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="crown" viewBox="0 0 24 24"><path d="M4 16 2 6l6 4 4-7 4 7 6-4-2 10z" fill="#ffc550" stroke="#ad6705" stroke-width="1.6"/><path d="M5 20h14" stroke="#ad6705"/></symbol>
+</svg>
+<main id="game" data-stage="loading">
+  <canvas id="coast" aria-hidden="true"></canvas>
+  <canvas id="scene" aria-label="拖曳對準發財車，放開放下物品" data-nan-aria-label="拖咧對準發財仔車，手放開就會落去"></canvas>
+  <canvas id="effects" aria-hidden="true"></canvas>
+  <header>
+    <a class="pill" href="/games/" data-nav aria-label="回遊戲間" data-nan-aria-label="轉去𨑨迌間"><svg><use href="#back"/></svg><span data-nan="𨑨迌間">遊戲間</span></a>
+    <div class="right">
+      <div class="pill name-mode" id="lang" role="group" aria-label="語言" data-nan-aria-label="揀語言">
+        <button value="zh" aria-pressed="true">華語</button><button value="nan" aria-pressed="false">台語</button>
+      </div>
+      <button class="pill round" id="mute" aria-label="音效" data-nan-aria-label="音效" aria-pressed="true"><svg><use href="#sound"/></svg></button>
+      <button class="pill round" id="pauseBtn" hidden aria-label="暫停" data-nan-aria-label="停咧"><svg><use href="#pause"/></svg></button>
+    </div>
+  </header>
+  <section id="cover">
+    <h1><img src="../stack-title.svg" width="535" height="101" alt="台灣疊疊樂"></h1>
+    <p data-nan="發財仔車欲出門矣！你疊會落幾項？">發財車要出門了！你能疊幾件？</p>
+  </section>
+  <div id="welcome">
+    <div id="record" class="badge" hidden><svg><use href="#crown"/></svg><span></span></div>
+    <button class="big hot" id="start" disabled><svg><use href="#play"/></svg><span data-nan="等我一下仔…">準備中…</span></button>
+    <button class="link" id="help" data-nan="按怎耍？">怎麼玩？</button>
+  </div>
+  <section id="hud" hidden>
+    <div class="pill" id="scoreBox">
+      <span id="score">0</span><span data-nan="項">件</span>
+      <span id="lives" aria-live="polite"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>
+    </div>
+    <div id="nextBox" class="pill"><img id="nextThumb" alt=""><span><small data-nan="後一項">下一件</small><b id="nextName"></b></span></div>
+    <div id="notice" class="badge" aria-live="polite" hidden></div>
+  </section>
+  <div id="dock" hidden>
+    <div id="instruction" class="badge" aria-live="polite"></div>
+    <div class="keys">
+      <button class="pill round" id="left" aria-label="向左" data-nan-aria-label="倒爿"><svg><use href="#back"/></svg></button>
+      <button class="pill round" id="right" aria-label="向右" data-nan-aria-label="正爿"><svg><use href="#back"/></svg></button>
+      <button class="pill" id="rotate"><svg><use href="#turn"/></svg><span data-nan="踅">旋轉</span></button>
+      <button class="hot" id="drop"><svg><use href="#down"/></svg><span data-nan="放落去">放下</span></button>
+    </div>
+  </div>
+  <dialog id="panel" aria-labelledby="headline">
+    <h2 id="headline"></h2>
+    <p id="result"></p>
+    <div id="helpText">
+      <p data-nan="用手拖咧揀位，手放開就會落去。嘛會使等物件踅到位，才揤「放落去」">拖曳對準，鬆手就放下。也可以等物品移到好位置，再按「放下」</p>
+      <p data-nan="揤「踅」予物件踅 90°，盡量囥佇中央。逐擺疊好四項，愛細膩路況佮天氣">按「旋轉」轉 90°，盡量疊在中間。每疊四件，留意路況和天氣</p>
+      <p data-nan="一項落塗跤就減一粒心，三項就收工">每掉一件扣一顆心，掉三件就收工</p>
+      <p class="keyboard" data-nan="← → 徙位　R 踅　空白鍵放落去　P 停咧">← → 移動　R 旋轉　空白鍵放下　P 暫停</p>
+    </div>
+    <div class="dialog-buttons">
+      <button id="mainAction" class="big hot"></button>
+      <button class="link" id="secondAction"></button>
+    </div>
+    <a href="/games/" data-nav data-nan="轉去𨑨迌間">回遊戲間</a>
+  </dialog>
+  <noscript>請開啟 JavaScript 來玩台灣疊疊樂</noscript>
+</main>
+</body>
+</html>

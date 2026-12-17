@@ -4,6 +4,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json, hashlib, shutil
+import struct
 root=Path(__file__).resolve().parent
 out=root/'.cloudflare'/'output'/'v0'
 worker=out/'workers'/'default'
@@ -46,6 +47,27 @@ with TemporaryDirectory(dir=worker) as tmp:
             raise ValueError('Model ID or checksum mismatch',p)
         if not (staging/'thumb'/p.with_suffix('.jpg').name).is_file():
             raise ValueError('Missing thumbnail',p)
+    games=staging/'games'
+    required=['index.html','arcade.jpg','room.js','room.css','model.js','room-title.svg',
+              'vendor/three.module.min.js','vendor/matter.min.js',
+              'vendor/three-LICENSE.txt','vendor/matter-js-LICENSE.txt',
+              'brawl/game.js','brawl/battle.js','brawl/menu.js','brawl/stage.js','brawl/style.css',
+              'find/map.js','find/game.js','find/style.css','stack/coast.js','stack/stack.js','stack/stack.css']
+    for name in ('brawl','stack','find'):
+        required.extend([name+'/index.html',name+'.webp',name+'-title.svg',name+'.jpg'])
+    for name in required:
+        if not (games/name).is_file() or not (games/name).stat().st_size:
+            raise ValueError('Missing game asset',name)
+    # Keep the mesh validation in sync with site/games/model.js.
+    for item in items:
+        p=games/'figures'/f"{item['id']}.bin"
+        data=p.read_bytes()
+        vertices,indices=struct.unpack_from('<II',data)
+        offset=8+12*vertices
+        if not 0<vertices<65536 or not indices or indices%3 or len(data)!=offset+2*indices:
+            raise ValueError('Invalid game mesh',p)
+        if max(struct.unpack_from(f'<{indices}H',data,offset))>=vertices:
+            raise ValueError('Game mesh index out of range',p)
     for file in staging.rglob('*'):
         if file.is_file() and file.stat().st_size>25*1024*1024:
             raise ValueError('Asset exceeds 25 MiB',file)
@@ -53,4 +75,4 @@ with TemporaryDirectory(dir=worker) as tmp:
     if target.exists():
         target.rename(Path(tmp)/'previous')
     staging.rename(target)
-print('Validated 150 GLBs and thumbnails. Static site:',target)
+print('Validated 150 GLBs, thumbnails, game meshes and all three games. Static site:',target)

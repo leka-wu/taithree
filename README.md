@@ -4,7 +4,7 @@
 
 想把我那小小的島，做成小小的模型。記錄那些天天路過、偶爾才發現很美的日常，留給想念這座島的人，也分享給還沒來過的人。
 
-[逛 150 件圖鑑](https://taiuan.lekawu.com/) · [轉一轉海線小鎮](https://taiuan.lekawu.com/town/) · [作者與名字的故事](https://taiuan.lekawu.com/author/)
+[逛 150 件圖鑑](https://taiuan.lekawu.com/) · [轉一轉海線小鎮](https://taiuan.lekawu.com/town/) · [遊戲間](https://taiuan.lekawu.com/games/) · [作者與名字的故事](https://taiuan.lekawu.com/author/)
 
 [![台灣海線小鎮的早市、街屋、車站與漁港](site/poster.jpg)](https://taiuan.lekawu.com/town/)
 
@@ -21,6 +21,21 @@
 | 看靜態圖片 | [150 件總覽](https://github.com/leka-wu/taithree/releases/latest/download/Taiuan-150.png) · [小鎮全景](Coast.png) · [各件算圖](Previews/) |
 | 整套離線使用 | [全套 ZIP](https://github.com/leka-wu/taithree/releases/latest/download/Taiuan-150.zip)，包含前述模型檔、算圖、程式、授權與兩份獨立 HTML |
 | 了解造型由來 | [實物參考與造型筆記](實物參考與造型筆記.md) · [模型資料與 SHA-256](catalog.json) |
+
+## 遊戲間
+
+[![辦桌大亂鬥、台灣疊疊樂、海線小鎮揣物件](site/games/arcade.jpg)](https://taiuan.lekawu.com/games/)
+
+- [辦桌大亂鬥](https://taiuan.lekawu.com/games/brawl/)　8 道小吃、3 個場地、10 種道具。90 秒內把對手撞出場。手機可單人操作，電腦可單人或兩人共用鍵盤，其餘位置由電腦補滿四人。開場就能叫小黃，記得自己也要閃。
+- [台灣疊疊樂](https://taiuan.lekawu.com/games/stack/)　從 150 件模型裡抽貨，拖曳對準發財車，放手讓貨物落下。鍵盤用左右鍵移動、R 旋轉、空白鍵放下。每疊四件就有狀況，掉三件收工。
+- [海線小鎮・揣物件](https://taiuan.lekawu.com/games/find/)　慢慢找 8 件，或挑戰 90 秒。62 件物品中有 37 件可聽教育部辭典原音，其餘搭配圖片、台語漢字與台羅。按一次提示移近，再按一次畫圈。廟埕還藏了一個紅包。
+
+| 辦桌 | 移動 | 衝撞 | 絕招 | 叫車或用道具 |
+| --- | --- | --- | --- | --- |
+| 1P | WASD | 空白鍵 | E | Q |
+| 2P | 方向鍵 | Enter | / | . |
+
+遊戲支援[台語介面](https://taiuan.lekawu.com/games/?lang=nan)，請使用支援 WebGL 2 的瀏覽器。紀錄保存在目前瀏覽器，包含單人辦桌、疊疊樂和限時揣物件的最高分。完整 ZIP 內含遊戲原始碼，依下方「預覽網站」啟動本機伺服器後，開啟 `http://127.0.0.1:8000/games/`。離線圖鑑內的遊戲入口會連到線上版，播放辭典原音也需連網。
 
 ## 授權與署名
 
@@ -78,6 +93,19 @@ python3 webpages.py
 
 第一行可單獨試做指定編號。第二行重建全部模型與 PNG，若只需 GLB，可在指令最後加上 `-- norender`。最後一行從重建的 GLB、隨附的縮圖、網頁樣板與資料生成兩份離線 HTML。模型設計有變動時，請同步更新縮圖與圖鑑文字。
 
+### 遊戲模型和封面
+
+遊戲使用已隨附的輕量模型。辦桌和疊疊樂以 Three.js 顯示 3D 物件，疊疊樂以 Matter.js 計算側面輪廓碰撞。揣物件直接使用海線小鎮的場景資料。只有要重新產生遊戲素材時才需要以下指令。請在專案根目錄執行，使用 Node.js 22、npm 與 Blender。
+
+```sh
+deps=$(mktemp -d)
+npm install --ignore-scripts --prefix "$deps" meshoptimizer@0.22.0
+NODE_PATH="$deps/node_modules" node Sources/game_models.cjs
+blender -b --factory-startup --python Sources/game_covers.py
+```
+
+程式會讀取根目錄的 GLB，更新 `site/games/figures` 和三張 WebP 封面。原始下載模型不會改變。
+
 ## 預覽網站
 
 用 Python 3.9 以上版本在專案根目錄執行以下指令。建置會檢查模型編號、SHA-256 與縮圖。網站是純靜態檔案，可將輸出目錄部署到自己的網域根目錄。若自行架站，請先換掉站址、署名以外的品牌標示和建置程式中的自訂網域。
@@ -88,3 +116,11 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory .cloudflare/output/v0/w
 ```
 
 瀏覽器開啟 `http://127.0.0.1:8000/`。變更模型後，如需更新網站，請同步更新根目錄 GLB、圖鑑資料與縮圖。小鎮使用 `Sources/town_data.py` 產生的 `town.gz`（放在 `site/coast.bin`）及 `town.json`（`site/town.js` 開頭的 `M` 資料）。
+
+若要自動檢查三款遊戲，保持上述伺服器執行，在已安裝 Chrome 的電腦另開終端機，從專案根目錄執行以下指令。測試會操作鍵盤及模擬手機觸控，阻擋外部辭典請求以檢查無音訊時的遊戲流程。
+
+```sh
+deps=$(mktemp -d)
+npm install --ignore-scripts --prefix "$deps" playwright-core
+NODE_PATH="$deps/node_modules" node Sources/test_games.cjs 8000
+```

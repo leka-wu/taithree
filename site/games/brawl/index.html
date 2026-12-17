@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7e8">
+<title data-nan="辦桌大亂鬥｜台灣有影・做伙來相挵">辦桌大亂鬥｜台灣有影</title>
+<meta name="description" content="滷肉飯、珍珠奶茶還是刈包？選一道台灣小吃，把對手撞出場，還能叫小黃來助陣。">
+<link rel="canonical" href="https://taiuan.lekawu.com/games/brawl/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="辦桌大亂鬥｜台灣有影">
+<meta property="og:description" content="滷肉飯、珍珠奶茶還是刈包？選一道台灣小吃，把對手撞出場，還能叫小黃來助陣。">
+<meta property="og:url" content="https://taiuan.lekawu.com/games/brawl/">
+<meta property="og:image" content="https://taiuan.lekawu.com/games/brawl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/icon.svg?v=taiuan">
+<link rel="stylesheet" href="./style.css">
+<script defer src="/taigi.js?v=taigi2"></script>
+<script type="module" src="./game.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" data-nav href="/games/"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-nan="𨑨迌間">遊戲間</span></a>
+  <a id="brand" href="/" data-nav><img width="544" height="108" alt="台灣有影" src="/logo.png"></a>
+  <div id="tools">
+    <button id="guide" data-nan-title="按怎耍" title="玩法說明" aria-label="玩法說明" data-nan-aria-label="按怎耍"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5Q12 12 12 15m0 3v.4"/></svg></button>
+    <button id="sound" title="音效" aria-label="音效" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="yes" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="no" d="M16 9l6 6m0-6-6 6"/></svg></button>
+    <button id="pause" title="暫停" data-nan-title="停咧" aria-label="暫停" data-nan-aria-label="停咧" hidden><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 6v12M16 6v12"/></svg></button>
+  </div>
+</header>
+<main>
+  <section id="venue">
+    <div id="preview">
+      <div id="world"><canvas id="scenery"></canvas><canvas id="game"></canvas><div id="labels"></div></div>
+      <div id="title"><h1>辦桌<span>大亂鬥</span></h1><p data-nan="90 秒內，共對手挵出場就有分！">90 秒，把對手撞出場就得分！</p></div>
+      <div id="loading" role="status" data-nan="咧辦桌…">上菜中…</div>
+    </div>
+    <div id="stages">
+      <div id="arenas" class="group"></div>
+      <p id="special"></p>
+    </div>
+  </section>
+  <section id="settings">
+    <div class="layout">
+      <h2 data-nan="幾个人欲耍？">幾個人玩？</h2>
+      <div class="group" id="mode">
+        <button id="solo" aria-pressed="true" data-nan="家己耍">單人</button>
+        <button id="duo" aria-pressed="false" data-nan="兩人鍵盤">雙人鍵盤</button>
+      </div>
+    </div>
+    <div class="layout">
+      <h2 data-nan="今仔日欲食啥？">今天想吃什麼？</h2>
+      <div id="choosing" class="group" hidden><button>1P</button><button>2P</button></div>
+    </div>
+    <div id="roster"></div>
+    <div id="talent" aria-live="polite"></div>
+    <button id="start" class="go" disabled><span data-nan="開桌矣！">開桌啦！</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <div class="instructions"></div>
+  </section>
+</main>
+<section id="hud" hidden>
+  <div id="scores"></div>
+  <div id="clock">1:30</div>
+  <p id="event" aria-live="polite"></p>
+  <div id="actions"></div>
+  <div id="move"><b></b></div>
+  <div id="countdown"></div>
+</section>
+<dialog id="overlay">
+  <div class="panel">
+    <h2 id="heading"></h2>
+    <div id="info"></div>
+    <div id="options"></div>
+  </div>
+</dialog>
+<noscript>請開啟 JavaScript 來玩遊戲</noscript>
+</body>
+</html>
