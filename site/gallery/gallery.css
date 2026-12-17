@@ -282,3 +282,16 @@ footer a:hover{text-decoration:underline}
  .lookup .search .icon{display:none}
  .language{font-size:13px;padding-inline:7px}
 }
+
+#otherLang{padding:6px 10px;border-radius:20px;color:var(--sea);font-size:14px;background:#e1f2e9}
+#otherLang:hover{background:#ffe4a3;color:#583d1c}
+#name{overflow-wrap:anywhere}
+@media(max-width:380px){
+  .browse{gap:5px}
+  #key{font-size:13px;letter-spacing:0}
+  #otherLang{padding-inline:8px;font-size:13px}
+}
+@media(max-width:420px){
+  :lang(nan) .filters{gap:4px}
+  :lang(nan) .filters button{padding-inline:clamp(4px,5.5vw - 13.5px,9px)}
+}

@@ -124,3 +124,23 @@ footer strong{margin-right:auto}
 .names summary{cursor:pointer;color:var(--sea,#176b60);font-weight:700;min-height:38px;padding-top:14px}
 .names [lang="nan-Latn"]{white-space:nowrap}
 @media(max-width:870px){.names{max-width:531px;padding-inline:0}.names [lang="nan-Latn"]{white-space:normal}}
+
+header{gap:12px;flex-wrap:wrap}
+header .brand{margin-right:auto}
+header .name-mode{--sea:var(--jade);--muted:var(--ink)}
+.name-mode button{border:0;background:transparent;font-family:inherit;cursor:pointer;border-radius:24px}
+@media(max-width:540px){
+ header{gap:5px}
+ .brand img{width:clamp(116px,calc(100vw - 254px),158px)}
+ .back{padding:4px 9px;gap:2px}
+ header .name-mode button{padding:7px 9px}
+}
+@media(max-width:394px){
+ .brand img{width:clamp(116px,calc(100vw - 219px),158px)}
+ header .name-mode button{padding:6px 7px;font-size:13px}
+ .back{font-size:14px;padding:4px 8px}
+ .back span{display:none}
+}
+@media(max-width:350px){
+ .invitation p{font-size:1rem}
+}

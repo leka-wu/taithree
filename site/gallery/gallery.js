@@ -27,7 +27,8 @@ const dlg = $('dlg'), cv = $('cv'), controls = $('controls');
 const query = $('query'), list = $('gallery'), message = $('message');
 const filterButtons = [...document.querySelectorAll('.filters button')];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const baseTitle = document.title;
+let baseTitle = document.title;
+const tr = TaiGi.text;
 let entries = [], current = -1, ids = [], filter = 0, pointerMap = new Map();
 let activeLoad, ready = false, spinning = false, frame = 0, previousFrame = 0;
 let gl, program, all = [], unit, yaw = .322, tilt = .425, zoom = 1;
@@ -36,7 +37,7 @@ const cats = ["小吃","甜點飲料","水果","居家","街景","交通","童�
 const category=i=>cats.indexOf(entries[i].category);
 const fileURL = item => '/GLB/' + encodeURIComponent(item.file);
 const thumbnail = item => '/thumb/' + encodeURIComponent(item.file.replace(/\.glb$/i,'.jpg'));
-const address = i => 'https://taiuan.lekawu.com/#' + number(i) + (noHerbs?'-plain':'');
+const address = i => TaiGi.link('https://taiuan.lekawu.com/') + '#' + number(i) + (noHerbs?'-plain':'');
 
 // The packaged GLBs use one or more meshes with indexed, non-interleaved triangle primitives.
 // The source GLB has a single optional, independent cilantro mesh. For a
@@ -192,7 +193,7 @@ function spin(enabled) {
   spinning = !!enabled && ready && dlg.open;
   $('playIcon').setAttribute('d', spinning ? 'M8 6v12M16 6v12' : 'm7 5 11 7-11 7z');
   $('spin').setAttribute('aria-pressed',String(spinning));
-  $('spin').querySelector('span').textContent = spinning ? '暫停' : '旋轉';
+  $('spin').querySelector('span').textContent = spinning ? tr('暫停','停咧') : tr('旋轉','踅');
   if (spinning && !document.hidden) frame = requestAnimationFrame(rotate);
 }
 function rotate(t) {
@@ -209,10 +210,19 @@ function rotate(t) {
 document.addEventListener('visibilitychange',()=>spin(spinning));
 motion.addEventListener?.('change',e=>{ if(e.matches)spin(false); });
 $('spin').onclick = () => spin(!spinning);
+let hintText='';
+const hintLabels = {
+  '3D 預覽暫停，先顯示縮圖。':'3D 暫時看袂著，代先看圖。',
+  '載入 3D 模型中…':'咧載入 3D 模型…',
+  '靜態預覽 · 互動需要 WebGL 2':'這馬干焦會當看圖，欲踅愛有 WebGL 2',
+  '暫時無法預覽 3D 模型':'這馬猶看袂著 3D 模型',
+  '靜態縮圖含香菜，可選擇下載版本。':'圖內底有芫荽，下載的時會使揀欲加抑是免。'
+};
 function hints(text, retry=false) {
+  hintText=text;
   const hint = $('hint');
   hint.hidden = !text;
-  hint.querySelector('span').textContent = text;
+  hint.querySelector('span').textContent = tr(text,hintLabels[text]||text);
   $('retry').hidden = !retry;
 }
 function fallback(text, retry) {
@@ -250,8 +260,8 @@ async function loadCurrent() {
   cv.hidden = controls.hidden = true;
   $('still').hidden = false;
   $('still').src = thumbnail(item);
-  $('still').alt = item.name;
-  $('still').onerror = () => { $('still').alt = item.name+'（縮圖載入失敗）'; };
+  $('still').alt = displayName(item);
+  $('still').onerror = () => { $('still').alt = displayName(item)+tr('（縮圖載入失敗）','（圖開袂起來）'); };
   hints('載入 3D 模型中…');
   gl ||= cv.getContext('webgl2',{antialias:true,alpha:true});
   if (!gl && !item.cilantro) return fallback('靜態預覽 · 互動需要 WebGL 2', false);
@@ -301,7 +311,21 @@ function useTaiwanese(show) {
     lo.textContent = lo.hidden ? '' : t.lo;
   }
 }
-TaiGi.bind($('nameMode'),useTaiwanese);
+function displayName(item) {
+  return showTai ? item.taigi.han : item.name;
+}
+function showCopy(item) {
+  const name=displayName(item);
+  document.title=name+'｜台灣有影';
+  $('name').textContent=name;
+  $('name').lang=showTai?(name===item.taigi.lo?'nan-Latn':'nan-Hant'):'zh-Hant';
+  $('key').textContent=number(current)+' · '+filterButtons[category(current)+1].textContent;
+  $('still').alt=name;
+  showReading(item.taigi);
+  // Keep closing quotes with the sentence before the line break.
+  $('notes').textContent=tr(item.story,item.taigi.story).replace(/(。[」』）】》〉”’]*)\s*/gu,'$1\n').trimEnd();
+  $('feedback').hidden=$('manualCopy').hidden=true;
+}
 function silence(){
   if(voice){voice.onended=voice.onerror=null;voice.pause();voice=null;}
   $('listen').classList.remove('playing');
@@ -312,21 +336,23 @@ function showReading(t){
   $('origin').open=false;
   $('reading').hidden=!t;
   if(!t)return;
-  $('origin').querySelector('.language').textContent=t.kind==='phrase'?'台語組詞':'台語';
-  $('han').hidden=t.han===t.lo;
+  const romanName=showTai && t.han===t.lo;
+  $('origin').querySelector('.language').textContent=t.kind==='phrase'?'台語組詞':(romanName?'看出處':tr('台語','台羅'));
+  $('origin').querySelector('.pair').hidden=romanName;
+  $('han').hidden=showTai || t.han===t.lo;
   $('han').textContent=t.han;
   $('lo').textContent=t.lo;
   $('listen').hidden=!t.audio;
   $('basis').textContent={
-    entry:'教育部辭典收錄的名稱',
-    example:'教育部辭典的例句有這個說法',
-    reference:'名稱參考下方用例，另列相關詞條',
-    phrase:'依物件特徵組合的說法，可分開查詞'
+    entry:tr('教育部辭典收錄的名稱','教育部辭典有收這个名'),
+    example:tr('教育部辭典的例句有這個說法','教育部辭典的例句有按呢講'),
+    reference:tr('名稱參考下方用例，另列相關詞條','這个名參考下跤的用例，閣會當查相關的詞'),
+    phrase:tr('依物件特徵組合的說法，可分開查詞','照物件的款式抑是用途共詞鬥做伙，會使分開查')
   }[t.kind];
   if(t.variants?.length){
     const alt=document.createElement('span');
     alt.lang='nan-Latn';alt.textContent=t.variants.join('、');
-    $('basis').append(document.createElement('br'),'也唸作 ',alt);
+    $('basis').append(document.createElement('br'),tr('也唸作 ','嘛會使唸做 '),alt);
   }
   const links=$('citations');
   links.replaceChildren();
@@ -340,7 +366,7 @@ function showReading(t){
   if(t.source) cite(t.source[0],t.source[1]);
   for(const [i,[id,word]] of t.refs.entries()) cite(t.kind==='example'&&i===0?'「'+word+'」的例句':word,'https://sutian.moe.edu.tw/zh-hant/su/'+id+'/');
   $('origin').querySelector('.license').hidden=!t.refs.length;
-  $('origin').querySelector('summary').title='查看台語用法與出處';
+  $('origin').querySelector('summary').title=tr('查看台語用法與出處','看台語按怎講、對佗位來');
 }
 $('listen').onclick=()=>{
   if(voice){silence();return;}
@@ -353,7 +379,7 @@ $('listen').onclick=()=>{
   function failed(){
     if(player!==voice)return;
     silence();
-    $('soundStatus').textContent='暫時無法播放，可連到辭典聽發音';
+    $('soundStatus').textContent=tr('暫時無法播放，可連到辭典聽發音','這馬放袂出聲，會當去辭典聽看覓');
     $('soundStatus').hidden=false;
     $('origin').open=true;
   }
@@ -368,13 +394,7 @@ function openAt(i) {
   const item = entries[i], cat = category(i);
   current = i;
   noHerbs=!!item.cilantro&&location.hash.endsWith('-plain');
-  document.title = item.name+'｜台灣有影';
-  $('key').textContent = number(i)+' · '+cats[cat];
-  $('name').textContent = item.name;
-  showReading(item.taigi);
-  // A closing quote belongs with the sentence before the break.
-  $('notes').textContent = item.story.replace(/(。[」』）】》〉”’]*)\s*/gu, '$1\n').trimEnd();
-  $('feedback').hidden=$('manualCopy').hidden=true;
+  showCopy(item);
   $('prev').disabled=$('next').disabled=ids.length===1;
   $('stage').style.background=['#fbe9cf','#ffe0d4','#e3efdc','#ddede8','#fae7cf','#deeff0','#fce7d9','#e3eeea','#dbeeea','#fce8d0'][cat];
   if (!dlg.open) dlg.showModal();
@@ -483,12 +503,12 @@ async function copy(text,label) {
     await navigator.clipboard.writeText(text);
     if(model!==current)return;
     box.hidden=true;
-    $('feedback').textContent='已複製'+label;
+    $('feedback').textContent=tr('已複製'+label,'網址複製好矣');
   } catch {
     if(model!==current)return;
     box.hidden=false;box.value=text;
     box.focus();box.select();
-    $('feedback').textContent='請手動複製下方文字';
+    $('feedback').textContent=tr('請手動複製下方文字','請共下跤的字複製起來');
   }
   $('feedback').hidden=false;
 }
@@ -518,9 +538,9 @@ function showResults() {
       ids.push(i);
     }
   }
-  $('count').textContent=ids.length+' 件';
+  $('count').textContent=ids.length+tr(' 件',' 項');
   $('surprise').disabled=!ids.length;
-  if(!ids.length)status('沒找到符合的模型。',clearFilters,'顯示全部');
+  if(!ids.length)status(tr('沒找到符合的模型。','揣無這項物件，換一个名試看覓。'),clearFilters,tr('顯示全部','攏總看'));
   else status();
 }
 function setFilter(n) {
@@ -539,12 +559,31 @@ query.onkeydown=e=>{
 };
 $('surprise').onclick=()=>{if(ids.length)navigate(ids[Math.floor(Math.random()*ids.length)]);};
 
+let failed=false;
+function showLoadState() {
+  if(failed)status(tr('圖鑑暫時無法載入。','圖鑑這馬開袂起來。'),init,tr('重新載入','閣試一擺'));
+  else status(tr('正在翻開圖鑑…','咧翻圖鑑…'));
+}
+TaiGi.onChange(show=>{
+  baseTitle=document.title;
+  useTaiwanese(show);
+  if(!entries.length){showLoadState();return;}
+  showResults();
+  // A language change must not reload the model or reset the user's view.
+  if(dlg.open && current!==-1){
+    const expanded=$('origin').open;
+    showCopy(entries[current]);
+    $('origin').open=expanded;
+    hints(hintText,!$('retry').hidden);
+    spin(spinning);
+  }
+});
 async function init() {
-  status('正在翻開圖鑑…');
+  failed=false;showLoadState();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(),20000);
   try {
-    const response=await fetch('/catalog.json?v=taigi1',{signal:controller.signal});
+    const response=await fetch('/catalog.json?v=taigi2',{signal:controller.signal});
     if(!response.ok)throw Error('catalog');
     const data=await response.json();
     if(!Array.isArray(data)||data.length!==150)throw Error('catalog');
@@ -555,14 +594,14 @@ async function init() {
       const img=card.querySelector('img');
       if(i<5)img.loading='eager';
       img.src=thumbnail(item);
-      img.onerror=()=>{img.alt='縮圖暫時無法顯示';};
+      img.onerror=()=>{img.alt=tr('縮圖暫時無法顯示','圖暫時開袂起來');};
       card.querySelector('.num').textContent=number(i);
       card.querySelector('.title span').textContent=item.name;
       card.onclick=e=>{
         if(e.button||e.metaKey||e.shiftKey||e.altKey||e.ctrlKey)return;
         e.preventDefault();navigate(i);
       };
-      item.search=[item.name,...TaiGi.names(item.taigi),item.category,item.story,item.file.replace('.glb',''),item.design].map(normalize).join(' ');
+      item.search=[item.name,...TaiGi.names(item.taigi),item.category,filterButtons[cats.indexOf(item.category)+1].dataset.nan||item.category,item.story,item.taigi.story,item.file.replace('.glb',''),item.design].map(normalize).join(' ');
       cards.append(card);
     });
     entries=data;
@@ -571,7 +610,7 @@ async function init() {
     showResults();
     route();
   }catch{
-    status('圖鑑暫時無法載入。',init,'重新載入');
+    failed=true;showLoadState();
   }finally{
     clearTimeout(timeout);
   }

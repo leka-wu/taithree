@@ -33,6 +33,9 @@ with TemporaryDirectory(dir=worker) as tmp:
                 t.get('kind') not in ('entry','example','reference','phrase') or
                 not t.get('refs') or any(not isinstance(k,int) or not word for k,word in t['refs'])):
             raise ValueError('Missing Taiwanese name or reference',num)
+        if (not isinstance(t.get('story'),str) or not t['story'].strip() or
+                t['story'].strip()==item['story'].strip()):
+            raise ValueError('Missing Taiwanese story',num)
         if t.get('audio') and (t['kind'] not in ('entry','example') or
                 not t['audio'].startswith('/media/senn/mp3/imtong/') or not t['audio'].endswith('.mp3')):
             raise ValueError('Expected a full dictionary recording',num)

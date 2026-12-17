@@ -26,8 +26,8 @@ Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.o
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>關於樂咖與台灣有影・台灣 3D 計畫</title>
-  <meta name="description" content="我是樂咖，熱愛台灣也熱愛 AI，想把我那小小的島，做成小小的模型，留給想念這座島的人，也分享給還沒來過的人">
+  <title data-nan="來熟似樂咖佮台灣有影・台灣 3D 計畫">關於樂咖與台灣有影・台灣 3D 計畫</title>
+  <meta name="description" content="我是樂咖，熱愛台灣也熱愛 AI，想把我那小小的島，做成小小的模型，留給想念這座島的人，也分享給還沒來過的人" data-nan-content="我是樂咖，我愛台灣，嘛愛 AI，想欲共這个細細的島做成細細的模型，留予咧數念台灣的人，嘛分予猶毋捌來過的人">
   <link rel="canonical" href="https://taiuan.lekawu.com/author/">
   <meta property="og:site_name" content="台灣有影 · Taiuan">
   <meta property="og:title" content="台灣有影・台灣 3D 計畫">
@@ -35,21 +35,27 @@ Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.o
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://taiuan.lekawu.com/poster.jpg">
   <link rel="icon" href="/icon.svg?v=taiuan">
-  <link rel="stylesheet" href="/author/author.css?v=3">
+  <link rel="stylesheet" href="/taigi.css?v=taigi2">
+  <script defer src="/taigi.js?v=taigi2"></script>
+  <link rel="stylesheet" href="/author/author.css?v=4">
 </head>
 <body>
   <header class="wrap">
-    <a href="/" class="brand"><img src="/logo.png?v=taiuan" width="544" height="108" alt="台灣有影"></a>
-    <a class="back" href="/"><span aria-hidden="true">←</span> 回圖鑑</a>
+    <a data-nav href="/" class="brand"><img src="/logo.png?v=taiuan" width="544" height="108" alt="台灣有影"></a>
+    <div class="name-mode" id="nameMode" role="group" aria-label="語言" data-nan-aria-label="揀語言">
+        <button value="zh" aria-pressed="true">華語</button>
+        <button value="nan" aria-pressed="false">台語</button>
+      </div>
+    <a data-nav class="back" href="/"><span aria-hidden="true">←</span> <b data-nan="轉圖鑑">回圖鑑</b></a>
   </header>
   <main>
     <section class="intro wrap" aria-labelledby="me">
       <div class="hello">
         <h1 id="me"><img src="/author/leka.svg" alt="我是樂咖" width="400" height="94"></h1>
-        <p class="love">熱愛台灣也熱愛 AI</p>
-        <p class="poem">想把我那小小的島，做成小小的模型<br>記錄那些天天路過、偶爾才發現很美的日常<br>留給想念這座島的人，也分享給還沒來過的人</p>
+        <p class="love" data-nan="我愛台灣，嘛愛 AI">熱愛台灣也熱愛 AI</p>
+        <p class="poem"><span data-nan="想欲共咱這个細細的島，做成細細的模型">想把我那小小的島，做成小小的模型</span><br><span data-nan="記落逐工行過、有時仔才看著的媠">記錄那些天天路過、偶爾才發現很美的日常</span><br><span data-nan="留予咧數念台灣的人，嘛予猶毋捌來的人">留給想念這座島的人，也分享給還沒來過的人</span></p>
       </div>
-      <a class="town" href="/town/" aria-label="走進海線小鎮">
+      <a data-nav class="town" href="/town/" aria-label="走進海線小鎮" data-nan-aria-label="來去海線小鎮踅踅">
         <svg class="sky" aria-hidden="true" viewBox="0 0 600 390">
           <circle cx="468" cy="99" r="75" fill="#ffbd55"/>
           <path d="M50 235 Q99 80 184 117 T336 96 Q435 -4 518 192 L563 276 Q356 384 127 314Z" fill="#dbede1"/>
@@ -57,12 +63,12 @@ Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.o
             <path d="M311 51q12-3 19 6 4-12 17-14M363 77q8-2 14 4 3-8 12-9"/>
           </g>
         </svg>
-        <img src="/author/coast.webp" width="1520" height="988" fetchpriority="high" alt="海線小鎮的早市、街屋、火車站和小漁船">
-        <span>逛逛海線小鎮 <b aria-hidden="true">↗</b></span>
+        <img src="/author/coast.webp" width="1520" height="988" fetchpriority="high" alt="海線小鎮的早市、街屋、火車站和小漁船" data-nan-alt="海線小鎮的菜市仔、街仔路、火車站佮小漁船">
+        <span data-nan="來去海線小鎮踅踅 ">逛逛海線小鎮 <b aria-hidden="true">↗</b></span>
       </a>
     </section>
-    <section class="invitation wrap" aria-label="給創作者的邀請">
-      <p><span>歡迎把這些<em>小小的台灣</em>，</span><span>放進你的簡報、遊戲，</span><span>或任何想讓這座島出現的故事裡</span></p>
+    <section class="invitation wrap" aria-label="給創作者的邀請" data-nan-aria-label="邀請逐家做伙創作">
+      <p><span data-nan="歡迎共遮的">歡迎把這些<em data-nan="細細的台灣">小小的台灣</em>，</span><span data-nan="囥入去你的簡報、遊戲，">放進你的簡報、遊戲，</span><span data-nan="抑是你想欲予這个島出現的故事內底">或任何想讓這座島出現的故事裡</span></p>
       <svg viewBox="0 0 180 115" class="postmark" aria-hidden="true">
         <g stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round">
           <circle cx="105" cy="56" r="51"/><circle cx="105" cy="56" r="43"/>
@@ -74,41 +80,41 @@ Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.o
     </section>
     <div class="notes wrap">
       <section>
-        <h2>為什麼叫「台灣有影」？</h2>
-        <p>「台灣」用台語唸作 <span lang="nan-Latn">Tâi-uân</span><br>我把這個聲音寫成 Taiuan，放進網址裡<br>「<a href="https://sutian.moe.edu.tw/zh-hant/su/2555/">有影</a>」唸作 <span lang="nan-Latn">ū-iánn</span>，意思是「真的」</p>
-        <p>光一照，每個 3D 模型也都有了影子<br>小小一雙藍白拖，連影子都像極了家門口那雙<br>那些我們一起過的日子，有影</p>
+        <h2 data-nan="「台灣有影」按怎來的？">為什麼叫「台灣有影」？</h2>
+        <p><span data-nan="「台灣」的台語唸做 ">「台灣」用台語唸作 </span><span lang="nan-Latn">Tâi-uân</span><br><span data-nan="我共這个音寫做 Taiuan，囥佇網址內底">我把這個聲音寫成 Taiuan，放進網址裡</span><br>「<a href="https://sutian.moe.edu.tw/zh-hant/su/2555/">有影</a><span data-nan="」唸做 ">」唸作 </span><span lang="nan-Latn">ū-iánn</span><span data-nan="，意思就是「真正有這回事」">，意思是「真的」</span></p>
+        <p><span data-nan="光若照落來，逐項 3D 模型嘛攏有影">光一照，每個 3D 模型也都有了影子</span><br><span data-nan="細細一雙藍白淺拖仔，連影都佮厝門跤彼雙仝款">小小一雙藍白拖，連影子都像極了家門口那雙</span><br><span data-nan="咱做伙過的彼寡日子，有影">那些我們一起過的日子，有影</span></p>
         <div class="stamps">
-          <a href="/#14"><img width="360" height="360" src="/thumb/14_Slippers.jpg" alt="藍白拖"></a>
-          <a href="/#101"><img width="360" height="360" src="/thumb/101_WhiteChampaca.jpg" alt="路口玉蘭花"></a>
-          <a href="/#57"><img width="360" height="360" src="/thumb/57_CandiedTomatoes.jpg" alt="番茄糖葫蘆"></a>
+          <a data-nav href="/#14"><img width="360" height="360" src="/thumb/14_Slippers.jpg" alt="藍白拖" data-nan-alt="藍白淺拖仔"></a>
+          <a data-nav href="/#101"><img width="360" height="360" src="/thumb/101_WhiteChampaca.jpg" alt="路口玉蘭花" data-nan-alt="路口的玉蘭花"></a>
+          <a data-nav href="/#57"><img width="360" height="360" src="/thumb/57_CandiedTomatoes.jpg" alt="番茄糖葫蘆" data-nan-alt="柑仔蜜攕"></a>
         </div>
       </section>
       <section id="making">
-        <h2>我和 AI 怎麼做這些模型？</h2>
-        <p>我和 AI 一起挑出 150 件台灣日常<br>我決定風格，看著每一版，挑出還不夠像的地方</p>
-        <p>有一版的芒果雪花冰，芒果看起來像豆腐<br>那一碗，我請 AI 重做了！</p>
-        <p>AI 參考實物照片，寫程式在 Blender 裡用幾何形狀搭出模型<br>製作時沒有匯入別人的 3D 模型，也沒有把參考照片當成貼圖</p>
+        <h2 data-nan="我佮 AI 按怎做遮的模型？">我和 AI 怎麼做這些模型？</h2>
+        <p><span data-nan="我佮 AI 做伙揀出 150 項台灣人定定看著的物件">我和 AI 一起挑出 150 件台灣日常</span><br><span data-nan="我選款式，逐擺做好就看佗位猶無像">我決定風格，看著每一版，挑出還不夠像的地方</span></p>
+        <p><span data-nan="有一擺做檨仔雪花冰，彼寡檨仔看起來敢若豆腐">有一版的芒果雪花冰，芒果看起來像豆腐</span><br><span data-nan="彼碗，我請 AI 重做一擺！">那一碗，我請 AI 重做了！</span></p>
+        <p><span data-nan="AI 看實物的相片，寫程式，佇 Blender 內底用幾何形狀鬥做模型">AI 參考實物照片，寫程式在 Blender 裡用幾何形狀搭出模型</span><br><span data-nan="無提別人的 3D 模型來用，嘛無共相片貼佇模型頂懸">製作時沒有匯入別人的 3D 模型，也沒有把參考照片當成貼圖</span></p>
         <div class="sources">
-          <a href="https://github.com/leka-wu/taithree/blob/main/實物參考與造型筆記.md">照片出處與造型筆記 <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/leka-wu/taithree/tree/main/Sources">建模程式 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/leka-wu/taithree/blob/main/實物參考與造型筆記.md" data-nan="相片佮造型筆記 ">照片出處與造型筆記 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/leka-wu/taithree/tree/main/Sources" data-nan="做模型的程式 ">建模程式 <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </div>
     <section class="wrap names" id="taigi" aria-labelledby="namesTitle">
       <h2 id="namesTitle">恁兜按怎講？</h2>
-      <p>路口的<a href="/#140">紅綠燈</a>，台語先講青，再講紅，叫做「青紅燈」<br>你唸 <span lang="nan-Latn">tshinn-âng-ting</span>，我唸 <span lang="nan-Latn">tshenn-âng-ting</span><br>過馬路時，等的都是同一盞燈</p>
+      <p><span data-nan="華語講的「">路口的</span><a data-nav href="/#140">紅綠燈</a><span data-nan="」，台語先講青，閣講紅，叫做「青紅燈」">，台語先講青，再講紅，叫做「青紅燈」</span><br>你唸 <span lang="nan-Latn">tshinn-âng-ting</span>，我唸 <span lang="nan-Latn">tshenn-âng-ting</span><br><span data-nan="過馬路的時，咱攏咧等仝一个燈">過馬路時，等的都是同一盞燈</span></p>
       <details>
-        <summary>台語名稱和發音怎麼查的？</summary>
-        <p>我從每件模型裡挑出日常會用的名字，像「綠寶電鍋」就查「電鍋」<br>台羅標的是本調，連起來講會變調，各地的唸法也會有差別</p>
-        <p>名稱和讀音逐件對照教育部<a href="https://sutian.moe.edu.tw/zh-hant/">《臺灣台語常用詞辭典》</a>的詞目、例句和地名附錄，也參考<a href="https://www.taigitv.org.tw/taigi-words/489">公視台語台</a>等用例<br>標示「台語組詞」的是我依照物件的樣子或用途，把查到的詞組合起來的說法</p>
-        <p>展開物件名稱旁的小箭頭，就能查看出處<br>喇叭播放教育部辭典的完整原音，需連網收聽，辭典文字與原音依<a href="https://sutian.moe.edu.tw/zh-hant/piantsip/pankhuan-singbing/">原授權</a>使用</p>
+        <summary data-nan="物件的台語名佮讀音按怎查？">台語名稱和發音怎麼查的？</summary>
+        <p><span data-nan="我用逐家平常時咧叫的名去查，親像「綠寶電鍋」就查「電鍋」">我從每件模型裡挑出日常會用的名字，像「綠寶電鍋」就查「電鍋」</span><br><span data-nan="台羅寫的是本調，連紲講會變調，逐个所在的講法嘛無一定仝款">台羅標的是本調，連起來講會變調，各地的唸法也會有差別</span></p>
+        <p><span data-nan="名佮讀音，我逐項攏有對照教育部">名稱和讀音逐件對照教育部</span><a href="https://sutian.moe.edu.tw/zh-hant/">《臺灣台語常用詞辭典》</a><span data-nan="的詞目、例句佮地名附錄，嘛有看">的詞目、例句和地名附錄，也參考</span><a href="https://www.taigitv.org.tw/taigi-words/489">公視台語台</a><span data-nan="佮其他所在按怎講">等用例</span><br><span data-nan="若有寫「台語組詞」，就是我看物件生做啥款、按怎用，才共查著的詞鬥做伙">標示「台語組詞」的是我依照物件的樣子或用途，把查到的詞組合起來的說法</span></p>
+        <p><span data-nan="揤物件名邊仔的箭頭，就會當看出處">展開物件名稱旁的小箭頭，就能查看出處</span><br><span data-nan="連上網路揤喇叭，就會當聽教育部辭典的原音，辭典的文字佮原音照">喇叭播放教育部辭典的完整原音，需連網收聽，辭典文字與原音依</span><a href="https://sutian.moe.edu.tw/zh-hant/piantsip/pankhuan-singbing/">原授權</a><span data-nan="來用">使用</span></p>
       </details>
     </section>
   </main>
   <footer class="wrap">
     <strong>樂咖 Leka Wu</strong>
-    <a href="mailto:leka@lekawu.com">寫信給我</a>
-    <a href="https://lekawu.com/">個人網站 ↗</a>
+    <a href="mailto:leka@lekawu.com" data-nan="寫批予我">寫信給我</a>
+    <a href="https://lekawu.com/" data-nan="我的網站 ↗">個人網站 ↗</a>
     <a href="https://github.com/leka-wu/taithree">GitHub ↗</a>
   </footer>
 </body>

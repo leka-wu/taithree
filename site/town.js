@@ -199,8 +199,17 @@ function go(i=0,instant=false){
  fly([x,y,z,a,b,camWidth],instant)
  for(let [index,btn] of Array.from($('nav').children).entries())btn.classList.toggle('on',index===i)
 }
+const tr=TaiGi.text
+const areas={
+ '車站':'火車站','木造車站':'木造火車站','老街':'舊街仔','三合院':'大厝起',
+ '早市':'菜市仔','公寓巷口':'公寓巷仔口','小鎮大街':'大街仔'
+}
+const areaName=area=>tr(area,areas[area]||area)
 let taiNames=false
 function labelItem(o){
+ $('detail').href='/#'+String(o.id).padStart(2,'0')
+ $('detail').href=TaiGi.link($('detail').href)
+ $('which').textContent=String(o.id).padStart(2,'0')+'  ·  '+areaName(o.area)
  const t=taiNames&&o.taigi
  $('label').textContent=t?t.han:o.title
  $('label').lang=t?(t.han===t.lo?'nan-Latn':'nan-Hant'):'zh-Hant'
@@ -209,7 +218,15 @@ function labelItem(o){
 }
 function renderIndex(show){
  taiNames=show
+ for(const [i,button] of [...$('nav').children].entries()){
+   button.textContent=areaName(zones[i][0])
+   if(!i)button.title=tr('回到小鎮全景','轉去看規个小鎮')
+ }
+ $('hint').textContent=matchMedia('(pointer:coarse)').matches
+   ? tr('單指旋轉・雙指縮放或平移・點物件看細節','一指踅・兩指放大縮細抑是徙位・揤落去看')
+   : tr('拖曳旋轉・滾輪縮放・右鍵平移・點選物件看細節','拖咧踅・滾輪放大縮細・右鍵徙位・揤落去看')
  for(const o of items){
+   o.place.textContent=areaName(o.area)
    const t=show&&o.taigi
    o.caption.lang=t?(t.han===t.lo?'nan-Latn':'nan-Hant'):'zh-Hant'
    o.caption.textContent=t?t.han:o.title
@@ -221,24 +238,22 @@ function renderIndex(show){
    }
  }
  if(selected)labelItem(selected)
+ if(!$('find').hidden)filter()
 }
 async function loadNames(){
  // The map and the original index remain usable even without the catalog.
  try{
-   const data=await (await fetch('/catalog.json?v=taigi1')).json()
+   const data=await (await fetch('/catalog.json?v=taigi2')).json()
    const names=new Map(data.map(row=>[row.id,row.taigi]))
    if(!items.every(o=>names.get(o.id)))return
    for(const o of items)o.taigi=names.get(o.id)
-   TaiGi.bind($('nameMode'),renderIndex)
-   $('nameMode').hidden=false
-   if(!$('find').hidden)filter()
+   renderIndex(taiNames)
  }catch{/* Non-blocking for the 3D scene. */}
 }
 
 function choose(o,instant=false){
  selected=o;toggleFind(false)
- $('detail').href='/#'+String(o.id).padStart(2,'0')
- $('picked').hidden=false;labelItem(o);$('which').textContent=String(o.id).padStart(2,'0')+'  ·  '+o.area
+ $('picked').hidden=false;labelItem(o)
  const el=Array.from($('list').children);el.forEach(b=>b.classList.toggle('on',Number(b.dataset.id)===o.id))
  Array.from($('nav').children).forEach(b=>b.classList.remove('on'))
  let a=o.a+.32, b=[14,19,25,47,50,52,53,55,56,57,60].includes(o.id)?.95:.55
@@ -273,10 +288,11 @@ function filter(){
  let count=0
  for(const btn of $('list').children){
  const o=items.find(a=>a.id===Number(btn.dataset.id))
- btn.hidden=![o.title,o.area,String(o.id).padStart(2,'0'),...TaiGi.names(o.taigi)].some(s=>TaiGi.normalize(s).includes(q))
+ btn.hidden=![o.title,o.area,areas[o.area]||o.area,String(o.id).padStart(2,'0'),...TaiGi.names(o.taigi)].some(s=>TaiGi.normalize(s).includes(q))
  if(!btn.hidden)count++
  }
- $('count').textContent=q?(count?count+' 件符合條件':'找不到物件，試試「車」或「49」'):'第 01–60 件，另加 68 區間車和 69 小漁船'
+ $('count').textContent=q?(count?tr(count+' 件符合條件','揣著 '+count+' 項'):tr('找不到物件，試試「車」或「49」','揣無，拍「車」抑是「49」試看覓'))
+   :tr('第 01–60 件，另加 68 區間車和 69 小漁船','第 01–60 項，閣有 68 區間車佮 69 漁船')
 }
 function move(dx,dy){
  const [r,u]=frameVectors()
@@ -343,7 +359,7 @@ for(const [i,z] of zones.entries()){
 for(const o of items){
  const b=document.createElement('button');b.dataset.id=o.id
  const number=document.createElement('i'),area=document.createElement('span')
- number.textContent=String(o.id).padStart(2,'0');area.textContent=o.area
+ number.textContent=String(o.id).padStart(2,'0');o.place=area
  o.caption=document.createElement('b');o.caption.textContent=o.title
  b.append(number,o.caption,area)
  b.onclick=()=>{solo=false;$('alone').setAttribute('aria-pressed',false);choose(o)};$('list').append(b)
@@ -364,7 +380,7 @@ document.addEventListener('keydown',e=>{
  schedule()
 })
 function failed(err){
- console.error(err);ready=false;$('loading').hidden=false;$('loading').textContent='目前顯示全景圖。互動小鎮需要支援 WebGL 2 的新版瀏覽器。'
+ console.error(err);ready=false;$('loading').hidden=false;$('loading').textContent=tr('目前顯示全景圖。互動小鎮需要支援 WebGL 2 的新版瀏覽器。','這馬干焦會當看全景圖。欲入去小鎮踅，瀏覽器愛有支援 WebGL 2。')
  $('loading').style.top='82%';$('loading').style.width='80%';$('fallback').hidden=false;$('fallback').src='/poster.jpg'
  cv.hidden=true;document.querySelector('footer').hidden=true;$('tools').hidden=true;$('open').hidden=true;$('orbit').hidden=true;$('picked').hidden=true;$('find').hidden=true
 }
@@ -380,7 +396,6 @@ async function boot(){
  gpuData(bytes2);ready=true;resize()
  if(gl.getError()!==gl.NO_ERROR)throw Error('GPU buffer error')
  $('loading').hidden=true;$('fallback').hidden=true
- if(matchMedia('(pointer:coarse)').matches)$('hint').textContent='單指旋轉・雙指縮放或平移・點物件看細節'
  window.addEventListener('resize',resize)
  // A single entrance move. Dragging or switching views takes over immediately.
  if(!reduced&&!selected&&!zone&&$('find').hidden){
@@ -391,5 +406,6 @@ async function boot(){
  }
  document.body.dataset.ready='yes'
 }
+TaiGi.onChange(renderIndex)
 loadNames()
 boot().catch(failed)
