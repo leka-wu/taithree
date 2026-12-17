@@ -24,8 +24,9 @@
 
 ## 遊戲間
 
-[![辦桌大亂鬥、台灣疊疊樂、海線小鎮揣物件](site/games/arcade.jpg)](https://taiuan.lekawu.com/games/)
+[![台灣造山運動、辦桌大亂鬥、台灣疊疊樂、海線小鎮揣物件](site/games/arcade.jpg)](https://taiuan.lekawu.com/games/)
 
+- [台灣造山運動](https://taiuan.lekawu.com/games/forge/)　從台灣山勢開始，或按「重新造島」選平坦小島。拖曳擠出山脈和峽谷，點高處降雨、讓火山噴發，種樹、蓋山屋，再畫條鐵路讓火車通車。拖海面可以轉動視角，雙指或滾輪縮放。按「下載 GLB」就能帶走這座島的 3D 模型，火車會停在下載當下的位置。海面、雲與船僅在遊戲裡出現。
 - [辦桌大亂鬥](https://taiuan.lekawu.com/games/brawl/)　8 道小吃、3 個場地、10 種道具。90 秒內把對手撞出場。手機可單人操作，電腦可單人或兩人共用鍵盤，其餘位置由電腦補滿四人。場地長寬各加大 65%。小吃各自有重量、抓地力與彈性，正面衝撞、斜擦和撞上另一名對手的結果都不同。開場就能叫小黃，記得自己也要閃。
 - [台灣疊疊樂](https://taiuan.lekawu.com/games/stack/)　在加長的發財車和拖車上排貨。點一下或拖曳決定位置，放手後還能微調，按「放下」才會落下。鍵盤用左右鍵移動、R 旋轉、空白鍵放下。150 種物品會重複出現。
   - **自由疊**　左右有護欄，沒有時間或件數上限。倒了可以接著疊。鏡頭會跟著塔頂上升，按「看全景」可看整座塔。
@@ -37,7 +38,7 @@
 | 1P | WASD | 空白鍵 | E | Q |
 | 2P | 方向鍵 | Enter | / | . |
 
-遊戲支援[台語介面](https://taiuan.lekawu.com/games/?lang=nan)，請使用支援 WebGL 2 的瀏覽器。紀錄保存在目前瀏覽器，包含單人辦桌、疊疊樂和限時揣物件的最高分。完整 ZIP 內含遊戲原始碼，依下方「預覽網站」啟動本機伺服器後，開啟 `http://127.0.0.1:8000/games/`。離線圖鑑內的遊戲入口會連到線上版，播放辭典原音也需連網。
+遊戲支援[台語介面](https://taiuan.lekawu.com/games/?lang=nan)，請使用支援 WebGL 2 的瀏覽器。島嶼和各款遊戲的最佳成績都保存在目前的瀏覽器。清除網站資料會一併清除紀錄。完整 ZIP 內含遊戲原始碼，依下方「預覽網站」啟動本機伺服器後，開啟 `http://127.0.0.1:8000/games/`。離線圖鑑內的遊戲入口會連到線上版，播放辭典原音也需連網。
 
 ## 授權與署名
 
@@ -106,7 +107,17 @@ NODE_PATH="$deps/node_modules" node Sources/game_models.cjs
 blender -b --factory-startup --python Sources/game_covers.py
 ```
 
-程式會讀取根目錄的 GLB，更新 `site/games/figures` 和三張 WebP 封面。原始下載模型不會改變。
+程式會讀取根目錄的 GLB，更新 `site/games/figures` 和四張 WebP 封面。原始下載模型不會改變。
+
+### 造山運動的地形
+
+台灣造山運動使用 `site/games/island.bin`。這是 [NOAA NCEI ETOPO 2022](https://doi.org/10.25921/fd45-gt74) 台灣區域的簡化高程，北方在上，241 × 361 格，每格約 1.2 公里，海面標為 0。造山遊戲再降低網格密度，方便即時編輯。山勢有誇張化，水流與植被依遊戲規則生成。地圖和匯出的模型僅供遊戲與創作，請勿用於登山導航。
+
+專案已附地形。想重製時，下載 [N30E120 的 15 弧秒地表高程 GeoTIFF](https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N30E120_surface.tif)，在已安裝 Pillow 與 NumPy 的 Python 環境執行以下指令。
+
+```sh
+python3 Sources/game_terrain.py ETOPO_2022_v1_15s_N30E120_surface.tif
+```
 
 ## 預覽網站
 
@@ -119,10 +130,11 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory .cloudflare/output/v0/w
 
 瀏覽器開啟 `http://127.0.0.1:8000/`。變更模型後，如需更新網站，請同步更新根目錄 GLB、圖鑑資料與縮圖。小鎮使用 `Sources/town_data.py` 產生的 `town.gz`（放在 `site/coast.bin`）及 `town.json`（`site/town.js` 開頭的 `M` 資料）。
 
-若要自動檢查三款遊戲，保持上述伺服器執行，在已安裝 Chrome 的電腦另開終端機，從專案根目錄執行以下指令。測試會操作鍵盤及模擬手機觸控，阻擋外部辭典請求以檢查無音訊時的遊戲流程。
+若要自動檢查四款遊戲，保持上述伺服器執行，在已安裝 Chrome 的電腦另開終端機，從專案根目錄執行以下指令。測試會操作鍵盤及模擬手機觸控，阻擋外部辭典請求以檢查無音訊時的遊戲流程。
 
 ```sh
 deps=$(mktemp -d)
 npm install --ignore-scripts --prefix "$deps" playwright-core
 NODE_PATH="$deps/node_modules" node Sources/test_games.cjs 8000
+NODE_PATH="$deps/node_modules" node Sources/test_mountains.cjs 8000
 ```

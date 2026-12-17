@@ -25,6 +25,7 @@ html:lang(nan) .mast{display:none}
 .shine{height:.94em;width:.85em}
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 .game{display:flex;flex-direction:column;isolation:isolate;position:relative;min-width:0;background:#fffefa;border:1px solid #153e3e18;border-radius:29px;overflow:hidden;box-shadow:0 6px 0 var(--lip),0 12px 23px #75441b10;color:var(--ink)}
+.forge{--paint:#ffedac;--accent:#ffce6c;--lip:#ecc583;--strong:#a4401d;--dark:#863217}
 .brawl{--paint:#ffe7ba;--accent:#ffa781;--lip:#efc2a7;--strong:#a83b27;--dark:#862e1d}
 .stack{--paint:#d7f1ff;--accent:#84cce3;--lip:#b5d7e0;--strong:#1a6584;--dark:#174d69}
 .find{--paint:#f2f5be;--accent:#9edbc3;--lip:#b4d8bd;--strong:#147463;--dark:#14584c}
@@ -59,17 +60,36 @@ footer a{padding-block:8px}
  .game:hover .art::before{animation:turn 45s linear infinite}
  @keyframes turn{to{transform:rotate(360deg)}}
 }
+@media(min-width:801px){
+ .shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(15px,1.6vw,23px)}
+ .game{border-radius:25px}
+ .art{aspect-ratio:.99;padding-top:23px}
+ .art img,.stack .art img{width:98%}
+ .badge{left:11px;top:10px;font-size:13px;gap:4px;padding:3px 9px}
+ .copy{padding:clamp(15px,1.55vw,22px)}
+ h2{font-size:clamp(22px,2.16vw,29px)}
+ p{margin:13px 0 19px;font-size:clamp(15px,1.29vw,17px);line-height:1.6}
+ .bottom{padding-top:15px;gap:8px}
+ .best{font-size:14px}
+ .action{min-height:43px;font-size:16px;gap:5px}
+ footer{margin-top:clamp(30px,5vh,56px)}
+}
+@media(min-width:801px) and (max-width:999px){
+ .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 18px}
+ .game{display:grid;grid-template-columns:45% 55%}
+ .art{aspect-ratio:auto}
+ .bottom{gap:5px;flex-wrap:wrap}
+ .best svg{display:none}
+ .action{min-height:39px}
+}
 @media(min-width:801px) and (max-height:780px){
- body{width:min(92%,1100px)}
- header{padding-block:16px}
- .logo img{width:196px}
- h1{font-size:35px;margin:18px auto 23px}
- .art{aspect-ratio:1.37}
- .art img,.stack .art img{width:81%}
- .copy{padding:20px 24px}
- p{margin:10px 0 15px;font-size:16px;line-height:1.55}
- .bottom{padding-top:14px}
- footer{margin-top:29px;padding:9px 0 17px}
+ header{padding-block:15px}
+ .logo img{width:191px}
+ h1{font-size:35px;margin:17px auto 21px}
+ .copy{padding:16px}
+ .bottom{padding-top:12px}
+ p{margin:10px 0 13px}
+ footer{margin-top:27px;padding:8px 0 12px}
 }
 @media(max-width:800px){
  body{width:min(92%,620px)}

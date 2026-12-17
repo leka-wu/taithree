@@ -1,6 +1,6 @@
 # Copyright (c) 2026 樂咖 / Leka Wu
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Render three original miniature sets from the published GLBs using Blender."""
+"""Render four original miniature sets using Blender."""
 import sys,json
 from pathlib import Path
 from math import radians as rad, sin, cos, pi
@@ -89,6 +89,53 @@ def find():
     spark((1.98,-1.18,1.84),.29,'FFF6B4')
     cloud(-1.72,.22,1.83,.92);cloud(.08,.89,1.98,.65)
     return 6.17,.23,27
+def fir(x,y,z,s=1):
+    cyl((x,y,z+.16*s),.06*s,.29*s,'9B5C32')
+    cone((x,y,z+.41*s),.27*s,.074*s,.53*s,'117960',.06*s)
+    cone((x,y,z+.67*s),.216*s,.045*s,.52*s,'27AC68',.047*s)
+
+def forge():
+    # A tabletop railway running around a little volcano.
+    for z,r,h,c in [(-.99,2.62,.45,'1AB6BE'),(-.81,2.63,.26,'59E2EE'),(-.61,2.38,.30,'FFCD69'),(-.45,2.33,.24,'8DDA49')]:
+        cyl((0,0,z),r,h,c,.115,n=96)
+    for r in [1.82,2.06]:
+        ring((0,0,-.234),r,.046,'454152')
+    for j in range(35):
+        a=j*2*pi/35
+        box((1.94*sin(a),-1.94*cos(a),-.305),(.16,.50,.092),'A06534',.028,(0,0,a))
+    x,y=-.32,.36
+    for a in [-1.35,1.17,.38]:
+        ball((x+cos(a),y+sin(a),-.11),(1.21,.82,.72),'58BA56')
+    cone((x,y,.5),1.52,.64,1.86,'A15C45',.095)
+    cone((x,y,1.19),.97,.64,.57,'EC270C',.094)
+    ring((x,y,1.44),.548,.118,'FF7111')
+    cyl((x,y,1.473),.48,.07,'FFCD11')
+    for i,(a,d) in enumerate([(-2.93,.42),(-2.44,.83),(-1.92,.28),(-1.56,.71),(-.90,1.03),(-.29,.52),(.29,.33)]):
+        pts=[]
+        for j in range(6):
+            h=1.07-d*j/5;t=a+.08*sin(j*1.28)
+            r=.655+(1.43-h)*.474
+            p=(x+r*cos(t),y+r*sin(t),h);pts.append(p)
+        tube(pts,.125,'EF320A');ball(p,(.25,.25,.25),'EF320A')
+        if i%3==1:tube([(x+(v-x)*1.135,y+(w-y)*1.135,z+.05) for v,w,z in pts[:4]],.05,'FFA217')
+    for a,z,s in [(-.37,1.9,.39),(-.88,2.27,.20),(.35,2.11,.33),(.75,2.39,.18),(1.15,1.88,.22),(-.06,2.53,.23)]:
+        ball((x+a,y,z),(s,s,1.57*s),'FF5512' if s>.2 else 'FFAF15',(0,a,0))
+    cloud(1.4,.58,1.36,1.09);cloud(-1.84,.46,1.37,.81)
+    for p in [(1.14,.33,-.29,1.33),(1.53,-.16,-.31,.96),(-1.47,-.63,-.3,.92),(-1.12,-1.05,-.33,.65),(.91,-.52,-.22,.77)]:
+        fir(*p)
+    for t in [-.18,.32,.82]:
+        def train(x,y,z):return (x*cos(t)-y*sin(t),x*sin(t)+y*cos(t),z)
+        for z,w,d,h,c in [(-.03,.87,.46,.12,'263850'),(.13,.92,.5,.24,'F83423'),(.32,.9,.48,.24,'FFF1BF'),(.48,1,.56,.12,'DD301D')]:
+            box(train(0,-1.93,z),(w,d,h),c,.05,(0,0,t))
+        for j in [-.28,0,.28]:
+            box(train(j,-2.17,.333),(.2,.033,.16),'294A55',.048,(0,0,t))
+        for j in [-.26,.26]:
+            cyl(train(j,-2.09,-.096),.127,.13,'273950',.018,(pi/2,0,t))
+        if t==.82:
+            box(train(.45,-1.93,.337),(.04,.36,.164),'204554',.036,(0,0,t))
+            cyl(train(.481,-1.93,.142),.072,.06,'FFDE65',.01,(0,pi/2,t))
+    return 5.91,.24,26
+
 def render(kind):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
@@ -119,5 +166,5 @@ def render(kind):
     scene.render.image_settings.quality=94;scene.render.image_settings.color_mode='RGBA'
     scene.render.filepath=str((Path.cwd()/(kind+'.png')) if test else (dest/(kind+'.webp')))
     bpy.ops.render.render(write_still=True)
-for name in ['brawl','stack','find']:
-    if not any(k in args for k in ('brawl','stack','find')) or name in args:render(name)
+for name in ['brawl','stack','find','forge']:
+    if not any(k in args for k in ('brawl','stack','find','forge')) or name in args:render(name)

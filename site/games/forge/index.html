@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="zh-Hant-TW">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title data-nan="台灣造山運動｜台灣有影・𨑨迌間">台灣造山運動｜台灣有影・遊戲間</title>
+ <meta name="theme-color" content="#98e2da">
+ <meta name="description" content="用手指捏出山脈，下一場雨，種一片森林。畫一條會通車的山線鐵路，把親手打造的台灣島下載成 3D 模型。">
+ <link rel="canonical" href="https://taiuan.lekawu.com/games/forge/">
+ <meta property="og:title" content="台灣造山運動｜台灣有影">
+ <meta property="og:description" content="造一座山，畫一條會通車的鐵路，帶走自己做的台灣島。">
+ <meta property="og:url" content="https://taiuan.lekawu.com/games/forge/">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://taiuan.lekawu.com/games/forge.jpg">
+ <link rel="icon" href="/icon.svg?v=taiuan">
+ <link rel="stylesheet" href="forge.css">
+ <script defer src="/taigi.js?v=taigi2"></script>
+ <script type="module" src="forge.js"></script>
+</head>
+<body>
+<svg id="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="undoArrow" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6m-6-6h12q6 0 6 6v3"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6l-3 3m0-6v6h6"/></symbol>
+ <symbol id="question" viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 7.5 4L12 14v1m0 5h.05"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+ <symbol id="home" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="rotate" viewBox="0 0 24 24"><path d="M8 9a4 4 0 1 1 8 0M4 10c-6 5 0 9 8 9s14-4 8-9m-10 6 3 3-3 3"/></symbol>
+ <symbol id="stamp" viewBox="0 0 24 24"><path fill="#ffd552" stroke="#d48818" stroke-width="1.6" d="m12 2 3.4 6.4 7 1.3-5.1 5.2.9 7.1-6.2-3.2L5.8 22l.9-7.1-5.1-5.2 7-1.3Z"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+</svg>
+<main id="game">
+ <canvas id="world" aria-label="台灣造山沙盒" data-nan-aria-label="台灣造山運動"></canvas>
+ <div id="area" aria-hidden="true"></div>
+ <header>
+   <a class="pill back" href="/games/" data-nav aria-label="回遊戲間" data-nan-aria-label="轉去𨑨迌間"><svg><use href="#back"/></svg><span data-nan="𨑨迌間">遊戲間</span></a>
+   <h1><img alt="台灣造山運動" src="../forge-title.svg" width="642" height="101"></h1>
+   <div class="pill name-mode" role="group" aria-label="語言" data-nan-aria-label="揀語言">
+     <button value="zh" aria-pressed="true">華語</button><button value="nan" aria-pressed="false">台語</button>
+   </div>
+   <button class="pill" id="help" aria-label="玩法" data-nan-aria-label="按怎耍" title="玩法" data-nan-title="按怎耍"><svg><use href="#question"/></svg></button>
+   <button disabled class="pill" id="download" aria-label="下載 GLB" data-nan-aria-label="下載 GLB"><svg><use href="#save"/></svg><span data-nan="下載 GLB">下載 GLB</span><b>GLB</b></button>
+ </header>
+ <button class="pill" id="goals" disabled><svg><use href="#stamp"/></svg><span data-nan="印仔">集章</span> <b id="counter">0 / 6</b></button>
+ <div id="history" class="pill">
+   <button id="undo" disabled title="上一步" aria-label="上一步" data-nan-title="倒轉去" data-nan-aria-label="倒轉去"><svg><use href="#undoArrow"/></svg></button>
+   <button id="redo" disabled title="重做" aria-label="重做" data-nan-title="閣做一擺" data-nan-aria-label="閣做一擺"><svg><use href="#undoArrow"/></svg></button>
+   <button id="clear" disabled title="重新造島" aria-label="重新造島" data-nan-title="對頭來" data-nan-aria-label="對頭來"><svg><use href="#reset"/></svg></button>
+ </div>
+ <div id="camera" class="pill">
+   <button id="rotateView" aria-pressed="false" title="拖曳旋轉" aria-label="拖曳旋轉" data-nan-title="拖咧予伊踅" data-nan-aria-label="拖咧予伊踅"><svg><use href="#rotate"/></svg></button>
+   <button id="closer" title="放大" aria-label="放大"><svg><use href="#plus"/></svg></button>
+   <button id="further" title="縮小" aria-label="縮小" data-nan-title="縮細" data-nan-aria-label="縮細"><svg><use href="#minus"/></svg></button>
+   <button id="overview" title="回全景" aria-label="回全景" data-nan-title="轉全景" data-nan-aria-label="轉全景"><svg><use href="#home"/></svg></button>
+ </div>
+ <div id="toast" role="status" hidden></div>
+ <div id="dock">
+   <div id="guide"><span id="hint" data-nan="咧準備台灣島…">正在準備台灣島…</span>
+    <div id="sizes" hidden role="group" aria-label="範圍" data-nan-aria-label="範圍">
+     <button value="12" aria-label="小" data-nan-aria-label="細"><i></i></button>
+     <button value="24" aria-label="中"><i></i></button>
+     <button value="37" aria-label="大" data-nan-aria-label="大"><i></i></button>
+    </div>
+   </div>
+   <div class="pill" id="tools" role="group" aria-label="工具" data-nan-aria-label="工具"></div>
+ </div>
+ <div id="loading" class="pill"><span data-nan="咧準備台灣島…">正在準備台灣島…</span><button hidden id="reload" data-nan="閣試一擺">重試</button></div>
+</main>
+<dialog id="dialog" aria-labelledby="heading">
+ <form method="dialog"><button aria-label="關閉" data-nan-aria-label="關起來"><svg><use href="#close"/></svg></button></form>
+ <h2 id="heading"></h2>
+ <div id="helpPane">
+  <p data-nan="揀下跤的工具，佇島頂揤一下抑是拖咧畫。畫一條鐵枝路，火車仔就會駛">選下方工具，在島上點一下或拖曳。畫一段鐵路，小火車就會開</p>
+  <p data-nan="拖海面會當踅方向，兩支手指頭仔徙位、放大縮細。電腦會當用正爿的鍵拖咧踅，用滾輪放大">拖海面旋轉，雙指平移或縮放。電腦用右鍵旋轉，Shift 加拖曳平移，滾輪縮放</p>
+  <p id="saved"></p>
+  <p data-nan="下載 GLB，會當共這座島、厝佮火車仔攏帶轉去">下載 GLB，把這座島、山屋和小火車打包帶走</p>
+  <p class="source"><span data-nan="遊戲內的山有加懸，水路嘛有簡化。地形改自">遊戲示意，山勢經過誇張，水流與侵蝕採簡化模擬。地形改自</span> <a href="https://doi.org/10.25921/fd45-gt74" target="_blank" rel="noopener">NOAA ETOPO 2022 ↗</a></p>
+ </div>
+ <div id="stampPane" hidden></div>
+ <div id="resetPane" hidden>
+   <p data-nan="揀地形對頭來。若改主意，會當揤倒轉去">選一個起點重新造島。改變心意，還能按上一步復原</p>
+   <button id="original" data-nan="台灣山勢">台灣山勢</button>
+   <button id="flat" data-nan="平洋小島">平坦小島</button>
+ </div>
+ <button id="done" data-nan="紲落去耍">繼續玩</button>
+</dialog>
+</body>
+</html>

@@ -51,13 +51,18 @@ with TemporaryDirectory(dir=worker) as tmp:
     required=['index.html','arcade.jpg','room.js','room.css','model.js','room-title.svg',
               'vendor/three.module.min.js','vendor/matter.min.js',
               'vendor/three-LICENSE.txt','vendor/matter-js-LICENSE.txt',
+              'island.js','island.bin',
+              'forge/forge.js','forge/forge.css','forge/mini.js','forge/relief.js','forge/icons.svg','forge/glb.js',
               'brawl/game.js','brawl/battle.js','brawl/menu.js','brawl/stage.js','brawl/style.css',
               'find/map.js','find/game.js','find/style.css','stack/coast.js','stack/physics.js','stack/stack.js','stack/stack.css']
-    for name in ('brawl','stack','find'):
+    for name in ('brawl','stack','find','forge'):
         required.extend([name+'/index.html',name+'.webp',name+'-title.svg',name+'.jpg'])
     for name in required:
         if not (games/name).is_file() or not (games/name).stat().st_size:
             raise ValueError('Missing game asset',name)
+    heights=struct.unpack('<87001H',(games/'island.bin').read_bytes())
+    if not (24000 < sum(v>0 for v in heights) < 29000 and 3400 < max(heights) < 4000):
+        raise ValueError('Invalid Taiwan elevation grid')
     # Keep the mesh validation in sync with site/games/model.js.
     for item in items:
         p=games/'figures'/f"{item['id']}.bin"
@@ -75,4 +80,4 @@ with TemporaryDirectory(dir=worker) as tmp:
     if target.exists():
         target.rename(Path(tmp)/'previous')
     staging.rename(target)
-print('Validated 150 GLBs, thumbnails, game meshes and all three games. Static site:',target)
+print('Validated 150 GLBs, thumbnails, game meshes and all four games. Static site:',target)

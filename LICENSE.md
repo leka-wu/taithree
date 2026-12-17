@@ -12,7 +12,9 @@
 
 ## 遊戲間
 
-- 三款遊戲與遊戲間的自製網頁程式、`Sources/game_models.cjs` 採 MIT。遊戲用的簡化模型由本專案 GLB 減面、合併並壓縮而成，與原始模型及遊戲封面同採 CC BY 4.0。封面算圖程式 `Sources/game_covers.py` 採 GPL-3.0-or-later。
+- 四款遊戲與遊戲間的自製網頁程式、`Sources/game_terrain.py` 與 `Sources/game_models.cjs` 採 MIT。遊戲用的簡化模型由本專案 GLB 減面、合併並壓縮而成，與原始模型及遊戲封面同採 CC BY 4.0。封面算圖程式 `Sources/game_covers.py` 採 GPL-3.0-or-later。
+- 「台灣造山運動」匯出 GLB 中本專案的原創美術同採 CC BY 4.0，檔案內附署名與地形來源。玩家自行創作的部分由玩家自行決定如何授權。
+- `site/games/island.bin` 取自 [NOAA NCEI 的 ETOPO 2022 地形資料](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022)（CC0 1.0）。本專案擷取台灣周邊、重新取樣並遮罩海面。遊戲內另會改變高度與配色。地形來源為 NOAA National Centers for Environmental Information (2022), [ETOPO 2022 15 Arc-Second Global Relief Model](https://doi.org/10.25921/fd45-gt74), NOAA National Centers for Environmental Information, accessed 2026-12-17.
 - 隨附的 Three.js 0.170.0 與 Matter.js 0.20.0 由各自作者以 MIT 授權。原文分別收錄在 `site/games/vendor/three-LICENSE.txt` 和 `site/games/vendor/matter-js-LICENSE.txt`。
 
 ## 台語資料

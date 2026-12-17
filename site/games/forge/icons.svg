@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="rise" viewBox="0 0 52 48">
+    <path fill="#589465" d="m5 36 13-21q3-5 6 0l13 24H7q-4 0-2-3Z"/>
+    <path fill="#25846a" d="m14 35 14-26q3-6 6 0l14 26q2 5-2 5H16q-5 0-2-5Z"/>
+    <path fill="#105c55" d="m31 7 3 2 14 26q2 5-2 5H32Z"/>
+    <path fill="#fffcef" d="m20 24 8-15q3-6 6 0l8 15-7-4-5 5-4-5Z"/>
+    <path fill="#7eb449" d="M4 40q5-14 16-9 14 3 26 9Q26 47 4 40Z"/>
+  </symbol>
+  <symbol id="erode" viewBox="0 0 52 48">
+    <path fill="#d97737" d="m3 37 5-18 6-3 2-6h9l-7 27H3ZM31 15h12l5 22H25Z"/>
+    <path fill="#a54b2d" d="m15 37 4-26h6l-7 26Zm23 0V16h5l5 21Z"/>
+    <path stroke="#ffcb7b" stroke-width="4" d="M14 11h12M29 16h15M7 23h14M29 27h17"/>
+    <path fill="#68c8e8" d="M3 36h47l-7 6H8Z"/>
+    <path fill="none" stroke="#1d86c0" stroke-width="3" stroke-linecap="round" d="M11 38h9m14 1h6"/>
+  </symbol>
+  <symbol id="rain" viewBox="0 0 52 48">
+    <path fill="#5f92bc" d="M10 30C0 29 3 15 12 16c1-13 21-17 24-3 16-1 16 17 5 17Z"/>
+    <path fill="#c7eaf6" d="M10 26C0 25 3 11 12 12c3-12 21-15 24-3 15-1 15 17 5 17Z"/>
+    <path stroke="#1388c5" stroke-width="4" stroke-linecap="round" d="m16 34-3 5m13-4-4 8m15-9-3 5"/>
+  </symbol>
+  <symbol id="volcano" viewBox="0 0 52 48">
+    <path fill="#98543e" d="m3 38 10-9 5-12h16l5 12 10 9q-20 10-46 0Z"/>
+    <path fill="#663c3c" d="M27 40V20l7-3 5 12 10 9-9 3Z"/>
+    <path fill="#fc592c" d="M18 15q9-3 16 0l5 15-8-8-4 12-5-11-10 9Z"/>
+    <path fill="#ffa51b" d="M18 16q6-3 16 0l-4 4-3 5-4-6Z"/>
+    <path stroke="#ee5b25" stroke-width="4" stroke-linecap="round" d="m13 11-3-4m16 2V4m11 7 5-4"/>
+  </symbol>
+  <symbol id="tree" viewBox="0 0 52 48">
+    <path stroke="#975a2d" stroke-width="5" d="M15 42V27m20 15V25"/>
+    <path fill="#7bb131" d="M4 24C3 2 26-2 27 24Q27 36 16 36T4 24Z"/>
+    <path fill="#126b53" d="M35 4 22 25h5l-8 11h31l-7-11h4Z"/>
+    <path fill="#309955" d="M35 4 22 25h5l-8 11h16Z"/>
+    <path stroke="#ba753c" fill="none" stroke-width="3" stroke-linecap="round" d="M15 40V24m0 8-5-4"/>
+  </symbol>
+  <symbol id="hut" viewBox="0 0 52 48">
+    <path fill="#763f31" d="M35 9h6v15h-6Z"/>
+    <path fill="#ffbf57" d="m7 24 19-15 19 15v17H7Z"/>
+    <path stroke="#b94227" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M5 25 26 7l21 18"/>
+    <path stroke="#fc7041" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M5 23 26 5l21 18"/>
+    <path fill="#1a5651" d="M21 27h10v14H21Zm-10 0h7v7h-7Zm23 0h7v7h-7Z"/>
+    <circle fill="#fff6c6" cx="26" cy="19" r="3"/>
+  </symbol>
+  <symbol id="rail" viewBox="0 0 52 48">
+    <path fill="#b86a3e" d="M8 33h36v6H8ZM11 23h30v5H11ZM14 14h24v5H14ZM17 6h18v5H17Z"/>
+    <path stroke="#21434d" stroke-width="5" stroke-linecap="round" d="M20 5 10 42M32 5l10 37"/>
+    <path stroke="#799096" stroke-width="2" d="M19 5 9 42M31 5l10 37"/>
+  </symbol>
+  <symbol id="erase" viewBox="0 0 52 48">
+    <path fill="#e47b69" d="m5 25 19-19q4-5 8-1l13 13q4 4-2 9L28 41H18L5 29Z"/>
+    <path fill="#ffad97" d="m8 22 16-16q4-5 8-1l9 9-19 19Z"/>
+    <path fill="#315871" d="m13 17 6-6 19 19-6 6Z"/>
+    <path fill="#f3e4cd" d="m5 25 6-6 20 19-3 3H17L5 29Z"/>
+    <path stroke="#747977" stroke-width="3" stroke-linecap="round" d="M34 41h13"/>
+  </symbol>
+</svg>
