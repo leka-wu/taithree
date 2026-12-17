@@ -199,10 +199,46 @@ function go(i=0,instant=false){
  fly([x,y,z,a,b,camWidth],instant)
  for(let [index,btn] of Array.from($('nav').children).entries())btn.classList.toggle('on',index===i)
 }
+let taiNames=false
+function labelItem(o){
+ const t=taiNames&&o.taigi
+ $('label').textContent=t?t.han:o.title
+ $('label').lang=t?(t.han===t.lo?'nan-Latn':'nan-Hant'):'zh-Hant'
+ $('townReading').hidden=!t||t.han===t.lo
+ $('townReading').textContent=t?t.lo:''
+}
+function renderIndex(show){
+ taiNames=show
+ for(const o of items){
+   const t=show&&o.taigi
+   o.caption.lang=t?(t.han===t.lo?'nan-Latn':'nan-Hant'):'zh-Hant'
+   o.caption.textContent=t?t.han:o.title
+   if(t&&t.han!==t.lo){
+     const roman=document.createElement('small')
+     roman.lang='nan-Latn'
+     roman.textContent=t.lo
+     o.caption.append(roman)
+   }
+ }
+ if(selected)labelItem(selected)
+}
+async function loadNames(){
+ // The map and the original index remain usable even without the catalog.
+ try{
+   const data=await (await fetch('/catalog.json?v=taigi1')).json()
+   const names=new Map(data.map(row=>[row.id,row.taigi]))
+   if(!items.every(o=>names.get(o.id)))return
+   for(const o of items)o.taigi=names.get(o.id)
+   TaiGi.bind($('nameMode'),renderIndex)
+   $('nameMode').hidden=false
+   if(!$('find').hidden)filter()
+ }catch{/* Non-blocking for the 3D scene. */}
+}
+
 function choose(o,instant=false){
  selected=o;toggleFind(false)
  $('detail').href='/#'+String(o.id).padStart(2,'0')
- $('picked').hidden=false;$('label').textContent=o.title;$('which').textContent=String(o.id).padStart(2,'0')+'  ·  '+o.area
+ $('picked').hidden=false;labelItem(o);$('which').textContent=String(o.id).padStart(2,'0')+'  ·  '+o.area
  const el=Array.from($('list').children);el.forEach(b=>b.classList.toggle('on',Number(b.dataset.id)===o.id))
  Array.from($('nav').children).forEach(b=>b.classList.remove('on'))
  let a=o.a+.32, b=[14,19,25,47,50,52,53,55,56,57,60].includes(o.id)?.95:.55
@@ -233,11 +269,11 @@ function toggleFind(show){
  if(show){stop();$('q').value='';filter();$('q').focus();$('list').scrollTop=0}
 }
 function filter(){
- const q=$('q').value.trim().toLowerCase()
+ const q=TaiGi.normalize($('q').value)
  let count=0
  for(const btn of $('list').children){
  const o=items.find(a=>a.id===Number(btn.dataset.id))
- btn.hidden=!(o.title+o.area+String(o.id).padStart(2,'0')).toLowerCase().includes(q)
+ btn.hidden=![o.title,o.area,String(o.id).padStart(2,'0'),...TaiGi.names(o.taigi)].some(s=>TaiGi.normalize(s).includes(q))
  if(!btn.hidden)count++
  }
  $('count').textContent=q?(count?count+' 件符合條件':'找不到物件，試試「車」或「49」'):'第 01–60 件，另加 68 區間車和 69 小漁船'
@@ -305,7 +341,11 @@ for(const [i,z] of zones.entries()){
  const btn=document.createElement('button');btn.textContent=z[0];if(!i)btn.title='回到小鎮全景';btn.onclick=()=>go(i);$('nav').append(btn)
 }
 for(const o of items){
- const b=document.createElement('button');b.dataset.id=o.id;b.innerHTML='<i>'+String(o.id).padStart(2,'0')+'</i>'+o.title+'<span>'+o.area+'</span>'
+ const b=document.createElement('button');b.dataset.id=o.id
+ const number=document.createElement('i'),area=document.createElement('span')
+ number.textContent=String(o.id).padStart(2,'0');area.textContent=o.area
+ o.caption=document.createElement('b');o.caption.textContent=o.title
+ b.append(number,o.caption,area)
  b.onclick=()=>{solo=false;$('alone').setAttribute('aria-pressed',false);choose(o)};$('list').append(b)
 }
 document.addEventListener('keydown',e=>{
@@ -351,4 +391,5 @@ async function boot(){
  }
  document.body.dataset.ready='yes'
 }
+loadNames()
 boot().catch(failed)

@@ -118,3 +118,9 @@ footer strong{margin-right:auto}
  *,*:before{transition:none!important}
  .town:hover img{transform:rotate(-3deg) translateY(3%)}
 }
+
+.names{border-top:1px solid var(--line);padding:36px 2% 44px}
+.names p{margin-top:14px;text-wrap:pretty}
+.names summary{cursor:pointer;color:var(--sea,#176b60);font-weight:700;min-height:38px;padding-top:14px}
+.names [lang="nan-Latn"]{white-space:nowrap}
+@media(max-width:870px){.names{max-width:531px;padding-inline:0}.names [lang="nan-Latn"]{white-space:normal}}

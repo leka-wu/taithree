@@ -10,6 +10,10 @@
 | 本專案的網站、圖鑑與小鎮檢視器程式、獨立建置工具 | [MIT](LICENSES/MIT.txt) | 可商用及修改。散布程式副本或其重要部分時，須保留著作權與授權聲明。 |
 | 直接或透過模組使用 Blender Python API 的建模、場景、渲染及驗證腳本 | [GNU GPL 第 3 版或更新版本](LICENSES/GPL-3.0-or-later.txt) | 可商用及修改。散布時須依 GPL 保留聲明並附條款，修改版須標明變更與日期，散布執行檔時須依條款提供對應原始碼。 |
 
+## 台語資料
+
+台語用字及讀音參考中華民國教育部[《臺灣台語常用詞辭典》](https://sutian.moe.edu.tw/zh-hant/)。辭典文字及音檔依教育部[版權聲明](https://sutian.moe.edu.tw/zh-hant/piantsip/pankhuan-singbing/)所列 [CC BY-ND 3.0 TW](https://creativecommons.org/licenses/by-nd/3.0/tw/) 授權。本站提供詞條連結，按播放鍵時連線至辭典播放原音。圖鑑自行組成的名稱已標示，其他引用來源依各自的授權條款。上述第三方內容不納入本站的 CC BY 4.0 授權。
+
 ## 如何判斷範圍
 
 - 網站和離線 HTML 內的模型、圖片與圖鑑文字採 CC BY 4.0，檢視器程式碼採 MIT。這項區分也適用於壓縮、內嵌或轉檔後的內容。

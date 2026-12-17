@@ -256,7 +256,8 @@ def build(source=SOURCE, output=None):
         gallery, town, home = root, site / 'town/index.html', GALLERY
     else:
         gallery, town, home = site / 'gallery/index.html', root, TOWN
-    render(site, town, home, dest / TOWN, [('/coast.bin', site / 'coast.bin')])
+    render(site, town, home, dest / TOWN, [('/coast.bin', site / 'coast.bin'),
+                                           ('/catalog.json', source.parent / 'catalog.json')])
     render(site, gallery, home, dest / GALLERY, gallery_files(source))
 
 

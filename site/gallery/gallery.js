@@ -286,6 +286,83 @@ async function loadCurrent() {
 }
 $('retry').onclick = loadCurrent;
 
+// The editor's descriptive phrases and dictionary headwords are labelled separately.
+// Only a matching, complete dictionary recording is played, never joined syllables.
+let showTai = false, voice;
+function useTaiwanese(show) {
+  showTai = show;
+  for(const [i,item] of entries.entries()) {
+    const title = list.children[i].querySelector('.title');
+    const han = title.querySelector('span'), lo = title.querySelector('.roman');
+    const t = show && item.taigi;
+    han.textContent = t ? t.han : item.name;
+    han.lang = t ? (t.han===t.lo?'nan-Latn':'nan-Hant') : 'zh-Hant';
+    lo.hidden = !t || t.han===t.lo;
+    lo.textContent = lo.hidden ? '' : t.lo;
+  }
+}
+TaiGi.bind($('nameMode'),useTaiwanese);
+function silence(){
+  if(voice){voice.onended=voice.onerror=null;voice.pause();voice=null;}
+  $('listen').classList.remove('playing');
+  $('soundStatus').hidden = true;
+}
+function showReading(t){
+  silence();
+  $('origin').open=false;
+  $('reading').hidden=!t;
+  if(!t)return;
+  $('origin').querySelector('.language').textContent=t.kind==='phrase'?'台語組詞':'台語';
+  $('han').hidden=t.han===t.lo;
+  $('han').textContent=t.han;
+  $('lo').textContent=t.lo;
+  $('listen').hidden=!t.audio;
+  $('basis').textContent={
+    entry:'教育部辭典收錄的名稱',
+    example:'教育部辭典的例句有這個說法',
+    reference:'名稱參考下方用例，另列相關詞條',
+    phrase:'依物件特徵組合的說法，可分開查詞'
+  }[t.kind];
+  if(t.variants?.length){
+    const alt=document.createElement('span');
+    alt.lang='nan-Latn';alt.textContent=t.variants.join('、');
+    $('basis').append(document.createElement('br'),'也唸作 ',alt);
+  }
+  const links=$('citations');
+  links.replaceChildren();
+  function cite(text,url) {
+    const a=document.createElement('a');
+    a.textContent=text+' ↗';
+    a.href=url;
+    a.target='_blank';a.rel='noopener noreferrer';
+    links.append(a);
+  }
+  if(t.source) cite(t.source[0],t.source[1]);
+  for(const [i,[id,word]] of t.refs.entries()) cite(t.kind==='example'&&i===0?'「'+word+'」的例句':word,'https://sutian.moe.edu.tw/zh-hant/su/'+id+'/');
+  $('origin').querySelector('.license').hidden=!t.refs.length;
+  $('origin').querySelector('summary').title='查看台語用法與出處';
+}
+$('listen').onclick=()=>{
+  if(voice){silence();return;}
+  const clip=entries[current]?.taigi?.audio;
+  if(!clip)return;
+  const player=voice=new Audio('https://sutian.moe.edu.tw'+clip);
+  $('listen').classList.add('playing');
+  $('soundStatus').hidden=false;
+  $('soundStatus').textContent='教育部《臺灣台語常用詞辭典》原音';
+  function failed(){
+    if(player!==voice)return;
+    silence();
+    $('soundStatus').textContent='暫時無法播放，可連到辭典聽發音';
+    $('soundStatus').hidden=false;
+    $('origin').open=true;
+  }
+  player.onended=silence;
+  player.onerror=failed;
+  player.play().catch(failed);
+};
+window.addEventListener('pagehide',silence);
+
 function openAt(i) {
   if (!ids.includes(i)) clearFilters();
   const item = entries[i], cat = category(i);
@@ -294,6 +371,7 @@ function openAt(i) {
   document.title = item.name+'｜台灣有影';
   $('key').textContent = number(i)+' · '+cats[cat];
   $('name').textContent = item.name;
+  showReading(item.taigi);
   // A closing quote belongs with the sentence before the break.
   $('notes').textContent = item.story.replace(/(。[」』）】》〉”’]*)\s*/gu, '$1\n').trimEnd();
   $('feedback').hidden=$('manualCopy').hidden=true;
@@ -339,6 +417,7 @@ dlg.addEventListener('cancel',e=>{e.preventDefault();closeDialog();});
 dlg.addEventListener('close',()=>{
   if(dlg.open)return;
   cancelCurrent();
+  silence();
   current=-1;
   document.title=baseTitle;
 });
@@ -422,9 +501,7 @@ function status(text='',action,label) {
   const button=message.querySelector('button');
   button.hidden=!action;button.onclick=action||null;button.textContent=label||'';
 }
-function normalize(s) {
-  return s.normalize('NFKC').trim().replace(/[\s#._-]/g,'').replaceAll('臺','台').toLowerCase();
-}
+const normalize=TaiGi.normalize;
 function showResults() {
   if(!entries.length)return;
   const q=normalize(query.value);
@@ -467,7 +544,7 @@ async function init() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(),20000);
   try {
-    const response=await fetch('/catalog.json',{signal:controller.signal});
+    const response=await fetch('/catalog.json?v=taigi1',{signal:controller.signal});
     if(!response.ok)throw Error('catalog');
     const data=await response.json();
     if(!Array.isArray(data)||data.length!==150)throw Error('catalog');
@@ -485,11 +562,12 @@ async function init() {
         if(e.button||e.metaKey||e.shiftKey||e.altKey||e.ctrlKey)return;
         e.preventDefault();navigate(i);
       };
-      item.search=normalize([item.name,item.category,item.story,item.file.replace('.glb',''),item.design].join(' '));
+      item.search=[item.name,...TaiGi.names(item.taigi),item.category,item.story,item.file.replace('.glb',''),item.design].map(normalize).join(' ');
       cards.append(card);
     });
     entries=data;
     list.replaceChildren(cards);
+    useTaiwanese(showTai);
     showResults();
     route();
   }catch{

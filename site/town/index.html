@@ -31,9 +31,11 @@ Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.o
 <meta property="og:site_name" content="台灣有影 · Taiuan">
 <meta property="og:title" content="台灣有影｜海線小鎮"><meta property="og:description" content="旋轉小鎮，收藏 150 件台灣日常。">
 <meta property="og:image" content="https://taiuan.lekawu.com/poster.jpg">
-<link rel="stylesheet" href="/town.css">
+<link rel="stylesheet" href="/taigi.css?v=taigi1">
+  <script defer src="/taigi.js?v=taigi1"></script>
+  <link rel="stylesheet" href="/town.css?v=taigi1">
 <link rel="preload" href="/coast.bin" as="fetch" crossorigin>
-<script defer src="/town.js"></script><link rel="icon" href="/icon.svg?v=taiuan"></head>
+<script defer src="/town.js?v=taigi1"></script><link rel="icon" href="/icon.svg?v=taiuan"></head>
 <body>
 <canvas id="map" aria-label="海線小鎮 3D 互動場景，拖曳旋轉、滾輪縮放、右鍵拖曳平移"></canvas><img id="fallback" alt="海線小鎮俯瞰" src="/poster.jpg">
 <header><a href="/" class="brand" aria-label="台灣有影，回圖鑑"><img src="/logo.png?v=taiuan" alt="台灣有影" width="544" height="108"></a>
@@ -46,9 +48,12 @@ Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.o
 <button class="icon" id="pan" title="平移模式" aria-label="平移模式" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button>
 <button class="icon" id="over" title="正上方俯視" aria-label="正上方俯視"><svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg></button>
 <button class="icon" id="home" title="回到全景" aria-label="回到全景"><svg viewBox="0 0 24 24"><path d="m2 11 10-9 10 9m-17-2v12h5v-7h4v7h5V9"/></svg></button></div>
-<section id="picked" class="plate" hidden><button class="icon" id="prev" aria-label="上一件">‹</button><div aria-live="polite"><span id="which"></span><b id="label"></b></div><button class="icon" id="next" aria-label="下一件">›</button><button class="icon" id="alone" aria-pressed="false" aria-label="單獨檢視" title="單獨檢視"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg></button><a id="detail" href="/">看圖鑑 ↗</a><button id="back" aria-label="回到小鎮">×</button></section>
+<section id="picked" class="plate" hidden><button class="icon" id="prev" aria-label="上一件">‹</button><div aria-live="polite"><span id="which"></span><b id="label"></b><span id="townReading" lang="nan-Latn" hidden></span></div><button class="icon" id="next" aria-label="下一件">›</button><button class="icon" id="alone" aria-pressed="false" aria-label="單獨檢視" title="單獨檢視"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg></button><a id="detail" href="/">看圖鑑 ↗</a><button id="back" aria-label="回到小鎮">×</button></section>
 <footer><nav id="nav" class="plate" aria-label="小鎮地點"></nav><p id="hint">拖曳旋轉・滾輪縮放・右鍵平移・點選物件看細節</p></footer>
-<section class="plate" id="find" hidden><div><input id="q" type="search" placeholder="找名稱、編號或地點" aria-label="搜尋模型"><button id="close" class="icon" aria-label="收起索引">×</button></div><p id="count"></p><section id="list"></section></section>
+<section class="plate" id="find" hidden><div><input id="q" type="search" placeholder="找名稱、台羅、編號或地點" aria-label="搜尋模型"><button id="close" class="icon" aria-label="收起索引">×</button></div><div class="name-mode" hidden id="nameMode" role="group" aria-label="物件名稱">
+        <button value="zh" aria-pressed="true">華語</button>
+        <button value="nan" aria-pressed="false">台語</button>
+      </div><p id="count"></p><section id="list"></section></section>
 <div id="loading" class="plate" role="status">正在布置小鎮…</div>
 <noscript><style>#loading,#tools,.top button,footer{display:none}</style></noscript>
 </body></html>

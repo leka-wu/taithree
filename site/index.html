@@ -36,8 +36,10 @@ Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.o
   <meta property="og:image" content="https://taiuan.lekawu.com/poster.jpg">
   <meta property="og:url" content="https://taiuan.lekawu.com/">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="/gallery/gallery.css">
-  <script defer src="/gallery/gallery.js?v=taiuan"></script>
+  <link rel="stylesheet" href="/taigi.css?v=taigi1">
+  <script defer src="/taigi.js?v=taigi1"></script>
+  <link rel="stylesheet" href="/gallery/gallery.css?v=taigi1">
+  <script defer src="/gallery/gallery.js?v=taigi1"></script>
 <link rel="icon" href="/icon.svg?v=taiuan"></head>
 <body>
 <main class="container">
@@ -63,11 +65,17 @@ Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.o
       <button aria-pressed="false">山景</button>
       <button aria-pressed="false">新聞現場</button>
     </div>
-    <label class="search">
+    <div class="lookup">
+      <div class="name-mode" id="nameMode" role="group" aria-label="物件名稱">
+        <button value="zh" aria-pressed="true">華語</button>
+        <button value="nan" aria-pressed="false">台語</button>
+      </div>
+      <label class="search">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.1"/><path d="m16 16 5 5"/></svg>
-      <input type="search" id="query" aria-label="搜尋模型、分類或編號" placeholder="找名稱或編號">
+      <input type="search" id="query" aria-label="搜尋華語、台語、台羅或編號" placeholder="名稱、台羅或編號">
       <span id="count" aria-live="polite"></span>
-    </label>
+      </label>
+    </div>
   </section>
   <div id="message" role="status"><p>正在翻開圖鑑…</p><button class="btn" hidden></button></div>
   <noscript>互動圖鑑需要 JavaScript，或可直接下載全套模型。</noscript>
@@ -84,7 +92,7 @@ Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.o
       <img alt="" width="288" height="288" loading="lazy" decoding="async">
       <span class="num"></span>
     </div>
-    <div class="title"><span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+    <div class="title"><div><span></span><div class="roman" lang="nan-Latn" hidden></div></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
   </a>
 </template>
 <dialog id="dlg" aria-labelledby="name">
@@ -112,6 +120,24 @@ Models & renders © 2026 樂咖 / Leka Wu · CC BY 4.0 https://creativecommons.o
         <button class="round" id="next" aria-label="下一件" title="下一件">→</button>
       </div>
       <h2 id="name" aria-live="polite"></h2>
+      <div class="reading" id="reading">
+        <details id="origin">
+          <summary>
+            <span class="language">台語</span>
+            <span class="pair"><strong id="han" lang="nan-Hant"></strong><span id="lo" lang="nan-Latn"></span></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="sources">
+            <p id="basis"></p>
+            <div id="citations"></div>
+            <a class="license" href="https://sutian.moe.edu.tw/zh-hant/piantsip/pankhuan-singbing/" target="_blank" rel="noopener">教育部《臺灣台語常用詞辭典》授權說明 ↗</a>
+          </div>
+        </details>
+        <button id="listen" type="button" hidden aria-label="聽教育部辭典發音" title="聽教育部辭典發音">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+        </button>
+      </div>
+      <p id="soundStatus" role="status" hidden></p>
       <p id="notes"></p>
       <div id="herbs" role="group" aria-label="香菜選擇" hidden>
         <button id="withHerbs" aria-pressed="true">加香菜</button>

@@ -28,6 +28,16 @@ with TemporaryDirectory(dir=worker) as tmp:
     if len(items)!=150 or len(list((staging/'GLB').glob('*.glb')))!=150:
         raise ValueError('Expected 150 models')
     for num, item in enumerate(items,1):
+        t=item.get('taigi',{})
+        if (item.get('id')!=num or not t.get('han') or not t.get('lo') or
+                t.get('kind') not in ('entry','example','reference','phrase') or
+                not t.get('refs') or any(not isinstance(k,int) or not word for k,word in t['refs'])):
+            raise ValueError('Missing Taiwanese name or reference',num)
+        if t.get('audio') and (t['kind'] not in ('entry','example') or
+                not t['audio'].startswith('/media/senn/mp3/imtong/') or not t['audio'].endswith('.mp3')):
+            raise ValueError('Expected a full dictionary recording',num)
+        if 'source' in t and not t['source'][1].startswith('https://'):
+            raise ValueError('Expected an HTTPS reference',num)
         p=staging/'GLB'/item['file']
         if int(p.name.split('_')[0])!=num or hashlib.sha256(p.read_bytes()).hexdigest()!=item['sha256']:
             raise ValueError('Model ID or checksum mismatch',p)
