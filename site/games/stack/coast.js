@@ -107,3 +107,35 @@ export function coast(canvas,W,H,road,d){
     });
   }
 }
+
+// Two identical sky tiles scroll behind the cargo as the road leaves view.
+export function highSky(canvas,w,h,d){
+  const density=Math.min(1.5,d);
+  canvas.width=w*density;canvas.height=2*h*density;
+  const ctx=canvas.getContext('2d');
+  ctx.scale(density,density);
+  const s=Math.min(1.1,w/610,h/650);
+  for(let tile=-1;tile<=2;tile++){
+    for(const [x,y,r] of [[.03,.12,.9],[.27,.55,.42],[.89,.32,1],[.98,.89,.64],[.52,.82,.48],[.06,.7,1]]){
+      ctx.save();ctx.translate(w*x,(tile+y)*h);ctx.scale(r*s,r*s);
+      ctx.fillStyle='#f5ffff72';
+      ctx.fill(new Path2D('M-121 0 Q-143 -16 -85 -19 Q-83 -57 -53 -44 C-37 -113 40 -84 51 -41 Q92 -55 105 -19 Q136 -15 125 0Z'));
+      ctx.fillRect(-56,11,148,5);
+      ctx.restore();
+    }
+    const envelope=new Path2D('M-40 -10 C-65 -94 67 -94 40 -10 Q35 4 11 26 H-11 Q-36 5 -40 -10');
+    ctx.save();ctx.translate(.885*w,(tile+.53)*h);ctx.scale(s*.78,s*.78);
+    ctx.globalAlpha=.72;
+    ctx.fillStyle='#ffd676';ctx.fill(envelope);
+    ctx.fillStyle='#ed7755';
+    ctx.fill(new Path2D('M0 -69 C-74 -62 -29 4 -7 26 H7 C38 -10 47 -64 0 -69 M0 -69 C-29 -63 -11 6 -2 26 H2 C15 7 27 -67 0 -69'),'evenodd');
+    ctx.strokeStyle='#6c8984';ctx.lineWidth=2;ctx.stroke(new Path2D('M-10 26 L-6 39 H6 L10 26'));
+    ctx.fillStyle='#aa7047';ctx.fillRect(-8,37,16,11);
+    ctx.restore();
+    ctx.strokeStyle='#408695aa';ctx.lineCap='round';ctx.lineWidth=2*s;
+    for(const [x,y] of [[.07,.36],[.105,.34],[.13,.38]]){
+      ctx.save();ctx.translate(x*w,(tile+y)*h);ctx.scale(s,s);
+      ctx.stroke(new Path2D('M-10 -4Q-6 -6 0 0Q4 -7 10 -5'));ctx.restore();
+    }
+  }
+}

@@ -52,7 +52,7 @@ with TemporaryDirectory(dir=worker) as tmp:
               'vendor/three.module.min.js','vendor/matter.min.js',
               'vendor/three-LICENSE.txt','vendor/matter-js-LICENSE.txt',
               'brawl/game.js','brawl/battle.js','brawl/menu.js','brawl/stage.js','brawl/style.css',
-              'find/map.js','find/game.js','find/style.css','stack/coast.js','stack/stack.js','stack/stack.css']
+              'find/map.js','find/game.js','find/style.css','stack/coast.js','stack/physics.js','stack/stack.js','stack/stack.css']
     for name in ('brawl','stack','find'):
         required.extend([name+'/index.html',name+'.webp',name+'-title.svg',name+'.jpg'])
     for name in required:

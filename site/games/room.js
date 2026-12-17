@@ -6,7 +6,10 @@ function records(){
     const key = game.dataset.game;
     const el = game.querySelector('.best');
     let score=0;
-    try { score = Number(localStorage.getItem('taiuan.'+key+'.best')); } catch {}
+    try {
+      score = Number(localStorage.getItem('taiuan.'+key+'.best'));
+      if(key==='stack')score=Math.max(score,Number(localStorage.getItem('taiuan.stack.free.best'))||0);
+    } catch {}
     el.hidden=!(Number.isFinite(score)&&score>0);
     const unit={brawl:TaiGi.text('次擊出','擺'),stack:TaiGi.text('件','項'),find:'分'};
     el.querySelector('b').textContent=score+' '+unit[key];

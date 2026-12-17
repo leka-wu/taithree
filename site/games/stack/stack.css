@@ -54,7 +54,17 @@ h1 img{width:100%;height:auto;display:block}
 #cover p{font-size:clamp(14px,min(2.25vh,4.4vw),21px);font-weight:750;margin-top:1em;letter-spacing:.04em}
 #welcome,#dock{bottom:var(--bottom);width:max-content;max-width:98%}
 #welcome{bottom:max(var(--bottom),3%);display:flex;align-items:center;justify-content:center;gap:16px}
-#welcome .link{border-radius:30px;color:var(--ink);background:#fffef5f5;text-decoration:none;box-shadow:0 3px 0 #194e4c3b;min-height:48px;padding:6px 18px}
+#welcome #trial{font-size:19px;min-height:57px;padding:0 22px}
+#welcome #start{min-width:168px}
+#survey{position:absolute;left:var(--edge);top:calc(var(--top) + 65px);pointer-events:auto;font-size:15px;font-weight:800;gap:6px;padding:0 14px}
+#survey[aria-pressed=true]{background:#176858;color:white}
+#game{background:linear-gradient(#6bbbe4,#83cfea 42%,#b8e4eb)}
+#altitude{top:-100%;height:200%;pointer-events:none}
+#coast{mask-image:linear-gradient(to bottom,transparent,#000 10%)}
+#game.aloft #scene{mask-image:linear-gradient(to bottom,#000 0 var(--fade),transparent calc(var(--fade) + 30px))}
+#game.aloft #dock{filter:drop-shadow(0 4px 12px #0f536934)}
+#game.aloft #instruction{background:#fffdef}
+#panel #modes{font-size:14px}
 #record{position:absolute;bottom:calc(100% + 15px);white-space:nowrap}
 #scoreBox{top:var(--top);min-height:54px;font-variant-numeric:tabular-nums;font-weight:800;gap:5px}
 #score{font-size:30px;font-weight:900;line-height:1}
@@ -109,7 +119,13 @@ dialog a{margin-top:14px;font-size:14px}
  #instruction{padding:5px 12px;font-size:14px;min-height:32px}
  #welcome{gap:10px}
  .big{min-height:52px;min-width:165px;font-size:20px;padding:9px 22px}
- #welcome .link{font-size:15px;padding:5px 14px;min-height:43px}
+ #welcome #start,#welcome #trial{min-width:0;padding:0 16px;min-height:50px;font-size:17px;gap:5px}
+ #welcome #trial{font-size:16px}
+ #welcome #help{min-height:41px}
+ #survey{top:calc(var(--top) + 56px);gap:4px;font-size:13px;padding:0 10px;min-height:38px}
+ #survey svg{width:16px}
+ #game.aloft #notice{top:calc(var(--top) + 58px);font-size:13px}
+ #record{font-size:14px}
  dialog{padding:22px 16px 14px}
  .dialog-buttons .big{font-size:17px;min-width:130px}
 }
@@ -132,7 +148,12 @@ dialog a{margin-top:14px;font-size:14px}
  #cover{top:34%;left:4%;width:42%;transform:none}
  h1{font-size:clamp(28px,6vw,52px)}
  #welcome{left:25%;bottom:10%;gap:9px}
- #welcome .big{min-width:0;padding:8px 21px}
+ #welcome #start,#welcome #trial{min-width:0;padding:0 14px;min-height:42px;gap:4px;font-size:15px}
+ #welcome #help{width:38px;min-height:38px}
+ #survey{top:calc(var(--top) + 54px);padding:0 10px;min-height:36px;font-size:13px}
+ #survey:not([hidden]) ~ #notice{top:calc(var(--top) + 98px)}
+ #welcome{gap:7px}
+ #welcome #trial svg{display:none}
  #record{display:none}
  #dock{left:auto;right:var(--edge);bottom:calc(var(--bottom) + 3px);transform:none;max-width:38%}
  #instruction{max-width:100%;font-size:13px}
@@ -163,5 +184,14 @@ dialog a{margin-top:14px;font-size:14px}
 @media(max-width:345px){
  .keys{gap:5px}
  .keys button{padding-inline:10px}
+}
+@media(max-width:345px),(max-height:500px) and (max-width:625px){
+ #welcome{gap:6px}
+ #welcome #start,#welcome #trial{font-size:15px;min-width:0;padding-inline:12px}
+ #welcome #trial svg{display:none}
+}
+@media(max-height:500px) and (max-width:510px){
+ #welcome #start,#welcome #trial{font-size:14px;padding-inline:7px}
+ #welcome #start svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

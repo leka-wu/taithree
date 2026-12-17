@@ -152,7 +152,8 @@ function help(){
   const instruction=tr('頭上的 1P 是你。沒按方向時會自動朝最近的對手出招。衝撞太遠，自己也會飛出去！','頭殼頂有 1P 的就是你。無揤方向會家己揣上倚彼个對手。挵傷遠，家己嘛會飛出去！')
   const hand=tr('手機單人用左搖桿和右邊按鈕，雙人需要鍵盤。場上共四人，其他位子由電腦補齊。','手機家己耍，倒爿徙位、正爿揤鈕。兩个人愛用鍵盤。攏總四个人，賰的位予電腦補。')
   const pickup=tr('先用掉手上的道具，再碰場上的金色小盤補貨。車道亮起時記得閃開！','先共手裡的道具用掉，閣去金色盤仔補貨。車路若光起來就愛閃！')
-  const html='<p>'+play+'</p><p>'+instruction+'</p><div class="instructions">'+keyHelp(0)+keyHelp(1)+'</div><p>'+hand+'</p><p>'+pickup+'</p><ul>'+items.map(([id,name,desc])=>'<li><b>'+name+'</b><span>'+desc+'</span></li>').join('')+'</ul>'
+  const physics=tr('滷肉飯重，地瓜球輕又彈。助跑後正面衝撞力道最大，擦到邊會把人撞歪。兩人同時衝撞，雙方都會彈開！','滷肉飯重，番薯球輕閣會彈。先走才對正面挵落去上有力，挵著邊仔會歪去。兩个人做伙挵，兩爿攏會彈開！')
+  const html='<p>'+play+'</p><p>'+physics+'</p><p>'+instruction+'</p><div class="instructions">'+keyHelp(0)+keyHelp(1)+'</div><p>'+hand+'</p><p>'+pickup+'</p><ul>'+items.map(([id,name,desc])=>'<li><b>'+name+'</b><span>'+desc+'</span></li>').join('')+'</ul>'
   showDialog(tr('怎麼玩？','按怎耍？'),html,[[tr('知道了','知影矣'),()=>panels.close()]])
 }
 function pause(){
@@ -197,9 +198,10 @@ function moveStick(e){
   if(e.pointerId!==joy)return
   const b=stick.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,z=e.clientY-b.y-b.height/2
   const length=Math.hypot(x,z)
-  const scale=length>4?1/length:0
+  const pressure=Math.max(0,Math.min(1,(length-4)/(b.width*.30)))
+  const scale=length>4?pressure/length:0
   inputs[0].x=x*scale;inputs[0].z=z*scale
-  const r=Math.min(b.width*.35,length)*scale
+  const r=length>4?Math.min(b.width*.35,length)/length:0
   stick.firstElementChild.style.transform='translate('+x*r+'px,'+z*r+'px)'
 }
 stick.onpointerdown=e=>{

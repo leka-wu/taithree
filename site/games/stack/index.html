@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-nan="台灣疊疊樂｜台灣有影・𨑨迌間">台灣疊疊樂｜台灣有影・遊戲間</title>
   <meta name="theme-color" content="#9bddf0">
-  <meta name="description" content="發財車今天出貨！把台灣有影的 150 件日常物品疊上車，撐過地震、颱風和急煞車。">
+  <meta name="description" content="加長發財車能塞多少貨？自己選位置，把台灣的日常一路疊上天，還能挑戰颱風和急煞車。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="台灣疊疊樂｜台灣有影・遊戲間">
-  <meta property="og:description" content="發財車今天出貨！把台灣有影的 150 件日常物品疊上車，撐過地震、颱風和急煞車。">
+  <meta property="og:description" content="加長發財車能塞多少貨？自己選位置，把台灣的日常一路疊上天，還能挑戰颱風和急煞車。">
   <meta property="og:url" content="https://taiuan.lekawu.com/games/stack/">
   <meta property="og:image" content="https://taiuan.lekawu.com/games/stack.jpg">
   <meta property="og:image:width" content="1200">
@@ -27,6 +27,8 @@
   <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
   <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
   <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="m16 9 6 6m-6 0 6-6"/></symbol>
+  <symbol id="question" viewBox="0 0 24 24"><path d="M6.9 8a5.2 5.2 0 1 1 7.8 4.3C13 13.4 12 14 12 16m0 4h.01" stroke-width="3"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
   <symbol id="turn" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.9 6M20 4v6h-6"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-6-6 6 6 6-6M5 20h14"/></symbol>
@@ -34,8 +36,9 @@
   <symbol id="crown" viewBox="0 0 24 24"><path d="M4 16 2 6l6 4 4-7 4 7 6-4-2 10z" fill="#ffc550" stroke="#ad6705" stroke-width="1.6"/><path d="M5 20h14" stroke="#ad6705"/></symbol>
 </svg>
 <main id="game" data-stage="loading">
+  <canvas id="altitude" aria-hidden="true"></canvas>
   <canvas id="coast" aria-hidden="true"></canvas>
-  <canvas id="scene" aria-label="拖曳對準發財車，放開放下物品" data-nan-aria-label="拖咧對準發財仔車，手放開就會落去"></canvas>
+  <canvas id="scene" aria-label="點一下或拖曳選位置，再按放下" data-nan-aria-label="揤一下抑是拖咧揀位，閣揤放落去"></canvas>
   <canvas id="effects" aria-hidden="true"></canvas>
   <header>
     <a class="pill" href="/games/" data-nav aria-label="回遊戲間" data-nan-aria-label="轉去𨑨迌間"><svg><use href="#back"/></svg><span data-nan="𨑨迌間">遊戲間</span></a>
@@ -49,18 +52,20 @@
   </header>
   <section id="cover">
     <h1><img src="../stack-title.svg" width="535" height="101" alt="台灣疊疊樂"></h1>
-    <p data-nan="發財仔車欲出門矣！你疊會落幾項？">發財車要出門了！你能疊幾件？</p>
+    <p data-nan="發財仔車加長矣，看敢會疊到雲頂！">發財車加長了，來疊到雲上吧！</p>
   </section>
   <div id="welcome">
     <div id="record" class="badge" hidden><svg><use href="#crown"/></svg><span></span></div>
     <button class="big hot" id="start" disabled><svg><use href="#play"/></svg><span data-nan="等我一下仔…">準備中…</span></button>
-    <button class="link" id="help" data-nan="按怎耍？">怎麼玩？</button>
+    <button class="pill" id="trial" disabled><svg><use href="#crown"/></svg><span data-nan="來挑戰">挑戰模式</span></button>
+    <button class="pill round" id="help" title="怎麼玩？" aria-label="怎麼玩？" data-nan-title="按怎耍？" data-nan-aria-label="按怎耍？"><svg><use href="#question"/></svg></button>
   </div>
   <section id="hud" hidden>
     <div class="pill" id="scoreBox">
       <span id="score">0</span><span data-nan="項">件</span>
       <span id="lives" aria-live="polite"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>
     </div>
+    <button id="survey" class="pill" hidden aria-pressed="false"><svg><use href="#zoom"/></svg><span></span></button>
     <div id="nextBox" class="pill"><img id="nextThumb" alt=""><span><small data-nan="後一項">下一件</small><b id="nextName"></b></span></div>
     <div id="notice" class="badge" aria-live="polite" hidden></div>
   </section>
@@ -77,15 +82,16 @@
     <h2 id="headline"></h2>
     <p id="result"></p>
     <div id="helpText">
-      <p data-nan="用手拖咧揀位，手放開就會落去。嘛會使等物件踅到位，才揤「放落去」">拖曳對準，鬆手就放下。也可以等物品移到好位置，再按「放下」</p>
-      <p data-nan="揤「踅」予物件踅 90°，盡量囥佇中央。逐擺疊好四項，愛細膩路況佮天氣">按「旋轉」轉 90°，盡量疊在中間。每疊四件，留意路況和天氣</p>
-      <p data-nan="一項落塗跤就減一粒心，三項就收工">每掉一件扣一顆心，掉三件就收工</p>
+      <p data-nan="揤一下抑是拖咧揀位，放手嘛袂落去。揤「踅」會踅 90°，對準才揤「放落去」">點一下或拖曳選位置，鬆手後還可以調整。按「旋轉」轉 90°，對準再按「放下」</p>
+      <p data-nan="自由疊有兩爿的擋仔，無限時間，倒去嘛會使閣疊。疊懸了後揤「看規座」會當看對底到頂">自由疊的兩側有護欄，不限時間，倒了還能繼續。疊高後按「看全景」，從車輪一路看到塔頂</p>
+      <p data-nan="挑戰的時無擋仔，逐四項就有路況抑是天氣的變化。落去三項就收工">挑戰模式拆掉護欄，每疊四件就會遇上路況或天氣變化。掉三件就收工</p>
       <p class="keyboard" data-nan="← → 徙位　R 踅　空白鍵放落去　P 停咧">← → 移動　R 旋轉　空白鍵放下　P 暫停</p>
     </div>
     <div class="dialog-buttons">
       <button id="mainAction" class="big hot"></button>
       <button class="link" id="secondAction"></button>
     </div>
+    <button class="link" id="modes" hidden data-nan="轉去揀玩法">切換玩法</button>
     <a href="/games/" data-nav data-nan="轉去𨑨迌間">回遊戲間</a>
   </dialog>
   <noscript>請開啟 JavaScript 來玩台灣疊疊樂</noscript>

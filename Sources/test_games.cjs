@@ -56,17 +56,53 @@ const base='http://127.0.0.1:'+(Number(process.argv[2])||8000)+'/'
   await m.tap('.stack')
   await m.tap('#start')
   await m.waitForSelector('#game[data-stage=aim]')
+  const first=await m.locator('#nextThumb').getAttribute('src')
+  const models=await (await m.request.get(base+'catalog.json')).json()
   await m.tap('#rotate')
   await m.tap('#rotate')
   const c=await m.context().newCDPSession(m)
   for(const [type,x] of [['touchStart',230],['touchMove',195],['touchEnd',195]]){
     await c.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y:351,id:1}]})
   }
+  // Dragging and lifting one finger must leave the piece ready to place.
+  await m.waitForTimeout(1200)
+  assert.equal(await m.locator('#game').getAttribute('data-stage'),'aim')
+  assert.equal(await m.locator('#score').innerText(),'0')
+  assert.equal(await m.locator('#lives').isVisible(),false)
+  const firstPieces=[first]
+  await m.tap('#drop')
   await m.waitForFunction(()=>document.querySelector('#score').textContent==='1')
   await m.tap('#pauseBtn');await m.tap('#mainAction')
+  // In free mode crossing the fourth item never triggers a storm. The
+  // fifth comes from the first three, so inspect the actual next thumbnails.
+  for(const [i,x] of [46,340,94,259].entries()){
+    await m.waitForSelector('#game[data-stage=aim]')
+    if(i<3)firstPieces.push(await m.locator('#nextThumb').getAttribute('src'))
+    else {
+      const expected=models.find(o=>'/thumb/'+encodeURIComponent(o.file.replace('.glb','.jpg'))===firstPieces[3])
+      assert(expected)
+      assert.equal(await m.locator('#instruction').innerText(),expected.taigi.han)
+      assert(firstPieces.slice(0,2).includes(firstPieces[3])||[4,86,85,111].includes(expected.id))
+    }
+    await m.touchscreen.tap(x,370)
+    await m.tap('#drop')
+    await m.waitForFunction(n=>Number(document.querySelector('#score').textContent)===n,i+2)
+    assert.notEqual(await m.locator('#game').getAttribute('data-stage'),'event')
+  }
+  assert.equal(firstPieces.length,4)
+  assert.equal(await m.locator('#lives').isVisible(),false)
+  await m.tap('#pauseBtn');await m.tap('#modes')
+  await m.tap('#trial')
+  await m.waitForSelector('#game[data-stage=aim]')
+  assert.equal(await m.locator('#lives').isVisible(),true)
+  await m.keyboard.press('ArrowRight')
+  await m.keyboard.press('Space')
+  await m.waitForFunction(()=>document.querySelector('#score').textContent==='1')
+  assert.equal(await m.evaluate(()=>localStorage.getItem('taiuan.stack.free.best')),'5')
+  assert.equal(await m.evaluate(()=>localStorage.getItem('taiuan.stack.best')),'1')
   await m.tap('header a')
   await m.waitForSelector('.stack .best:visible')
-  assert.equal(await m.locator('.stack .best b').innerText(),'1 項')
+  assert.equal(await m.locator('.stack .best b').innerText(),'5 項')
   console.log('Stack touch, score, pause, return and record OK')
   await m.tap('.find')
   await m.tap('#race')

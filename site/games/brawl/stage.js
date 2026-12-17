@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: MIT
 import {THREE as T,model} from '../model.js'
+// One scale for the rendered scenery, all arena boundaries and vehicle lanes.
+// Models, body radii and dash distance remain independent of the floor size.
+export const fieldScale=1.65
+export const bounds={r:6.3*fieldScale,x:6.25*fieldScale,z:5.25*fieldScale}
 const tau=Math.PI*2
 const world=document.querySelector('#world'), backdrop=document.querySelector('#scenery')
 let renderer,camera,aspect,arena=0,playing=false
@@ -111,6 +115,7 @@ const props=[[35,131,11,138,32],[33,138,42,13],[31,133,134,14]]
 export function objectsFor(map){return props[map]}
 function decorate(){
   environment.clear()
+  environment.scale.setScalar(playing?fieldScale:1)
   const group=environment
   const tile=arena===0?'#bad1a5':arena===1?'#93bd93':'#9dcbd3'
   const base=arena===2?-4.9:-1.64
@@ -219,12 +224,15 @@ export function resize(){
   renderer.setSize(w,h,false)
   aspect=w/h
   const angle=playing?(aspect<1?.95:.86):.58
-  const k=playing?Math.min(w/14.15,h/13.5):Math.min(w/15.8,h/10.7)
-  const center=h*(playing?(aspect<.8?.535:.555):.715)
+  const sideMargin=w<=510 ? 1.15 : 1.6
+  const k=playing?Math.min(w/(2*(bounds.x+sideMargin)),h/(arena===0?21.6:19.65)):Math.min(w/15.8,h/10.7)
+  const center=h*(playing?(aspect<.8?.485:.535):.715)
   camera=new T.OrthographicCamera(-w/k/2,w/k/2,center/k,(center-h)/k,.1,96)
   camera.position.set(0,35*Math.sin(angle),35*Math.cos(angle))
   camera.lookAt(0,0,0)
-  dim={w,k,center,sin:Math.sin(angle),cos:Math.cos(angle)}
+  dim={w,h,k,center,base:k,origin:center,left:w/2,zoom:1,sin:Math.sin(angle),cos:Math.cos(angle)}
+  backdrop.style.transform=''
+  backdrop.style.transformOrigin='0 0'
   backdrop.width=renderer.domElement.width
   backdrop.height=renderer.domElement.height
   active.visible=false;environment.visible=true
@@ -232,16 +240,46 @@ export function resize(){
   backdrop.getContext('2d').drawImage(renderer.domElement,0,0)
   active.visible=true;environment.visible=false
 }
+// The floor is cached once at full field of view. Apply the camera's identical
+// transform to it in screen space instead of rendering the buildings every frame.
+export function frame(people,dt){
+  if(!dim||!playing||steady.matches)return
+  const d=dim,{w,h,base,origin,sin}=d
+  let xmin=0,xmax=0,zmin=0,zmax=0
+  for(const p of people){
+    if(p.dead>0&&p.dead<1.3)continue
+    const x=p.x+p.vx*.105,z=p.z+p.vz*.105
+    xmin=Math.min(xmin,x);xmax=Math.max(xmax,x)
+    zmin=Math.min(zmin,z);zmax=Math.max(zmax,z)
+  }
+  const extent=Math.max(-xmin,xmax,Math.max(-zmin,zmax)*(w<h ? .58 : 1))
+  // Keep the visible field stable during most actions. Zoom out ahead of
+  // fast runners and widen for a ring-out even if the target just respawned.
+  const cap=w<h?1.42:1.2
+  const goal=1+(cap-1)*Math.min(1,Math.max(0,(8.75-extent)/3.6))
+  const zoom=d.zoom+(goal-d.zoom)*(1-Math.exp(-dt*(goal<d.zoom?8:1.9)))
+  const sx=(zoom-1)*w*.5,sy=(zoom-1)*Math.min(origin,h-origin)
+  const wantX=Math.max(-sx,Math.min(sx,-base*(xmin+xmax)*.23))
+  const wantY=Math.max(-sy,Math.min(sy,-base*sin*(zmin+zmax)*.23))
+  const follow=1-Math.exp(-dt*3.4)
+  const x=Math.max(-sx,Math.min(sx,(d.left-w/2)*(1-follow)+wantX*follow))
+  const y=Math.max(-sy,Math.min(sy,(d.center-origin)*(1-follow)+wantY*follow))
+  d.zoom=zoom;d.k=base*zoom;d.left=w/2+x;d.center=origin+y
+  camera.left=-d.left/d.k;camera.right=(w-d.left)/d.k
+  camera.top=d.center/d.k;camera.bottom=(d.center-h)/d.k
+  camera.updateProjectionMatrix()
+  backdrop.style.transform='translate('+(d.left-w*.5*zoom)+'px,'+(d.center-origin*zoom)+'px) scale('+zoom+')'
+}
 export function point(x,y,z){
-  const {w,k,center,sin,cos}=dim
-  return [w*.5+x*k,center+k*(z*sin-y*cos)]
+  const {left,k,center,sin,cos}=dim
+  return [left+x*k,center+k*(z*sin-y*cos)]
 }
 const steady=matchMedia('(prefers-reduced-motion:reduce)')
 export function impact(power){if(!steady.matches)shake=Math.max(shake,power)}
 export function render(dt){
   if(!camera)return
   if(shake>0){
-    shake=Math.max(0,shake-dt*24)
+    shake=Math.max(0,shake-dt*36)
     world.style.transform=shake?'translate('+((Math.random()-.5)*shake)+'px,'+((Math.random()-.5)*shake)+'px)':''
   }else world.style.transform=''
   renderer.render(scene,camera)
