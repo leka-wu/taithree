@@ -69,7 +69,7 @@ def geom(obs):
     return arrs,center,hi-lo,allv
 def write_glb(i,path,arrs,center,scale):
     g={'asset':{'version':'2.0','generator':'Taiwan Daily / procedural toy collection'},'scene':0,'scenes':[{'nodes':[]}],'nodes':[],'meshes':[],'materials':[],'buffers':[],'bufferViews':[],'accessors':[]}
-    g['asset'].update(copyright='© 2026 樂咖 / Leka Wu · 呆灣有影 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://daiwan.lekawu.com/',extras=dict(license='CC-BY-4.0',source='https://daiwan.lekawu.com/',notice='As is without warranty. Credit the author, link the license and state changes.'))
+    g['asset'].update(copyright='© 2026 樂咖 / Leka Wu · 台灣有影 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://taiuan.lekawu.com/',extras=dict(license='CC-BY-4.0',source='https://taiuan.lekawu.com/',notice='As is without warranty. Credit the author, link the license and state changes.'))
     blob=bytearray()
     def acc(a,kind,target):
         a=np.ascontiguousarray(a)

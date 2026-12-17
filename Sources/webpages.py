@@ -15,9 +15,9 @@ import re
 from urllib.parse import unquote, urlsplit
 
 SOURCE = Path(__file__).resolve().parent
-GALLERY = '呆灣有影.html'
+GALLERY = '台灣有影.html'
 TOWN = '海線小鎮.html'
-PUBLIC = 'https://daiwan.lekawu.com'
+PUBLIC = 'https://taiuan.lekawu.com'
 
 # Binary payloads live in inert HTML nodes. The JS parser only ever sees the
 # viewer code. Decode one requested model at a time, retaining at most two GLBs

@@ -19,7 +19,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTI
 USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 // SPDX-License-Identifier: MIT
-// 呆灣有影 · 模型與預覽圖採 CC BY 4.0，樂咖。
+// 台灣有影 · 模型與預覽圖採 CC BY 4.0，樂咖。
 'use strict';
 (() => {
 const $ = id => document.getElementById(id);
@@ -36,7 +36,7 @@ const cats = ["小吃","甜點飲料","水果","居家","街景","交通","童�
 const category=i=>cats.indexOf(entries[i].category);
 const fileURL = item => '/GLB/' + encodeURIComponent(item.file);
 const thumbnail = item => '/thumb/' + encodeURIComponent(item.file.replace(/\.glb$/i,'.jpg'));
-const address = i => 'https://daiwan.lekawu.com/#' + number(i) + (noHerbs?'-plain':'');
+const address = i => 'https://taiuan.lekawu.com/#' + number(i) + (noHerbs?'-plain':'');
 
 // The packaged GLBs use one or more meshes with indexed, non-interleaved triangle primitives.
 // The source GLB has a single optional, independent cilantro mesh. For a
@@ -291,7 +291,7 @@ function openAt(i) {
   const item = entries[i], cat = category(i);
   current = i;
   noHerbs=!!item.cilantro&&location.hash.endsWith('-plain');
-  document.title = item.name+'｜呆灣有影';
+  document.title = item.name+'｜台灣有影';
   $('key').textContent = number(i)+' · '+cats[cat];
   $('name').textContent = item.name;
   // A closing quote belongs with the sentence before the break.

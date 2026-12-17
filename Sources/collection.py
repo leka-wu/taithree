@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).absolute().parent))
 from make import *
 scene=clear()
 bpy.context.preferences.filepaths.save_version=0
-scene.name='呆灣有影 • Taiwan Everyday 150'
+scene.name='台灣有影 • Taiwan Everyday 150'
 for c in list(scene.collection.children):bpy.data.collections.remove(c)
 bpy.context.view_layer.update()
 groups=[]
@@ -81,8 +81,8 @@ for screen in bpy.data.screens:
 bpy.context.view_layer.update()
 for o in bpy.context.selected_objects:o.select_set(False)
 txt=bpy.data.texts.new('開始使用 • README')
-txt.write('呆灣有影 / Taiwan Everyday 150\n每個編號有一個父物件，移動它即可移動整組。在大綱視圖展開各件集合，可單獨編輯小零件。\n這是等大展示場景。需要接近實物的建議尺寸時，請匯入 GLB 或把父物件的 XYZ 縮放一起設為自訂屬性 GLB_scale 的值，並清除父物件的旋轉。\nAll geometry is editable. Each parent is turned slightly for display. Use GLB files to place individual items at their approximate metre scales.')
-scene['Copyright']='© 2026 樂咖 / Leka Wu · 呆灣有影 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://daiwan.lekawu.com/'
+txt.write('台灣有影 / Taiwan Everyday 150\n每個編號有一個父物件，移動它即可移動整組。在大綱視圖展開各件集合，可單獨編輯小零件。\n這是等大展示場景。需要接近實物的建議尺寸時，請匯入 GLB 或把父物件的 XYZ 縮放一起設為自訂屬性 GLB_scale 的值，並清除父物件的旋轉。\nAll geometry is editable. Each parent is turned slightly for display. Use GLB files to place individual items at their approximate metre scales.')
+scene['Copyright']='© 2026 樂咖 / Leka Wu · 台灣有影 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · https://taiuan.lekawu.com/'
 scene['License']='https://creativecommons.org/licenses/by/4.0/'
-scene['Source']='https://daiwan.lekawu.com/'
+scene['Source']='https://taiuan.lekawu.com/'
 bpy.ops.wm.save_as_mainfile(filepath=str(dest/'Taiwan_Everyday_150.blend'),compress=True)

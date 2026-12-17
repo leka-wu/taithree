@@ -1,12 +1,12 @@
-# 呆灣有影 · Taiwan Everyday 3D
+# 台灣有影 · Taiuan
 
-[![呆灣有影](site/logo.png)](https://daiwan.lekawu.com/)
+[![台灣有影](site/logo.png)](https://taiuan.lekawu.com/)
 
 想把我那小小的島，做成小小的模型。記錄那些天天路過、偶爾才發現很美的日常，留給想念這座島的人，也分享給還沒來過的人。
 
-[逛 150 件圖鑑](https://daiwan.lekawu.com/) · [轉一轉海線小鎮](https://daiwan.lekawu.com/town/) · [作者與名字的故事](https://daiwan.lekawu.com/author/)
+[逛 150 件圖鑑](https://taiuan.lekawu.com/) · [轉一轉海線小鎮](https://taiuan.lekawu.com/town/) · [作者與名字的故事](https://taiuan.lekawu.com/author/)
 
-[![台灣海線小鎮的早市、街屋、車站與漁港](site/poster.jpg)](https://daiwan.lekawu.com/town/)
+[![台灣海線小鎮的早市、街屋、車站與漁港](site/poster.jpg)](https://taiuan.lekawu.com/town/)
 
 150 件台灣日常 3D 模型。每一件都從實物照片觀察出發，重新設計輪廓、比例、材質和顏色。辨識的線索藏在生活用品本身，例如藍白拖的雙色鞋底、收錄音機的窄窗和按鍵。全套以程式建模，使用 AI 輔助，未匯入第三方模型或照片貼圖。
 
@@ -14,12 +14,12 @@
 
 | 想做的事 | 下載或開啟 |
 | --- | --- |
-| 先挑一件 | [藍白拖](https://daiwan.lekawu.com/#14) · [巷口早餐店](https://daiwan.lekawu.com/#32) · [收錄音機](https://daiwan.lekawu.com/#49) · [漁船](https://daiwan.lekawu.com/#69) |
-| 放進自己的場景 | [150 個獨立 GLB 壓縮檔](https://github.com/leka-wu/taithree/releases/latest/download/Daiwan-GLB.zip) · [逐件取用](GLB/) |
+| 先挑一件 | [藍白拖](https://taiuan.lekawu.com/#14) · [巷口早餐店](https://taiuan.lekawu.com/#32) · [收錄音機](https://taiuan.lekawu.com/#49) · [漁船](https://taiuan.lekawu.com/#69) |
+| 放進自己的場景 | [150 個獨立 GLB 壓縮檔](https://github.com/leka-wu/taithree/releases/latest/download/Taiuan-GLB.zip) · [逐件取用](GLB/) |
 | 編輯全部模型的零件 | [模型圖鑑 Blender](https://github.com/leka-wu/taithree/releases/latest/download/Taiwan_Everyday_150.blend) |
 | 取得完整小鎮 | [小鎮 GLB](https://github.com/leka-wu/taithree/releases/latest/download/Coast.glb) · [小鎮 Blender](https://github.com/leka-wu/taithree/releases/latest/download/Coast.blend) |
-| 看靜態圖片 | [150 件總覽](https://github.com/leka-wu/taithree/releases/latest/download/Daiwan-150.png) · [小鎮全景](Coast.png) · [各件算圖](Previews/) |
-| 整套離線使用 | [全套 ZIP](https://github.com/leka-wu/taithree/releases/latest/download/Daiwan-150.zip)，包含前述模型檔、算圖、程式、授權與兩份獨立 HTML |
+| 看靜態圖片 | [150 件總覽](https://github.com/leka-wu/taithree/releases/latest/download/Taiuan-150.png) · [小鎮全景](Coast.png) · [各件算圖](Previews/) |
+| 整套離線使用 | [全套 ZIP](https://github.com/leka-wu/taithree/releases/latest/download/Taiuan-150.zip)，包含前述模型檔、算圖、程式、授權與兩份獨立 HTML |
 | 了解造型由來 | [實物參考與造型筆記](實物參考與造型筆記.md) · [模型資料與 SHA-256](catalog.json) |
 
 ## 授權與署名
@@ -32,9 +32,9 @@
 
 小鎮收錄 01–60 號物件，另有 68 號區間車和 69 號漁船，共 62 件。鐵路、市集、碼頭、海堤與燈塔等是額外製作的場景。物件採用方便觀察的玩具比例。可拖曳旋轉、滾輪或雙指縮放，以滑鼠右鍵或雙指平移。從索引找小物，選取後按立方體圖示可單獨檢視，按首頁圖示回全景。
 
-圖鑑按類型分類，可用名稱、編號搜尋。開啟物件就能旋轉、縮放、複製連結或下載。刈包、彰化肉圓和花生豬血糕還能選擇不加香菜，連結和下載會跟著改變。例如[不加香菜的刈包](https://daiwan.lekawu.com/#59-plain)。
+圖鑑按類型分類，可用名稱、編號搜尋。開啟物件就能旋轉、縮放、複製連結或下載。刈包、彰化肉圓和花生豬血糕還能選擇不加香菜，連結和下載會跟著改變。例如[不加香菜的刈包](https://taiuan.lekawu.com/#59-plain)。
 
-完整 ZIP 解壓後，將「海線小鎮.html」與「呆灣有影.html」放在同一個資料夾。可用支援 WebGL 2 與 DecompressionStream 的瀏覽器離線開啟。作者頁與外部連結需連網。小鎮和圖鑑會配合系統的「減少動態效果」設定。
+完整 ZIP 解壓後，將「海線小鎮.html」與「台灣有影.html」放在同一個資料夾。可用支援 WebGL 2 與 DecompressionStream 的瀏覽器離線開啟。作者頁與外部連結需連網。小鎮和圖鑑會配合系統的「減少動態效果」設定。
 
 ## 編輯檔案
 

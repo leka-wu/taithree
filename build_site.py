@@ -12,7 +12,8 @@ worker.mkdir(parents=True,exist_ok=True)
 out.joinpath('config.json').write_text(json.dumps({'buildContext':{'isPreview':False}}))
 config={
     'name':'taithree', 'compatibilityDate':'2026-10-26',
-    'domains':['daiwan.lekawu.com','taithree.lekawu.com'], 'workersDev':False, 'previewUrls':False,
+    # Keep published links and external embeds working on the two earlier hosts.
+    'domains':['taiuan.lekawu.com','daiwan.lekawu.com','taithree.lekawu.com'], 'workersDev':False, 'previewUrls':False,
     'assets':{'htmlHandling':'auto-trailing-slash','notFoundHandling':'404-page'}
 }
 worker.joinpath('worker.config.json').write_text(json.dumps(config,indent=2))

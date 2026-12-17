@@ -1,6 +1,6 @@
-# 呆灣有影 授權說明
+# 台灣有影 授權說明
 
-© 2026 樂咖 / Leka Wu · [專案網站](https://daiwan.lekawu.com/)
+© 2026 樂咖 / Leka Wu · [專案網站](https://taiuan.lekawu.com/)
 
 本專案依內容分別授權。從網站下載單一物件、從 GitHub 取得原始檔，或使用發行包中的同一份素材，適用相同條款。
 
